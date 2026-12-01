@@ -249,6 +249,19 @@ dialog::backdrop{background:rgba(11,18,34,.6)}
   .foot{grid-template-columns:1fr}
   section.band{padding:72px 0}
 }
+
+/* ---------- chatbot launcher: a lit lantern in a speech bubble */
+.bot{position:fixed;inset-inline-end:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;flex-direction:row-reverse;
+  opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.bot.show{opacity:1;transform:none;pointer-events:auto}
+.bot button{position:relative;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;padding:0;
+  background:radial-gradient(circle at 50% 38%,#1c2442 0,var(--night) 70%);box-shadow:0 0 0 1px rgba(243,196,107,.35),0 12px 30px rgba(11,18,34,.35),0 0 26px rgba(243,196,107,.22)}
+.bot button svg{width:62px;height:62px;display:block}
+.bot button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(243,196,107,.3)}
+.bot button{transition:transform .2s ease}.bot button:hover{transform:translateY(-2px)}
+.bot .tip{background:var(--night);color:var(--h-fg);border:1px solid var(--h-line);padding:8px 14px;border-radius:999px;font-size:.9rem;white-space:nowrap;box-shadow:var(--shadow)}
+@media (max-width:640px){.bot .tip{display:none}.bot{inset-inline-end:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.bot,.bot button{transition:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   #intro{display:none}
@@ -399,6 +412,21 @@ dialog::backdrop{background:rgba(11,18,34,.6)}
   </div>
 </section>
 </main>
+<div class="bot" id="bot">
+  <button type="button" id="botBtn" aria-label="اسأل منارة">
+    <svg viewBox="0 0 62 62" aria-hidden="true">
+      <path d="M15 16h32a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H30l-9 7v-7h-6a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z" fill="#7a1f33"/>
+      <path d="M31 24.5 L47 19 V30 Z" fill="#f3c46b" opacity=".5"/>
+      <path d="M27.6 39.5h6.8l-1.3-11h-4.2z" fill="#ece5d8"/>
+      <path d="M27.9 36.6h6.2l.2 1.6h-6.6zM28.4 32.4h5.2l.15 1.5h-5.5z" fill="#7a1f33"/>
+      <rect x="28.4" y="23.6" width="5.2" height="4.6" rx=".8" fill="#f3c46b"/>
+      <path d="M27.6 23.8 L31 20.6 L34.4 23.8z" fill="#f3c46b"/>
+      <circle cx="31" cy="26" r="1.3" fill="#fff6dc"/>
+    </svg>
+  </button>
+  <span class="tip" data-i18n="botTip">عندك سؤال؟ اسأل منارة</span>
+</div>
+
 
 <footer>
   <div class="wrap foot">
@@ -472,7 +500,7 @@ const T = {
     ctaAsk: 'اسأل منارة', ctaBrowse: 'تصفّح البرامج',
     stats: (p, u, f) => [[p, 'برنامجًا موثّقًا'], [u, 'جامعة'], [f, 'مجالات'], ['0', 'تسجيل دخول']],
     tryTitle: 'اسألها مثل ما تسأل صديقًا يعرف المجال', trySub: 'اكتب سؤالك بالعربي أو الإنجليزي. منارة تختار الأداة المناسبة، تشغّلها قدامك، وترد من نتيجتها.',
-    chatTitle: 'اسأل منارة', chatSub: 'جاهزة · تختار الأداة وتشغّلها قدامك', askLabel: 'سؤالك',
+    botTip: 'عندك سؤال؟ اسأل منارة', chatTitle: 'اسأل منارة', chatSub: 'جاهزة · تختار الأداة وتشغّلها قدامك', askLabel: 'سؤالك',
     askPh: 'مثلًا: أنا مبتدئ، رشّح لي دورة مجانية في تعلم الآلة', send: 'أرسل',
     modeInstant: '⚡ وضع فوري · بدون نموذج', modeAI: '✦ وضع الذكاء الاصطناعي',
     tabPrograms: 'البرامج', tabUnis: 'الجامعات', tabFields: 'المجالات', tabPlan: 'خطتي', onlyFree: 'المجاني والممول فقط',
@@ -515,7 +543,7 @@ const T = {
     ctaAsk: 'Ask Manara', ctaBrowse: 'Browse programs',
     stats: (p, u, f) => [[p, 'verified programs'], [u, 'universities'], [f, 'AI fields'], ['0', 'sign-ins']],
     tryTitle: 'Ask it the way you would ask a friend in the field', trySub: 'Write in Arabic or English. Manara picks the right tool, runs it in front of you, and answers from the result.',
-    chatTitle: 'Ask Manara', chatSub: 'Ready · picks the right tool and runs it in front of you', askLabel: 'Your question',
+    botTip: 'Got a question? Ask Manara', chatTitle: 'Ask Manara', chatSub: 'Ready · picks the right tool and runs it in front of you', askLabel: 'Your question',
     askPh: "e.g. I'm a beginner, recommend a free machine learning course", send: 'Send',
     modeInstant: '⚡ Instant mode · no model', modeAI: '✦ AI mode',
     tabPrograms: 'Programs', tabUnis: 'Universities', tabFields: 'Fields', tabPlan: 'My plan', onlyFree: 'Free and funded only',
@@ -956,6 +984,7 @@ function applyLang() {
   document.title = LANG === 'ar' ? 'منارة · Manara — مرشدك لبرامج الذكاء الاصطناعي' : 'Manara · منارة — your guide to AI study paths';
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  const bb = document.getElementById('botBtn'); if (bb) bb.setAttribute('aria-label', t('chatTitle'));
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   $('#langBtn').textContent = LANG === 'ar' ? 'English' : 'العربية';
   const u = PAGES.filter(p => p.kind === 'university').length, f = PAGES.filter(p => p.kind === 'field').length;
@@ -1044,6 +1073,19 @@ if (reduce || seen || new URLSearchParams(location.search).has('nointro')) intro
 applyLang();
 addMsg(t('welcome'), 'bot');
 requestAnimationFrame(beamFrame);
+
+// chatbot launcher: shows once the hero is passed and the chat is out of view; opens the chat
+(() => {
+  const bot = document.getElementById('bot'), tryEl = document.getElementById('try'), hero = document.querySelector('.hero');
+  let heroOut = false, chatIn = false;
+  const sync = () => bot.classList.toggle('show', heroOut && !chatIn);
+  new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(hero);
+  new IntersectionObserver(([e]) => { chatIn = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(document.querySelector('.panel.chat'));
+  document.getElementById('botBtn').addEventListener('click', () => {
+    tryEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('askInput').focus({ preventScroll: true }), reduce ? 0 : 600);
+  });
+})();
 </script>
 </body>
 </html>

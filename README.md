@@ -2,6 +2,8 @@
   <img src="docs/screenshots/banner.png" alt="Manara · منارة — your guide to AI study paths in Saudi Arabia" width="100%">
 </p>
 
+<p align="center"><img src="docs/assets/manara-bot.svg" alt="Manara chatbot icon" width="92"></p>
+
 <h1 align="center">Manara (منارة) – SDAIA Academy</h1>
 
 <p align="center">
@@ -25,6 +27,8 @@
   <a href="SOURCES.md"><b>🔗 Sources</b></a> ·
   <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a>
 </p>
+
+<p align="center"><img src="docs/screenshots/showcase.png" alt="Manara on desktop and phone" width="100%"></p>
 
 ---
 
@@ -70,28 +74,57 @@ flowchart LR
 
 <p align="center"><img src="docs/screenshots/workflow.png" alt="Manara workflow" width="100%"></p>
 
+### How Manara routes a question
+
+Every message passes the safety check, then `extract_request` decides which path answers it. The model only fills in the request; the paths and the rules are code.
+
+```mermaid
+flowchart LR
+    Q[Learner question] --> G{safety check}
+    G -- "phone · e-mail · ID" --> M[mask it and continue]
+    G -- "ignore your rules" --> X[refuse politely]
+    G -- clean --> E{extract_request}
+    M --> E
+    E -- "what is NLP? · which universities?" --> R[RAG search in ChromaDB]
+    E -- "recommend me a free bootcamp" --> P[recommend_programs + check_eligibility]
+    E -- "tell me about T01" --> D[get_program_details]
+    E -- "field or goal missing" --> C[ask one clarifying question]
+    R -- "not in the sources" --> N[NOT_IN_CORPUS: say so + official link]
+    P -- "learner confirms: save it" --> S[save_learning_plan → plan ID]
+    R --> A[Cited answer]
+    P --> A
+    D --> A
+    S --> A
+```
+
+
 ## 4. Interface
 
-<p align="center"><img src="docs/screenshots/hero.png" alt="Manara landing page" width="100%"></p>
+<p align="center"><img src="docs/screenshots/framed/hero.png" alt="Manara landing page" width="100%"></p>
 
 **The landing page.** A night harbour with one lighthouse: the beam sweeps the sky and lights up the names of real programs, and a live card replays the assistant answering a question.
 
-<p align="center"><img src="docs/screenshots/agent.png" alt="The assistant at work" width="100%"></p>
+<p align="center"><img src="docs/screenshots/framed/agent.png" alt="The assistant at work" width="100%"></p>
 
 **The assistant at work.** Each step appears in the chat as a short plain-language note ("Ranked programs for: Generative AI · bootcamp · free · Riyadh ✓"), and the reply is written from the result, with its source and official link.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/fields.png" alt="Fields and universities"><br><sub><b>Fields & universities</b> — nine AI fields with where to start; eleven universities with what they offer.</sub></td>
-    <td width="50%"><img src="docs/screenshots/english-chat.png" alt="English interface"><br><sub><b>In English</b> — one button switches the whole interface and its direction.</sub></td>
+    <td width="50%"><img src="docs/screenshots/framed/fields.png" alt="Fields and universities"><br><sub><b>Fields & universities</b> — nine AI fields with where to start; eleven universities with what they offer.</sub></td>
+    <td width="50%"><img src="docs/screenshots/framed/english-chat.png" alt="English interface"><br><sub><b>In English</b> — one button switches the whole interface and its direction.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/how.png" alt="How Manara thinks"><br><sub><b>How it thinks</b> — four visible steps; the model explains, the code decides.</sub></td>
-    <td width="50%"><img src="docs/screenshots/sources.png" alt="Official sources"><br><sub><b>Sources</b> — every page with its official link and the date it was checked.</sub></td>
+    <td width="50%"><img src="docs/screenshots/framed/how.png" alt="How Manara thinks"><br><sub><b>How it thinks</b> — four visible steps; the model explains, the code decides.</sub></td>
+    <td width="50%"><img src="docs/screenshots/framed/bot.png" alt="Chatbot button"><br><sub><b>Chatbot button</b> — the lighthouse bubble follows you down the page and opens the chat in one tap.</sub></td>
   </tr>
 </table>
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Manara on a phone" width="260"></p>
+<table>
+  <tr>
+    <td width="62%"><img src="docs/screenshots/framed/sources.png" alt="Official sources"><br><sub><b>Sources</b> — every page with its official link and the date it was checked.</sub></td>
+    <td width="38%" align="center"><img src="docs/screenshots/mobile.png" alt="Manara on a phone" width="230"><br><sub><b>On a phone</b> — the same assistant, sized for one hand.</sub></td>
+  </tr>
+</table>
 
 ## 5. Technologies Used
 
@@ -179,7 +212,22 @@ manara-ai-programs-guide/
 - Conversation memory and application-deadline reminders.
 - A FastAPI service for the assistant, with the same offline tests.
 
-## 11. Acknowledgment
+## 11. Course Requirements
+
+| Requirement (AE-203) | Where |
+|---|---|
+| RAG with source citations | Notebook section 3 · `[U04.1]`-style IDs |
+| Structured output (Pydantic) | `LearnerRequest` · notebook section 4 |
+| Business rules in Python, not the model | `agent/rules.py` · notebook section 6 |
+| Tools and function calling with an agent | `get_program_details`, `save_learning_plan` · notebook sections 5 and 7 |
+| Missing information, unsupported questions, tool failure | Golden dataset cases · [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Evaluation with two runs compared | Notebook section 8 · golden dataset, k=2 vs k=4, LLM judge + Python checks |
+| Interface | Gradio chat in notebook section 9 · web app on GitHub Pages |
+| No exercise hints or task comments | Clean notebook and code |
+| No API key in the repository | `api_key=userdata.get("GROQ_API_KEY")` from Colab Secrets |
+| Professional README with the academy's GitHub | This file · Acknowledgment below |
+
+## 12. Acknowledgment
 
 This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at [SDAIA Academy](https://sdaiaacademy.github.io/ae-203/).
 
