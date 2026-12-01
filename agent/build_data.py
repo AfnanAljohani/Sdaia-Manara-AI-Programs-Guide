@@ -5,6 +5,8 @@ the official link before applying."""
 import json, sys
 from pathlib import Path
 
+import library_data
+
 CHECKED = "2026-12-01"
 
 # ---------------------------------------------------------------- corpus pages (RAG)
@@ -386,7 +388,12 @@ def build():
     refs = {s["ref"] for p in out_pages for s in p["sections"]}
     for c in catalog:
         assert c["ref"] in refs, c
-    data = {"name": "Manara", "checked": CHECKED, "pages": out_pages, "excluded": excluded, "catalog": catalog, "fields": fields}
+    library = library_data.library()
+    assert len(library) == 70 and not refs & {x["ref"] for x in library}
+    data = {"name": "Manara", "checked": CHECKED, "pages": out_pages, "excluded": excluded, "catalog": catalog, "fields": fields,
+            "library": library, "library_kinds": library_data.KINDS, "library_topics": library_data.TOPICS,
+            "library_source": {"url": library_data.SOURCE_PAGE, "checked": library_data.CHECKED},
+            "library_search": {"stop": sorted(set(library_data.STOP_WORDS.split())), "synonyms": library_data.SYNONYMS}}
     return data
 
 if __name__ == "__main__":
@@ -394,4 +401,4 @@ if __name__ == "__main__":
     for target in sys.argv[1:]:
         Path(target).parent.mkdir(parents=True, exist_ok=True)
         Path(target).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(len(data["pages"]), "pages,", sum(len(p["sections"]) for p in data["pages"]), "sections,", len(data["catalog"]), "catalog items")
+    print(len(data["pages"]), "pages,", sum(len(p["sections"]) for p in data["pages"]), "sections,", len(data["catalog"]), "catalog items,", len(data["library"]), "library files")

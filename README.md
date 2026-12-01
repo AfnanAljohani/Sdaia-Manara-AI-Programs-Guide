@@ -34,11 +34,11 @@
 
 ## 1. Project Overview
 
-**Manara** is a bilingual (Arabic / English) AI assistant that guides learners to AI study paths in Saudi Arabia. It tells you **which universities offer AI degrees**, **which bootcamps, courses and certificates fit you**, and **what each field of AI is about** — and every answer comes with its source and the official link.
+**Manara** is a bilingual (Arabic / English) AI assistant that guides learners to AI study paths in Saudi Arabia. It tells you **which universities offer AI degrees**, **which bootcamps, courses and certificates fit you**, **what each field of AI is about**, and **what SDAIA has published on AI** (70 studies, guides and frameworks, 2022–2026) — and every answer comes with its source and the official link.
 
 A question arrives in free Arabic or English. The assistant extracts the learner's profile, retrieves verified pages with RAG, ranks the program catalog with **rules written in Python**, and answers with the section it rests on. **The model never decides which program fits you or whether you may join — the code does.**
 
-> منارة مساعد ذكاء اصطناعي بالعربي والإنجليزي يرشد المتعلمين لبرامج الذكاء الاصطناعي في السعودية: الجامعات اللي تقدّم تخصصاته، والمعسكرات والدورات والشهادات اللي تناسبهم، وشرح مجالاته. كل إجابة معها مصدرها ورابطها الرسمي، وقرار الترشيح يحسبه الكود مو النموذج.
+> منارة مساعد ذكاء اصطناعي بالعربي والإنجليزي يرشد المتعلمين لبرامج الذكاء الاصطناعي في السعودية: الجامعات اللي تقدّم تخصصاته، والمعسكرات والدورات والشهادات اللي تناسبهم، وشرح مجالاته، ومكتبة إصدارات سدايا في الذكاء الاصطناعي من 2022 إلى 2026 (70 ملفًا). كل إجابة معها مصدرها ورابطها الرسمي، وقرار الترشيح يحسبه الكود مو النموذج.
 
 ## 2. Features
 
@@ -52,6 +52,8 @@ A question arrives in free Arabic or English. The assistant extracts the learner
 | ✅ | **Human confirmation** | A learning plan is saved only after the learner confirms |
 | ❓ | **Missing information & unsupported questions** | Asks a clarifying question, or says the answer is not in its verified sources |
 | 🛡️ | **Safety** | Masks phone numbers, e-mails and IDs; refuses prompt-injection text; no keys in the code |
+| 📚 | **SDAIA library** | All 70 SDAIA AI publications from 2022 to 2026 (pages 1–9 of SDAIA's publications page): search by topic, year and type, cited as `[L25.1]` with the official PDF |
+| 💬 | **Chatbot window** | A lighthouse button follows you down the page and opens Manara in a chat window |
 | 🌐 | **Bilingual web app** | Runs in the browser with no key; optional AI mode with your own key |
 
 ## 3. System Workflow
@@ -88,12 +90,14 @@ flowchart LR
     E -- "what is NLP? · which universities?" --> R[RAG search in ChromaDB]
     E -- "recommend me a free bootcamp" --> P[recommend_programs + check_eligibility]
     E -- "tell me about T01" --> D[get_program_details]
+    E -- "SDAIA guides on prompting" --> B[search_sdaia_library]
     E -- "field or goal missing" --> C[ask one clarifying question]
     R -- "not in the sources" --> N[NOT_IN_CORPUS: say so + official link]
     P -- "learner confirms: save it" --> S[save_learning_plan → plan ID]
     R --> A[Cited answer]
     P --> A
     D --> A
+    B --> A
     S --> A
 ```
 
@@ -115,9 +119,13 @@ flowchart LR
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/framed/how.png" alt="How Manara thinks"><br><sub><b>How it thinks</b> — four visible steps; the model explains, the code decides.</sub></td>
-    <td width="50%"><img src="docs/screenshots/framed/bot.png" alt="Chatbot button"><br><sub><b>Chatbot button</b> — the lighthouse bubble follows you down the page and opens the chat in one tap.</sub></td>
+    <td width="50%"><img src="docs/screenshots/framed/bot.png" alt="Chatbot window"><br><sub><b>Chatbot window</b> — the lighthouse button opens Manara anywhere on the page; here it answers from SDAIA's library.</sub></td>
   </tr>
 </table>
+
+<p align="center"><img src="docs/screenshots/framed/library.png" alt="SDAIA library tab" width="100%"></p>
+
+**SDAIA library.** Every AI publication on SDAIA's official publications page, pages 1–9 (70 files, 2022–2026): studies, guides, regulatory documents, the glossary and the radar. Search in Arabic or English, filter by year and type, and open the Arabic or English PDF.
 
 <table>
   <tr>
@@ -143,11 +151,11 @@ flowchart LR
 | Check | Cases | Result |
 |---|---|---|
 | Recommendation rules (pytest, offline) | 15 hand-labelled + 5 rule checks | **20 / 20** |
-| Services and data (pytest, offline) | 10 | **10 / 10** |
-| Web assistant (headless browser) | 21 | **21 / 21** |
-| Golden dataset with Groq — run 1 (k=2) vs run 2 (k=4) | 14 | see `evaluation_comparison.csv` after running the notebook |
+| Services, data and SDAIA library (pytest, offline) | 15 | **15 / 15** |
+| Web assistant (headless browser) | 29 | **29 / 29** |
+| Golden dataset with Groq — run 1 (k=2) vs run 2 (k=4) | 15 | see `evaluation_comparison.csv` after running the notebook |
 
-The golden dataset covers field, university, registration and certificate questions, an unverified diploma advert (must abstain), an out-of-scope question, prompt injection, missing information, two recommendations, a tool failure and PII masking. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
+The golden dataset covers field, university, registration and certificate questions, an unverified diploma advert (must abstain), an out-of-scope question, prompt injection, missing information, two recommendations, an SDAIA library question, a tool failure and PII masking. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## 7. Setup and Run
 
@@ -186,6 +194,7 @@ manara-ai-programs-guide/
 │   ├── manara.py                  data access, tools' services, PII masking, injection check
 │   ├── rules.py                   recommendation & eligibility rules (Python only)
 │   ├── build_data.py              the verified knowledge base, as code
+│   ├── library_data.py            SDAIA's 70 AI publications 2022–2026, with PDF links
 │   ├── data/manara_data.json
 │   └── tests/                     offline pytest suite
 ├── frontend/                      🌐 the web app (GitHub Pages)
@@ -201,6 +210,7 @@ manara-ai-programs-guide/
 ## 9. Limitations
 
 - The assistant depends on its verified knowledge base: 24 programs and 11 universities, checked on 2026-12-01. Programs, dates and fees change, so it always points to the official link.
+- Library search reads titles, types and our summaries of each publication, not the full text of the PDFs; the link opens the original file.
 - Eligibility uses the learner's status only; nationality, GPA, age and other conditions are left to the official page.
 - Incorrect retrieval or extraction can affect an answer; the evaluation measures both.
 - Each question is handled independently (no conversation memory in the notebook agent).
@@ -222,7 +232,8 @@ manara-ai-programs-guide/
 | Tools and function calling with an agent | `get_program_details`, `save_learning_plan` · notebook sections 5 and 7 |
 | Missing information, unsupported questions, tool failure | Golden dataset cases · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Evaluation with two runs compared | Notebook section 8 · golden dataset, k=2 vs k=4, LLM judge + Python checks |
-| Interface | Gradio chat in notebook section 9 · web app on GitHub Pages |
+| Interface | Gradio chat in notebook section 9 · web app on GitHub Pages with a chatbot window |
+| Extra: SDAIA AI publications 2022–2026 | 70 files from SDAIA's publications page (pages 1–9), searchable in the notebook and the web app |
 | No exercise hints or task comments | Clean notebook and code |
 | No API key in the repository | `api_key=userdata.get("GROQ_API_KEY")` from Colab Secrets |
 | Professional README with the academy's GitHub | This file · Acknowledgment below |

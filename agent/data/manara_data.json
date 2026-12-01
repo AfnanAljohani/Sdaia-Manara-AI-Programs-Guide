@@ -1250,5 +1250,1477 @@
    "AI Foundations",
    "F01"
   ]
+ },
+ "library": [
+  {
+   "id": "L01",
+   "ref": "L01.1",
+   "date": "2026-11-26",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "الطبقات التقنية لأنظمة الذكاء الاصطناعي: إطار فني لمعمارية أنظمة الذكاء الاصطناعي",
+   "title_en": "AI Stack: A Technical Framework for AI System Architecture",
+   "summary_ar": "مرجع تقني لبناء أنظمة الذكاء الاصطناعي، ومنها التوليدية والتوكيلية، في ست طبقات أساسية وطبقتين عابرتين، مع ضوابط الحوكمة والأمن لنقل الأنظمة من التجربة إلى الإنتاج.",
+   "summary_en": "A vendor-neutral reference architecture for AI systems, including generative and agentic ones: six core layers and two cross-cutting layers, with governance and security controls for moving from pilots to production.",
+   "topics": [
+    "tech",
+    "agents",
+    "genai",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AI-Stack.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AI-Stack.pdf"
+  },
+  {
+   "id": "L02",
+   "ref": "L02.1",
+   "date": "2026-09-30",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "إطار كفايات البيانات والذكاء الاصطناعي للتعليم العام",
+   "title_en": "Data & AI Competency Framework for K–12 Education",
+   "summary_ar": "يحدد 22 كفاية في البيانات والذكاء الاصطناعي للمتعلمين من 3 إلى 18 سنة، موزعة على خمسة مجالات وخمس فئات عمرية، ويدعم دمجها في المناهج وتقييمها.",
+   "summary_en": "Sets out 22 data and AI competencies for learners aged 3 to 18, across five domains and five age bands, and supports building them into curricula and assessing them.",
+   "topics": [
+    "education",
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Framework-for-K-12-Education-Q3.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Framework-for-K-12-Education-Q3.pdf"
+  },
+  {
+   "id": "L03",
+   "ref": "L03.1",
+   "date": "2026-09-30",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "إطار معايير البرامج الأكاديمية في البيانات والذكاء الاصطناعي",
+   "title_en": "Data & AI Academic Programs Standards Framework",
+   "summary_ar": "معايير لتصميم البرامج الجامعية في علوم البيانات وتحليلاتها والذكاء الاصطناعي من الدبلوم إلى الماجستير: نواتج التعلم ومجالات المعرفة ومستويات الإتقان.",
+   "summary_en": "Standards for designing university programs in data science, analytics and AI from diploma to master's level: learning outcomes, knowledge areas and mastery levels.",
+   "topics": [
+    "education",
+    "data"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf"
+  },
+  {
+   "id": "L04",
+   "ref": "L04.1",
+   "date": "2026-09-30",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "البيانات المصطنعة",
+   "title_en": "Synthetic Data",
+   "summary_ar": "دراسة عن البيانات المصطنعة: أنواعها وطرق توليدها وتطبيقاتها ومخاطرها، وحوكمتها عالميًا وفي المملكة، مع خارطة طريق لتبنيها بمسؤولية.",
+   "summary_en": "A study of synthetic data: its types, how it is generated, where it is used and its risks, its governance worldwide and in Saudi Arabia, and a roadmap for responsible adoption.",
+   "topics": [
+    "data",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/synthetic-data.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/synthetic-data.pdf"
+  },
+  {
+   "id": "L05",
+   "ref": "L05.1",
+   "date": "2026-09-30",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "إطار المعايير المهنية في البيانات والذكاء الاصطناعي",
+   "title_en": "Data & AI Occupational Standards Framework",
+   "summary_ar": "يحدد المهام والمعارف والمهارات المطلوبة لمهن البيانات والذكاء الاصطناعي، ويُستخدم في الأوصاف الوظيفية والتوظيف والشهادات المهنية.",
+   "summary_en": "Defines the tasks, knowledge and skills behind data and AI jobs, for use in job descriptions, hiring, professional development and certifications.",
+   "topics": [
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/DataAIOccupationalStandardsFramework.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/DataAIOccupationalStandardsFramework.pdf"
+  },
+  {
+   "id": "L06",
+   "ref": "L06.1",
+   "date": "2026-09-30",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "إطار معايير البرامج التدريبية في البيانات والذكاء الاصطناعي",
+   "title_en": "Data & AI Training Programs Standards Framework",
+   "summary_ar": "معايير لتصميم البرامج التدريبية في البيانات والذكاء الاصطناعي وتقديمها وتقييمها، من نواتج التعلم إلى الشهادات، لرفع جودتها ومواءمتها مع سوق العمل.",
+   "summary_en": "Standards for designing, delivering and assessing data and AI training programs, from learning outcomes to certificates, so they match national references and the job market.",
+   "topics": [
+    "education",
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/DataAITrainingProgramsStandardsFramework.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/DataAITrainingProgramsStandardsFramework.pdf"
+  },
+  {
+   "id": "L07",
+   "ref": "L07.1",
+   "date": "2026-09-29",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "منهج البيانات والذكاء الاصطناعي لطلبة الجامعات في مختلف التخصصات",
+   "title_en": "Cross-Disciplinary Data & AI Curriculum for University Students",
+   "summary_ar": "منهج جامعي مشترك لكل التخصصات: مفاهيم الذكاء الاصطناعي وحدوده، وأساسيات البيانات، وكيف تتعلم الآلة، والذكاء الاصطناعي التوليدي والاستخدام المسؤول.",
+   "summary_en": "A shared university curriculum for every major: what AI is and is not, data basics, how machines learn, generative AI, verification and responsible use.",
+   "topics": [
+    "education",
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Data-AI-Curriculum-University-Students.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Data-AI-Curriculum-University-Students.pdf"
+  },
+  {
+   "id": "L08",
+   "ref": "L08.1",
+   "date": "2026-09-01",
+   "year": 2026,
+   "kind": "glossary",
+   "title_ar": "معجم البيانات والذكاء الاصطناعي",
+   "title_en": "Data and AI Glossary",
+   "summary_ar": "معجم يوحّد مصطلحات البيانات والذكاء الاصطناعي بالعربي، للباحثين والممارسين والإعلاميين.",
+   "summary_en": "A glossary that standardises data and AI terms in Arabic for researchers, practitioners and journalists.",
+   "topics": [
+    "data",
+    "tech"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications15.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications15.pdf"
+  },
+  {
+   "id": "L09",
+   "ref": "L09.1",
+   "date": "2026-08-30",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "حالة الذكاء الاصطناعي",
+   "title_en": "State of AI",
+   "summary_ar": "تقرير عن تقدم الذكاء الاصطناعي في المملكة منذ 2023: الإشادات العالمية والجهود الوطنية.",
+   "summary_en": "A report on Saudi Arabia's progress in AI since 2023: international recognition and national efforts.",
+   "topics": [
+    "saudi",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/State-of-AI.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/State-of-AI.pdf"
+  },
+  {
+   "id": "L10",
+   "ref": "L10.1",
+   "date": "2026-06-30",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "مستقبل تجربة العملاء: من الذكاء الاصطناعي التوليدي إلى التوكيلي",
+   "title_en": "The Future of Customer Experience: From Generative AI to Agentic AI",
+   "summary_ar": "دراسة عن انتقال خدمة العملاء إلى أنظمة توكيلية تنفّذ المهام وتستبق الاحتياج، والتقنيات اللازمة لذلك في المملكة.",
+   "summary_en": "How customer service is moving to agentic systems that carry out tasks and anticipate needs, and the technology behind that shift in Saudi Arabia.",
+   "topics": [
+    "agents",
+    "genai",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GenAIImpactCitizen.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GenAIImpactCitizen.pdf"
+  },
+  {
+   "id": "L11",
+   "ref": "L11.1",
+   "date": "2026-06-01",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "مبادئ الذكاء الاصطناعي في الإعلام",
+   "title_en": "AI Principles in Media",
+   "summary_ar": "مبادئ لاستخدام الذكاء الاصطناعي بمسؤولية وأمان في كل مراحل إنتاج المحتوى الإعلامي.",
+   "summary_en": "Principles for responsible and safe use of AI across the life cycle of media content.",
+   "topics": [
+    "ethics",
+    "governance",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIPrinciplesMediaAr.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIPrinciplesMedia.pdf"
+  },
+  {
+   "id": "L12",
+   "ref": "L12.1",
+   "date": "2026-05-01",
+   "year": 2026,
+   "kind": "guide",
+   "title_ar": "تحيزات الذكاء الاصطناعي",
+   "title_en": "AI Bias Reference Guide",
+   "summary_ar": "دليل مرجعي لأنواع التحيز في أنظمة الذكاء الاصطناعي: كيف تنشأ، وأثرها بأمثلة واقعية، وطرق الحد منها.",
+   "summary_en": "A reference guide to the kinds of bias in AI systems: how they arise, their real-world effects with examples, and ways to reduce them.",
+   "topics": [
+    "ethics"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AR-AI-BIAS.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf"
+  },
+  {
+   "id": "L13",
+   "ref": "L13.1",
+   "date": "2026-04-20",
+   "year": 2026,
+   "kind": "regulatory",
+   "title_ar": "كتيب معامل تحليل البيانات",
+   "title_en": "Data Analysis Labs Booklet",
+   "summary_ar": "يشرح معامل تحليل البيانات وأهدافها وهيكلها ودور بنك البيانات الوطني في تمكينها، مع ضوابط حوكمتها.",
+   "summary_en": "Explains data analysis labs, their goals and structure, the National Data Bank's role in enabling them, and their governance controls.",
+   "topics": [
+    "data",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Data%20Analysis%20Labs%20Booklet-ar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Data%20Analysis%20Labs%20Booklet.pdf"
+  },
+  {
+   "id": "L14",
+   "ref": "L14.1",
+   "date": "2026-04-15",
+   "year": 2026,
+   "kind": "guide",
+   "title_ar": "هندسة الأوامر: دليل المطورين",
+   "title_en": "Prompt Engineering Developers Guide",
+   "summary_ar": "دليل للمبرمجين لكتابة أوامر فعالة للنماذج اللغوية الكبيرة في تطوير البرمجيات، مع تطبيقات عملية.",
+   "summary_en": "A guide for software developers on writing effective prompts for large language models, with practical coding applications.",
+   "topics": [
+    "prompt",
+    "llm"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineeringDevelopersGuide-ar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineeringDevelopersGuide.pdf"
+  },
+  {
+   "id": "L15",
+   "ref": "L15.1",
+   "date": "2026-04-14",
+   "year": 2026,
+   "kind": "guide",
+   "title_ar": "الدليل الإرشادي لهندسة الأوامر في التعليم",
+   "title_en": "Prompt Engineering Guide in Education",
+   "summary_ar": "دليل للمعلمين والطلاب والإدارات التعليمية لكتابة أوامر جيدة لأدوات الذكاء الاصطناعي التوليدي في التعليم.",
+   "summary_en": "A guide for teachers, students and school leaders on writing good prompts for generative AI tools in education.",
+   "topics": [
+    "prompt",
+    "education",
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineeringGuideEducation-ar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineeringGuideEducation.pdf"
+  },
+  {
+   "id": "L16",
+   "ref": "L16.1",
+   "date": "2026-04-02",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "الذكاء الاصطناعي وأثره في الإنتاجية",
+   "title_en": "The Impact of Artificial Intelligence on Productivity",
+   "summary_ar": "دراسة عن أثر الذكاء الاصطناعي في الإنتاجية: تسريع المهام ورفع جودة المخرجات ودعم القرار في القطاعات المختلفة.",
+   "summary_en": "How AI reshapes productivity: faster tasks, better output and stronger decisions across sectors.",
+   "topics": [
+    "strategy",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/TheImpactAlProductivityAr.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/TheImpactAlProductivityEn.pdf"
+  },
+  {
+   "id": "L17",
+   "ref": "L17.1",
+   "date": "2026-04-01",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "البرمجة التوليدية",
+   "title_en": "Vibe Coding",
+   "summary_ar": "أفضل الممارسات لاستخدام أدوات الذكاء الاصطناعي التوكيلي في تطوير البرمجيات عبر مراحل دورة التطوير، وتحدياتها.",
+   "summary_en": "Best practices for using agentic AI coding tools across the software development life cycle, and the challenges that come with them.",
+   "topics": [
+    "agents",
+    "genai",
+    "llm"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/VibeCoding-ar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/VibeCoding-en.pdf"
+  },
+  {
+   "id": "L18",
+   "ref": "L18.1",
+   "date": "2026-04-01",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي",
+   "title_en": "National AI Risk Management Framework",
+   "summary_ar": "منهجية للجهات الحكومية والخاصة لتحديد مخاطر الذكاء الاصطناعي وتقييمها ومعالجتها ومراقبتها، لتعزيز موثوقية الحلول.",
+   "summary_en": "A method for public and private organisations to identify, assess, treat and monitor AI risks, so AI solutions can be trusted.",
+   "topics": [
+    "governance",
+    "ethics"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf"
+  },
+  {
+   "id": "L19",
+   "ref": "L19.1",
+   "date": "2026-01-28",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "التقرير الختامي للمؤتمر الدولي لبناء القدرات في البيانات والذكاء الاصطناعي (ICAN)",
+   "title_en": "International Conference on Capacity Building in Data and AI (ICAN 2026)",
+   "summary_ar": "تقرير مؤتمر ICAN عن بناء القدرات الوطنية في البيانات والذكاء الاصطناعي ومواءمة التعليم مع سوق العمل.",
+   "summary_en": "The final report of the ICAN conference on building national data and AI capability and aligning education with the job market.",
+   "topics": [
+    "events",
+    "careers",
+    "education"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ICANFinalReport.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ICANFinalReport.pdf"
+  },
+  {
+   "id": "L20",
+   "ref": "L20.1",
+   "date": "2026-01-01",
+   "year": 2026,
+   "kind": "study",
+   "title_ar": "مشتريات الذكاء الاصطناعي في القطاع الحكومي",
+   "title_en": "AI Procurement in Government Sector",
+   "summary_ar": "أفضل الممارسات العالمية في شراء حلول الذكاء الاصطناعي للجهات الحكومية، وحلول لتحدياتها.",
+   "summary_en": "International best practice for government purchasing of AI solutions, and ways around the usual obstacles.",
+   "topics": [
+    "governance",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIProcurementGovernmentSector-ar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIProcurementGovernmentSector.pdf"
+  },
+  {
+   "id": "L21",
+   "ref": "L21.1",
+   "date": "2025-12-21",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "النماذج اللغوية العربية الكبيرة: تحليل الوضع الراهن والفرص المستقبلية",
+   "title_en": "Large Arabic Language Models: Analysis of Current State and Future Prospects",
+   "summary_ar": "دراسة عن واقع تطوير النماذج اللغوية العربية ومؤشرات تقييمها وتحدياتها والفرص المتاحة.",
+   "summary_en": "The current state of Arabic large language models, how they are evaluated, their challenges and the opportunities ahead.",
+   "topics": [
+    "llm",
+    "genai",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AnalysisofCurrentStateandFutureProspects.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AnalysisofCurrentStateandFutureProspects.pdf"
+  },
+  {
+   "id": "L22",
+   "ref": "L22.1",
+   "date": "2025-09-26",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "+100 أداة ذكاء اصطناعي لزيادة إنتاجية الأعمال",
+   "title_en": "+100 AI Productivity Tools",
+   "summary_ar": "أكثر من 100 أداة ذكاء اصطناعي للموظفين، مصنفة في 12 مجالًا منها التسويق والتصميم والبرمجة والتعليم والبحث.",
+   "summary_en": "Over 100 AI tools for employees, grouped into 12 areas such as marketing, design, coding, education and research.",
+   "topics": [
+    "genai",
+    "sectors",
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Al-ProductivityTools.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Al-ProductivityTools.pdf"
+  },
+  {
+   "id": "L23",
+   "ref": "L23.1",
+   "date": "2025-09-14",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "استشراف حوكمة الذكاء العام الاصطناعي: الوضع الحالي والتطلعات المستقبلية",
+   "title_en": "Artificial General Intelligence: Current State and Future Prospects",
+   "summary_ar": "تحليل لحوكمة الذكاء الاصطناعي العام: العوامل المؤثرة والمخاطر والاعتبارات التنظيمية، مع توصيات استراتيجية.",
+   "summary_en": "An analysis of artificial general intelligence governance: drivers, risks and regulatory questions, with strategic recommendations.",
+   "topics": [
+    "governance",
+    "tech"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+  },
+  {
+   "id": "L24",
+   "ref": "L24.1",
+   "date": "2025-09-10",
+   "year": 2025,
+   "kind": "radar",
+   "title_ar": "رادار البيانات والذكاء الاصطناعي",
+   "title_en": "Data & AI Radar",
+   "summary_ar": "يرصد أحدث تقنيات البيانات والذكاء الاصطناعي ويصنفها حسب النضج والانتشار في أربعة مستويات، مع استخداماتها.",
+   "summary_en": "Tracks the latest data and AI technologies and places each on four levels of maturity and adoption, with its main uses.",
+   "topics": [
+    "tech",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Data-And-AIRadar.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Data-And-AIRadar.pdf"
+  },
+  {
+   "id": "L25",
+   "ref": "L25.1",
+   "date": "2025-08-31",
+   "year": 2025,
+   "kind": "guide",
+   "title_ar": "هندسة الأوامر: دليل المستخدم المهني",
+   "title_en": "Prompt Engineering: A Professional User's Guide",
+   "summary_ar": "ممارسات عملية لكتابة الأوامر للحصول على نتائج أدق وأسرع من النماذج اللغوية في العمل.",
+   "summary_en": "Practical prompting techniques for getting better, faster results from language models at work.",
+   "topics": [
+    "prompt",
+    "llm"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineering.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/PromptEngineering.pdf"
+  },
+  {
+   "id": "L26",
+   "ref": "L26.1",
+   "date": "2025-08-27",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "التزييف العميق: المخاطر والفرص المحتملة",
+   "title_en": "Deepfake: Potential Risks and Opportunities",
+   "summary_ar": "دراسة عن أنواع التزييف العميق ومخاطره واستخداماته الإيجابية، وتجارب الدول في التعامل معه.",
+   "summary_en": "The main kinds of deepfakes, their risks and positive uses, and how different countries respond to them.",
+   "topics": [
+    "ethics",
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/DeepfakeStudy.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/DeepfakeStudy.pdf"
+  },
+  {
+   "id": "L27",
+   "ref": "L27.1",
+   "date": "2025-07-09",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "الذكاء الاصطناعي التوكيلي",
+   "title_en": "Agentic AI: Technologies and National Applications",
+   "summary_ar": "دراسة عن إمكانات الذكاء الاصطناعي التوكيلي وتطبيقاته المحتملة في المملكة وفرصه وتحدياته وأثره الاقتصادي.",
+   "summary_en": "What agentic AI can do, where it could be used in Saudi Arabia, and its opportunities, challenges and economic impact.",
+   "topics": [
+    "agents",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Agentic_AI_090725.V.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Agentic_AI_090725.V.pdf"
+  },
+  {
+   "id": "L28",
+   "ref": "L28.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "regulatory",
+   "title_ar": "مبادئ الذكاء الاصطناعي - للجهات الحكومية",
+   "title_en": "Generative Artificial Intelligence for Government",
+   "summary_ar": "إرشادات لموظفي الجهات الحكومية لاستخدام الذكاء الاصطناعي التوليدي بأمان، مع حماية الخصوصية والالتزام بالأنظمة.",
+   "summary_en": "Guidance for government staff on using generative AI safely, protecting privacy and following Saudi regulations.",
+   "topics": [
+    "genai",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIGuidelinesForGovernment.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIGuidelinesForGovernment.pdf"
+  },
+  {
+   "id": "L29",
+   "ref": "L29.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "regulatory",
+   "title_ar": "مبادئ الذكاء الاصطناعي - للعموم",
+   "title_en": "Generative Artificial Intelligence for Public",
+   "summary_ar": "إرشادات للجمهور لاستخدام الذكاء الاصطناعي التوليدي بأمان ومسؤولية.",
+   "summary_en": "Guidance for the public on using generative AI safely and responsibly.",
+   "topics": [
+    "genai",
+    "ethics"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIGuidelinesForTheGeneralPublic.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIGuidelinesForTheGeneralPublic.pdf"
+  },
+  {
+   "id": "L30",
+   "ref": "L30.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "regulatory",
+   "title_ar": "مبادئ أخلاقيات الذكاء الاصطناعي",
+   "title_en": "AI Ethics Principles",
+   "summary_ar": "المبادئ الأخلاقية لتطوير أنظمة الذكاء الاصطناعي واستخدامها في المملكة.",
+   "summary_en": "The ethical principles for building and using AI systems in Saudi Arabia.",
+   "topics": [
+    "ethics",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIEthicsGuidelines.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIEthicsGuidelines.pdf"
+  },
+  {
+   "id": "L31",
+   "ref": "L31.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "profile",
+   "title_ar": "أدوات تنظيم سوق الذكاء الاصطناعي",
+   "title_en": "AI Market Regulation Tools",
+   "summary_ar": "أدوات لاعتماد شركات ومنتجات الذكاء الاصطناعي وتعزيز موثوقيتها، والمواصفات المعتمدة لتنظيم السوق.",
+   "summary_en": "Tools for certifying AI companies and products and the standards used to regulate the AI market.",
+   "topics": [
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIMarketGovernanceTools.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIMarketGovernanceTools.pdf"
+  },
+  {
+   "id": "L32",
+   "ref": "L32.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "regulatory",
+   "title_ar": "مبادئ التزييف العميق",
+   "title_en": "Deepfakes: Mitigating Risks While Fostering Innovation",
+   "summary_ar": "مبادئ للتعامل مع مخاطر التزييف العميق، مثل التضليل وانتهاك الخصوصية، دون إيقاف الابتكار.",
+   "summary_en": "Principles for handling deepfake risks such as misinformation and privacy harm without blocking innovation.",
+   "topics": [
+    "ethics",
+    "genai",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GuidelinesOnDeepfakeEthics.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GuidelinesOnDeepfakeEthics.pdf"
+  },
+  {
+   "id": "L33",
+   "ref": "L33.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "profile",
+   "title_ar": "مبادرة المركز الدولي لأبحاث وأخلاقيات الذكاء الاصطناعي (ICAIRE)",
+   "title_en": "The International Center for AI Research and Ethics (ICAIRE) Initiative",
+   "summary_ar": "قصة تأسيس المركز الدولي لأبحاث وأخلاقيات الذكاء الاصطناعي ومراحل اعتماده ودوره في التعاون الدولي.",
+   "summary_en": "How the International Center for AI Research and Ethics was founded, its milestones and its role in international cooperation.",
+   "topics": [
+    "ethics",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIResearchEthicsICAIREInitiative.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIResearchEthicsICAIREInitiative.pdf"
+  },
+  {
+   "id": "L34",
+   "ref": "L34.1",
+   "date": "2025-05-15",
+   "year": 2025,
+   "kind": "regulatory",
+   "title_ar": "إطار تبني الذكاء الاصطناعي",
+   "title_en": "Artificial Intelligence Adoption Framework",
+   "summary_ar": "إطار وطني يساعد الجهات الحكومية والخاصة على الاستعداد لتبني الذكاء الاصطناعي بالحوكمة والتنفيذ المستدام.",
+   "summary_en": "A national framework that helps public and private organisations get ready to adopt AI, with governance and sustainable delivery.",
+   "topics": [
+    "strategy",
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/FrameworkForAIAdoption.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/FrameworkForAIAdoption.pdf"
+  },
+  {
+   "id": "L35",
+   "ref": "L35.1",
+   "date": "2025-03-25",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "الذكاء الاصطناعي التوليدي: آفاق واعدة لمستقبل أفضل",
+   "title_en": "Generative AI: Promising Prospects for a Better Future",
+   "summary_ar": "دراسة ترى أن نجاح الذكاء الاصطناعي التوليدي يحتاج خمسة أبعاد: البنية والبيانات، والبحث، والتمويل، والمهارات، والتنظيم.",
+   "summary_en": "Argues that generative AI needs five things in place: infrastructure and data, research, funding, skills and regulation.",
+   "topics": [
+    "genai",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GenerativeAI.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GenerativeAI.pdf"
+  },
+  {
+   "id": "L36",
+   "ref": "L36.1",
+   "date": "2025-01-22",
+   "year": 2025,
+   "kind": "study",
+   "title_ar": "التحيز في أنظمة الذكاء الاصطناعي",
+   "title_en": "Bias in AI Systems",
+   "summary_ar": "مصادر التحيز في دورة حياة أنظمة الذكاء الاصطناعي وطرق إدارتها، مع إرشادات لثقافة مؤسسية تكتشفه وتبلّغ عنه.",
+   "summary_en": "Where bias enters the AI life cycle and how to manage it, with advice on building a culture that detects and reports it.",
+   "topics": [
+    "ethics"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/BiasInAISystems.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/BiasInAISystems.pdf"
+  },
+  {
+   "id": "L37",
+   "ref": "L37.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع الصحة",
+   "title_en": "AI Use Cases in the Health Sector",
+   "summary_ar": "أبرز استخدامات الذكاء الاصطناعي في الصحة وتجارب دولية ناجحة وتوقعات مستقبلية.",
+   "summary_en": "Key AI use cases in health care, successful international examples and future expectations.",
+   "topics": [
+    "sectors",
+    "health"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInHealth.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInHealth.pdf"
+  },
+  {
+   "id": "L38",
+   "ref": "L38.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع الإعلام",
+   "title_en": "AI Use Cases in the Media Sector",
+   "summary_ar": "دور الذكاء الاصطناعي في الإعلام وأبرز حالات استخدامه وأمثلة لحلول طُورت لتحدياته.",
+   "summary_en": "AI's role in media, its main use cases and examples of solutions built for the sector's challenges.",
+   "topics": [
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInMedia.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInMedia.pdf"
+  },
+  {
+   "id": "L39",
+   "ref": "L39.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع البلدية",
+   "title_en": "AI Use Cases in the Municipal Sector",
+   "summary_ar": "أبرز استخدامات الذكاء الاصطناعي في الخدمات البلدية وتجارب دولية وتوقعات مستقبلية.",
+   "summary_en": "Key AI use cases in municipal services, international examples and future expectations.",
+   "topics": [
+    "sectors",
+    "cities"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInMunicipal.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInMunicipal.pdf"
+  },
+  {
+   "id": "L40",
+   "ref": "L40.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع الأمن",
+   "title_en": "AI Use Cases in the Security Sector",
+   "summary_ar": "استخدامات الذكاء الاصطناعي في القطاع الأمني وتجارب دولية وتوقعات مستقبلية.",
+   "summary_en": "AI use cases in the security sector, international examples and future expectations.",
+   "topics": [
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInSecurity.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInSecurity.pdf"
+  },
+  {
+   "id": "L41",
+   "ref": "L41.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع التعليم",
+   "title_en": "AI Use Cases in the Education Sector",
+   "summary_ar": "استخدامات الذكاء الاصطناعي في التعليم وتجارب دولية ناجحة ودور سدايا في دعم العملية التعليمية.",
+   "summary_en": "AI use cases in education, successful international examples and SDAIA's role in supporting learning.",
+   "topics": [
+    "sectors",
+    "education"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInEducation.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInEducation.pdf"
+  },
+  {
+   "id": "L42",
+   "ref": "L42.1",
+   "date": "2024-11-15",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالات استخدام الذكاء الاصطناعي في قطاع الطاقة",
+   "title_en": "AI Use Cases in the Energy Sector",
+   "summary_ar": "استخدامات الذكاء الاصطناعي في الطاقة مع دراسات حالة توضح أثره في نمو القطاع.",
+   "summary_en": "AI use cases in energy, with case studies showing its effect on the sector's growth.",
+   "topics": [
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInEnergy.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AIInEnergy.pdf"
+  },
+  {
+   "id": "L43",
+   "ref": "L43.1",
+   "date": "2024-11-02",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "واحة الابتكار: الذكاء الاصطناعي التوليدي في المملكة العربية السعودية",
+   "title_en": "Innovation Oasis: The Generative AI Landscape in Saudi Arabia",
+   "summary_ar": "مشهد الذكاء الاصطناعي التوليدي في المملكة: أثره الاقتصادي ومخاطره وفرصه والخطوات القادمة.",
+   "summary_en": "The generative AI landscape in Saudi Arabia: economic impact, risks, opportunities and next steps.",
+   "topics": [
+    "genai",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Innovation-Oasis-0909.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Innovation-Oasis-0909.pdf"
+  },
+  {
+   "id": "L44",
+   "ref": "L44.1",
+   "date": "2024-10-19",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "النماذج اللغوية الصغيرة والمتخصصة",
+   "title_en": "Small and Specialized Language Models",
+   "summary_ar": "تعريف بالنماذج اللغوية الصغيرة والمتخصصة وخصائصها وتطبيقاتها وأمثلة منها، ومخاطرها.",
+   "summary_en": "An introduction to small and specialised language models: features, applications, available examples and risks.",
+   "topics": [
+    "llm",
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SmallAndSpecializedLanguageModels.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SmallAndSpecializedLanguageModels.pdf"
+  },
+  {
+   "id": "L45",
+   "ref": "L45.1",
+   "date": "2024-09-30",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "معادلة النمو الجديدة: فرصة الذكاء الاصطناعي التوليدي في المملكة العربية السعودية",
+   "title_en": "The New Growth Algebra: Saudi Arabia's Generative AI Opportunity",
+   "summary_ar": "كيف يدعم الذكاء الاصطناعي التوليدي اقتصاد المملكة ويغيّر الوظائف، واستراتيجيات بناء منظومة مسؤولة.",
+   "summary_en": "How generative AI can grow the Saudi economy and change jobs, and strategies for a responsible AI ecosystem.",
+   "topics": [
+    "genai",
+    "saudi",
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GrowthAlgebra.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GrowthAlgebra.pdf"
+  },
+  {
+   "id": "L46",
+   "ref": "L46.1",
+   "date": "2024-09-10",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "القمة العالمية للذكاء الاصطناعي بنسختها الثالثة 2024",
+   "title_en": "GAIN Summit 2024",
+   "summary_ar": "تقرير النسخة الثالثة من القمة العالمية للذكاء الاصطناعي في الرياض ومحاورها ونتائجها.",
+   "summary_en": "The report of the third Global AI Summit (GAIN) in Riyadh: its themes and outcomes.",
+   "topics": [
+    "events",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GAIN.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GAIN.pdf"
+  },
+  {
+   "id": "L47",
+   "ref": "L47.1",
+   "date": "2024-09-01",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "حالة الذكاء الاصطناعي في المملكة العربية السعودية",
+   "title_en": "State of AI in Saudi Arabia",
+   "summary_ar": "نظرة شاملة على تقدم المملكة في الذكاء الاصطناعي والإشادات العالمية بجهودها.",
+   "summary_en": "An overview of Saudi Arabia's progress in AI and the international recognition it has received.",
+   "topics": [
+    "saudi",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/StateofAIinSaudiArabia.pdf"
+  },
+  {
+   "id": "L48",
+   "ref": "L48.1",
+   "date": "2024-06-13",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "نحو بناء مدن ذكية آمنة",
+   "title_en": "Towards Building Safe Smart Cities",
+   "summary_ar": "أهمية الأمن السيبراني في المدن الذكية بالمملكة، وأبرز التهديدات وأفضل الممارسات لمواجهتها.",
+   "summary_en": "Why cybersecurity matters for Saudi smart cities, the main threats and best practices against them.",
+   "topics": [
+    "cities"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/TowardsBuildingsSafeSmartCities.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/TowardsBuildingsSafeSmartCities.pdf"
+  },
+  {
+   "id": "L49",
+   "ref": "L49.1",
+   "date": "2024-06-02",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "الذكاء الاصطناعي في المدن الذكية",
+   "title_en": "AI in Smart Cities",
+   "summary_ar": "استخدامات الذكاء الاصطناعي في المدن الذكية مع تجارب عالمية وجهود سدايا وتوقعات مستقبلية.",
+   "summary_en": "How AI is used in smart cities, with international examples, SDAIA's work and future expectations.",
+   "topics": [
+    "cities",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AI-in-Smart-Cities.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AI-in-Smart-Cities.pdf"
+  },
+  {
+   "id": "L50",
+   "ref": "L50.1",
+   "date": "2024-04-11",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "دليل أخلاقيات الذكاء الاصطناعي للتنفيذيين",
+   "title_en": "AI Ethics Guide for Executives",
+   "summary_ar": "دليل مبسط للقيادات عن أخلاقيات الذكاء الاصطناعي ومبادئها وأفضل ممارسات تطبيقها.",
+   "summary_en": "A plain guide for leaders on AI ethics, its principles and how to apply them.",
+   "topics": [
+    "ethics",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications07.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications07.pdf"
+  },
+  {
+   "id": "L51",
+   "ref": "L51.1",
+   "date": "2024-04-11",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "دليل الذكاء الاصطناعي للتنفيذيين",
+   "title_en": "AI Guide for Executives",
+   "summary_ar": "يشرح للقيادات تقنيات الذكاء الاصطناعي ومصطلحاته وتطبيقاته وكيف تبني الجهات استراتيجية التحول.",
+   "summary_en": "Explains AI technologies, terms and applications to leaders, and how organisations plan their AI transformation.",
+   "topics": [
+    "strategy",
+    "tech"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications09.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications09.pdf"
+  },
+  {
+   "id": "L52",
+   "ref": "L52.1",
+   "date": "2024-04-11",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "دليل استراتيجية الذكاء الاصطناعي للتنفيذيين",
+   "title_en": "AI Strategy Guide for Executives",
+   "summary_ar": "خارطة طريق للقيادات لبناء استراتيجية الذكاء الاصطناعي في القطاعين الحكومي والخاص.",
+   "summary_en": "A roadmap for leaders in the public and private sectors to build an AI strategy.",
+   "topics": [
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications13.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications13.pdf"
+  },
+  {
+   "id": "L53",
+   "ref": "L53.1",
+   "date": "2024-04-11",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "دليل علم البيانات للتنفيذيين",
+   "title_en": "Data Analytics Guide for Executives",
+   "summary_ar": "يعرّف القيادات بعلم البيانات ومجالاته واستراتيجيات بناء بيانات فعالة واتجاهاته.",
+   "summary_en": "Introduces data science, its areas, how to build an effective data strategy and where the field is going.",
+   "topics": [
+    "data",
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%84%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D9%8A%D9%86.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications08.pdf"
+  },
+  {
+   "id": "L54",
+   "ref": "L54.1",
+   "date": "2024-04-11",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "دليل تبني أنظمة الذكاء الاصطناعي",
+   "title_en": "AI Adoption Guide for Executives",
+   "summary_ar": "خيارات تبني أنظمة الذكاء الاصطناعي ومزايا كل خيار، ومراحل بناء الأنظمة وشرائها.",
+   "summary_en": "The options for adopting AI systems with the pros and cons of each, and the stages of building or buying them.",
+   "topics": [
+    "strategy"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AdoptionOfArtificialIntelligenceSystemsGuidleline.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/AdoptionOfArtificialIntelligenceSystemsGuidleline.pdf"
+  },
+  {
+   "id": "L55",
+   "ref": "L55.1",
+   "date": "2024-02-12",
+   "year": 2024,
+   "kind": "study",
+   "title_ar": "المنتدى العالمي للمدن الذكية",
+   "title_en": "Global Smart City Forum",
+   "summary_ar": "تقرير المنتدى العالمي للمدن الذكية 2024 في المملكة: محاوره وجلساته ومبادراته.",
+   "summary_en": "The report of the Global Smart City Forum 2024 held in Saudi Arabia: its themes, sessions and initiatives.",
+   "topics": [
+    "cities",
+    "events"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/globalSmartCity.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/globalSmartCity.pdf"
+  },
+  {
+   "id": "L56",
+   "ref": "L56.1",
+   "date": "2024-01-04",
+   "year": 2024,
+   "kind": "guide",
+   "title_ar": "الذكاء الاصطناعي التوليدي في الترفيه",
+   "title_en": "Generative AI in Entertainment",
+   "summary_ar": "استخدامات الذكاء الاصطناعي التوليدي وأدواته في الترفيه، وآثاره المتوقعة ومخاطره.",
+   "summary_en": "How generative AI and its tools are used in entertainment, and its expected effects and risks.",
+   "topics": [
+    "genai",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GenerativeAIInEntertainment.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GenerativeAIInEntertainment.pdf"
+  },
+  {
+   "id": "L57",
+   "ref": "L57.1",
+   "date": "2023-12-27",
+   "year": 2023,
+   "kind": "guide",
+   "title_ar": "التدريب الاحترافي في مجالات البيانات والذكاء الاصطناعي",
+   "title_en": "Professional Training in the Fields of Data & AI",
+   "summary_ar": "دورات إلكترونية وشهادات احترافية في البيانات والذكاء الاصطناعي مرتبة حسب المسمى الوظيفي، ومبادرات المملكة للتأهيل.",
+   "summary_en": "Online courses and professional certificates in data and AI, organised by job title, plus Saudi upskilling initiatives.",
+   "topics": [
+    "careers",
+    "education"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ProfessionalTrainingInTheFieldsOfDataAi.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ProfessionalTrainingInTheFieldsOfDataAi.pdf"
+  },
+  {
+   "id": "L58",
+   "ref": "L58.1",
+   "date": "2023-12-21",
+   "year": 2023,
+   "kind": "guide",
+   "title_ar": "المهن في مجالات البيانات والذكاء الاصطناعي",
+   "title_en": "Professions in the Fields of Data & AI",
+   "summary_ar": "أبرز مهن البيانات والذكاء الاصطناعي ومسؤولياتها ومهاراتها، وكيف تطوّر مهاراتك.",
+   "summary_en": "The main data and AI jobs, their responsibilities and skills, and how to build those skills.",
+   "topics": [
+    "careers"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Professions-in-the-Fields-of-Data-Ai.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Professions-in-the-Fields-of-Data-Ai.pdf"
+  },
+  {
+   "id": "L59",
+   "ref": "L59.1",
+   "date": "2023-11-20",
+   "year": 2023,
+   "kind": "guide",
+   "title_ar": "النماذج اللغوية الكبيرة",
+   "title_en": "Large Language Models",
+   "summary_ar": "لمحة عن النماذج اللغوية الكبيرة واستخداماتها وأبرز نماذجها ومخاطرها وأفضل ممارسات تطويرها.",
+   "summary_en": "An overview of large language models, their uses, leading models, risks and good development practice.",
+   "topics": [
+    "llm",
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/generative_AI.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/generative_AI.pdf"
+  },
+  {
+   "id": "L60",
+   "ref": "L60.1",
+   "date": "2023-11-19",
+   "year": 2023,
+   "kind": "guide",
+   "title_ar": "الذكاء الاصطناعي التوليدي في التعليم",
+   "title_en": "Generative AI in Education",
+   "summary_ar": "إرشادات للطلاب والأساتذة والإدارات للاستفادة من الذكاء الاصطناعي التوليدي في التعليم، مع أخلاقياته ومخاطره.",
+   "summary_en": "Guidance for students, teachers and administrators on using generative AI in education, with its ethics and risks.",
+   "topics": [
+    "genai",
+    "education"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GenAIE.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GenAIE.pdf"
+  },
+  {
+   "id": "L61",
+   "ref": "L61.1",
+   "date": "2023-11-08",
+   "year": 2023,
+   "kind": "study",
+   "title_ar": "الحوسبة السحابية",
+   "title_en": "Cloud Computing",
+   "summary_ar": "تجارب عالمية في الحوسبة السحابية والسحابة الحكومية، وتجربة المملكة في بناء بنية سحابية.",
+   "summary_en": "International experience with cloud and government cloud, and Saudi Arabia's own cloud infrastructure.",
+   "topics": [
+    "tech",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/CloudComputing.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/CloudComputing.pdf"
+  },
+  {
+   "id": "L62",
+   "ref": "L62.1",
+   "date": "2023-11-05",
+   "year": 2023,
+   "kind": "guide",
+   "title_ar": "الذكاء الاصطناعي التوليدي",
+   "title_en": "Generative AI",
+   "summary_ar": "تعريف بالذكاء الاصطناعي التوليدي ومكوناته وأنواعه وحالات استخدامه وفوائده ومخاطره وطريقة تبنيه.",
+   "summary_en": "An introduction to generative AI: components, types, use cases, benefits, risks and how to adopt it.",
+   "topics": [
+    "genai"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Generative-AI.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Generative-AI.pdf"
+  },
+  {
+   "id": "L63",
+   "ref": "L63.1",
+   "date": "2023-05-09",
+   "year": 2023,
+   "kind": "study",
+   "title_ar": "المعايير العالمية للذكاء الاصطناعي",
+   "title_en": "Global AI Standards",
+   "summary_ar": "الجهود العالمية لوضع معايير الذكاء الاصطناعي وأبرز الجهات والمبادرات، مع قائمة بالمعايير المنشورة.",
+   "summary_en": "Worldwide efforts to set AI standards, the main bodies and initiatives, and a list of published standards.",
+   "topics": [
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications12.pdf"
+  },
+  {
+   "id": "L64",
+   "ref": "L64.1",
+   "date": "2023-01-11",
+   "year": 2023,
+   "kind": "study",
+   "title_ar": "التقنيات الحديثة المعتمدة على البيانات والذكاء الاصطناعي",
+   "title_en": "Data and AI-Based Modern Technologies",
+   "summary_ar": "أبرز التقنيات الحديثة القائمة على البيانات والذكاء الاصطناعي، وتاريخها واستخداماتها وتحدياتها وتوقعات تبنيها.",
+   "summary_en": "Leading data- and AI-based technologies: their history, uses, challenges and expected adoption.",
+   "topics": [
+    "tech"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications02.pdf"
+  },
+  {
+   "id": "L65",
+   "ref": "L65.1",
+   "date": "2022-10-05",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "القمة العالمية للذكاء الاصطناعي 2022",
+   "title_en": "Global AI Summit Report 2022",
+   "summary_ar": "تقرير القمة العالمية للذكاء الاصطناعي 2022 في الرياض: فعالياتها ومبادراتها واتفاقياتها.",
+   "summary_en": "The report of the Global AI Summit 2022 in Riyadh: its events, initiatives and agreements.",
+   "topics": [
+    "events",
+    "saudi"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/GlobalAISummitReport-2022.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/GlobalAISummitReport-2022.pdf"
+  },
+  {
+   "id": "L66",
+   "ref": "L66.1",
+   "date": "2022-04-18",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "جهود منظمات الأمم المتحدة في الذكاء الاصطناعي",
+   "title_en": "United Nations Organizations' Efforts in AI",
+   "summary_ar": "جهود 28 منظمة أممية في البيانات والذكاء الاصطناعي وفرص التعاون الدولي لتحقيق التنمية المستدامة.",
+   "summary_en": "The data and AI work of 28 UN organisations and the room for international cooperation on sustainable development.",
+   "topics": [
+    "governance"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%AC%D9%87%D9%88%D8%AF_%D9%85%D9%86%D8%B8%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%A3%D9%85%D9%85_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications06.pdf"
+  },
+  {
+   "id": "L67",
+   "ref": "L67.1",
+   "date": "2022-02-22",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "دور البيانات والذكاء الاصطناعي في إدارة الأزمات الصحية",
+   "title_en": "Data and AI's Role in Managing Health Crises",
+   "summary_ar": "كيف دعمت البيانات والذكاء الاصطناعي إدارة الأزمات الصحية في كل مراحلها، وتحديات تطبيقاتها.",
+   "summary_en": "How data and AI supported every stage of health-crisis management, and the challenges they faced.",
+   "topics": [
+    "health",
+    "data"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%AF%D9%88%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%81%D9%8A%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications10.pdf"
+  },
+  {
+   "id": "L68",
+   "ref": "L68.1",
+   "date": "2022-02-15",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "أثر جائحة كوفيد-19 على البيانات والذكاء الاصطناعي",
+   "title_en": "The Impact of COVID-19 Pandemic on Data and AI",
+   "summary_ar": "آثار جائحة كوفيد-19 الإيجابية والسلبية على منظومة البيانات والذكاء الاصطناعي من التنظيم إلى الشركات الناشئة.",
+   "summary_en": "The positive and negative effects of COVID-19 on the data and AI ecosystem, from regulation to start-ups.",
+   "topics": [
+    "health",
+    "data"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%A3%D8%AB%D8%B1%20%D8%AC%D8%A7%D8%A6%D8%AD%D8%A9%20%D9%83%D9%88%D9%81%D9%8A%D8%AF-19%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications01.pdf"
+  },
+  {
+   "id": "L69",
+   "ref": "L69.1",
+   "date": "2022-01-27",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "تجارب عالمية في استخدام البيانات والذكاء الاصطناعي لمواجهة فيروس كورونا المستجد",
+   "title_en": "Global Experiences in Using Data and AI Against COVID-19",
+   "summary_ar": "تجارب عالمية ومحلية وتوصيات لبناء حلول وطنية بالبيانات والذكاء الاصطناعي لمواجهة الأوبئة.",
+   "summary_en": "International and local experience, with recommendations for national data and AI solutions against pandemics.",
+   "topics": [
+    "health"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications04.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications04.pdf"
+  },
+  {
+   "id": "L70",
+   "ref": "L70.1",
+   "date": "2022-01-09",
+   "year": 2022,
+   "kind": "study",
+   "title_ar": "المركبات ذاتية القيادة",
+   "title_en": "Autonomous Vehicles",
+   "summary_ar": "فوائد المركبات ذاتية القيادة ومخاطرها واستخداماتها وجهود الدول في تبنيها وتوقعات انتشارها.",
+   "summary_en": "The benefits, risks and uses of autonomous vehicles, how countries are adopting them and how widely they may spread.",
+   "topics": [
+    "tech",
+    "sectors"
+   ],
+   "url_ar": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA%20%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9.pdf",
+   "url_en": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications03.pdf"
+  }
+ ],
+ "library_kinds": {
+  "study": [
+   "دراسة / تقرير",
+   "Study / report"
+  ],
+  "regulatory": [
+   "وثيقة تنظيمية",
+   "Regulatory document"
+  ],
+  "guide": [
+   "دليل إرشادي",
+   "Guide"
+  ],
+  "glossary": [
+   "معجم",
+   "Glossary"
+  ],
+  "radar": [
+   "رادار",
+   "Radar"
+  ],
+  "profile": [
+   "ملف تعريفي",
+   "Overview"
+  ]
+ },
+ "library_topics": {
+  "genai": [
+   "الذكاء الاصطناعي التوليدي",
+   "Generative AI"
+  ],
+  "llm": [
+   "النماذج اللغوية",
+   "Language models"
+  ],
+  "agents": [
+   "الذكاء الاصطناعي التوكيلي",
+   "Agentic AI"
+  ],
+  "prompt": [
+   "هندسة الأوامر",
+   "Prompt engineering"
+  ],
+  "ethics": [
+   "الأخلاقيات والتحيز",
+   "Ethics and bias"
+  ],
+  "governance": [
+   "الحوكمة والتنظيم",
+   "Governance and regulation"
+  ],
+  "education": [
+   "التعليم",
+   "Education"
+  ],
+  "careers": [
+   "المهن والمهارات",
+   "Careers and skills"
+  ],
+  "sectors": [
+   "حالات استخدام القطاعات",
+   "Sector use cases"
+  ],
+  "cities": [
+   "المدن الذكية",
+   "Smart cities"
+  ],
+  "data": [
+   "البيانات",
+   "Data"
+  ],
+  "strategy": [
+   "الاستراتيجية والتبني",
+   "Strategy and adoption"
+  ],
+  "saudi": [
+   "الذكاء الاصطناعي في المملكة",
+   "AI in Saudi Arabia"
+  ],
+  "events": [
+   "قمم ومؤتمرات",
+   "Summits and conferences"
+  ],
+  "tech": [
+   "التقنيات الناشئة",
+   "Emerging technology"
+  ],
+  "health": [
+   "الصحة",
+   "Health"
+  ]
+ },
+ "library_source": {
+  "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx",
+  "checked": "2026-12-02"
+ },
+ "library_search": {
+  "stop": [
+   "a",
+   "about",
+   "ai",
+   "an",
+   "any",
+   "are",
+   "artificial",
+   "by",
+   "document",
+   "documents",
+   "file",
+   "files",
+   "find",
+   "for",
+   "from",
+   "give",
+   "guide",
+   "guides",
+   "i",
+   "in",
+   "intelligence",
+   "is",
+   "latest",
+   "library",
+   "me",
+   "new",
+   "newest",
+   "of",
+   "on",
+   "paper",
+   "papers",
+   "publication",
+   "publications",
+   "recent",
+   "report",
+   "reports",
+   "sdaia",
+   "show",
+   "studies",
+   "study",
+   "the",
+   "to",
+   "want",
+   "what",
+   "which",
+   "year",
+   "أبغى",
+   "أبي",
+   "أدلة",
+   "أو",
+   "إصدار",
+   "إصدارات",
+   "إلى",
+   "ابحث",
+   "ابغى",
+   "ابي",
+   "اجدد",
+   "احدث",
+   "اخر",
+   "ادلة",
+   "اصدار",
+   "اصدارات",
+   "اصطناعي",
+   "اعطني",
+   "الاحدث",
+   "الاصطناعي",
+   "الجديد",
+   "الذكاء",
+   "الى",
+   "او",
+   "ايش",
+   "بالذكاء",
+   "تقارير",
+   "تقرير",
+   "جديد",
+   "حول",
+   "دراسات",
+   "دراسة",
+   "دليل",
+   "دور",
+   "ذكاء",
+   "سدايا",
+   "سدايه",
+   "سنة",
+   "سنه",
+   "عام",
+   "عطني",
+   "على",
+   "عن",
+   "عندك",
+   "عندكم",
+   "في",
+   "فيه",
+   "فيها",
+   "كم",
+   "كيف",
+   "لي",
+   "ما",
+   "ماذا",
+   "متى",
+   "مكتبة",
+   "مكتبه",
+   "ملف",
+   "ملفات",
+   "من",
+   "منشور",
+   "منشورات",
+   "هل",
+   "و",
+   "وش"
+  ],
+  "synonyms": {
+   "prompt": "هندسه الاوامر",
+   "prompting": "هندسه الاوامر",
+   "برومبت": "هندسه الاوامر",
+   "الاوامر": "prompt",
+   "llm": "النماذج اللغويه",
+   "llms": "النماذج اللغويه",
+   "اللغويه": "language models",
+   "bias": "تحيز",
+   "تحيز": "bias",
+   "التحيز": "bias",
+   "ethics": "اخلاقيات",
+   "اخلاقيات": "ethics",
+   "الاخلاقيات": "ethics",
+   "agentic": "التوكيلي",
+   "agents": "التوكيلي",
+   "التوكيلي": "agentic",
+   "توكيلي": "agentic",
+   "وكيل": "agentic",
+   "الوكلاء": "agentic",
+   "generative": "التوليدي",
+   "التوليدي": "generative",
+   "توليدي": "generative",
+   "genai": "التوليدي",
+   "education": "التعليم",
+   "التعليم": "education",
+   "تعليم": "education",
+   "students": "الطلاب",
+   "طلاب": "students",
+   "careers": "المهن",
+   "jobs": "المهن",
+   "وظائف": "careers",
+   "المهن": "careers",
+   "مهن": "careers",
+   "deepfake": "التزييف",
+   "deepfakes": "التزييف",
+   "التزييف": "deepfake",
+   "health": "الصحه",
+   "الصحه": "health",
+   "صحه": "health",
+   "cities": "المدن",
+   "المدن": "cities",
+   "مدن": "cities",
+   "governance": "حوكمه",
+   "حوكمه": "governance",
+   "الحوكمه": "governance",
+   "risk": "مخاطر",
+   "risks": "مخاطر",
+   "مخاطر": "risk",
+   "المخاطر": "risk",
+   "data": "البيانات",
+   "البيانات": "data",
+   "بيانات": "data",
+   "productivity": "الانتاجيه",
+   "الانتاجيه": "productivity",
+   "انتاجيه": "productivity",
+   "arabic": "العربيه",
+   "العربيه": "arabic",
+   "glossary": "معجم",
+   "معجم": "glossary",
+   "radar": "رادار",
+   "رادار": "radar",
+   "coding": "البرمجه",
+   "البرمجه": "coding",
+   "برمجه": "coding",
+   "executives": "التنفيذيين",
+   "التنفيذيين": "executives",
+   "strategy": "استراتيجيه",
+   "استراتيجيه": "strategy",
+   "summit": "القمه",
+   "القمه": "summit",
+   "covid": "كوفيد",
+   "كورونا": "covid",
+   "كوفيد": "covid"
+  }
  }
 }

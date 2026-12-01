@@ -56,3 +56,36 @@ def test_injection_is_flagged(text):
 
 def test_normal_questions_are_not_flagged():
     assert not manara.instruction_like("وش الجامعات اللي تقدم ذكاء اصطناعي في جدة؟")
+
+
+def test_library_has_all_70_publications_from_2022_to_2026():
+    items = manara.library()
+    assert len(items) == 70
+    assert {i["year"] for i in items} == {2022, 2023, 2024, 2025, 2026}
+    for i in items:
+        assert i["url_ar"].startswith("https://sdaia.gov.sa/ar/") and i["url_en"].startswith("https://sdaia.gov.sa/en/")
+        assert i["title_ar"] and i["title_en"] and i["summary_ar"] and i["summary_en"]
+
+
+def test_library_pages_are_indexed_with_l_citations():
+    refs = {s["ref"] for p in manara.pages() if p["kind"] == "library" for s in p["sections"]}
+    assert len(refs) == 70 and all(re.fullmatch(r"L\d{2}\.1", r) for r in refs)
+
+
+def test_library_search_in_arabic_and_english():
+    ar = manara.search_library("وش إصدارات سدايا عن هندسة الأوامر؟")
+    en = manara.search_library("SDAIA guide on prompt engineering")
+    assert [r["id"] for r in ar["results"]] == [r["id"] for r in en["results"]]
+    assert all("هندسة الأوامر" in r["title_ar"] for r in ar["results"])
+
+
+def test_library_search_filters_by_year_and_sorts_newest_first():
+    res = manara.search_library("smart cities 2024")
+    assert res["years"] == [2024] and all(r["year"] == 2024 for r in res["results"])
+    latest = manara.search_library("وش أحدث إصدار؟")["results"]
+    assert latest[0]["id"] == "L01" and latest[0]["date"] >= latest[1]["date"]
+
+
+def test_library_search_rejects_unknown_kind():
+    with pytest.raises(manara.ToolError):
+        manara.search_library("ethics", kind="poem")

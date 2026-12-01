@@ -1,31 +1,235 @@
 [
- {"type": "function", "function": {"name": "recommend_programs",
-  "description": "Rank Manara's verified catalog for a learner. Python-equivalent rules filter and score programs and decide eligibility. Use for 'what should I study / which program fits me'.",
-  "parameters": {"type": "object", "properties": {
-   "field": {"type": "string", "enum": ["ml", "dl", "nlp", "cv", "genai", "data", "robotics", "agents", "ethics", "general"]},
-   "goal": {"type": "string", "enum": ["degree", "course", "bootcamp", "certificate"]},
-   "level": {"type": "string", "enum": ["beginner", "intermediate", "advanced"]},
-   "status": {"type": "string", "enum": ["high_school", "university_student", "recent_graduate", "employee"]},
-   "format": {"type": "string", "enum": ["online", "in_person", "any"]},
-   "cost": {"type": "string", "enum": ["free", "any"]},
-   "city": {"type": "string", "description": "Saudi city in English, e.g. Riyadh, Jeddah"}}}}},
- {"type": "function", "function": {"name": "explain_field",
-  "description": "Definition and where-to-start advice for one AI field; call with no field to list all fields.",
-  "parameters": {"type": "object", "properties": {"field": {"type": "string", "enum": ["ml", "dl", "nlp", "cv", "genai", "data", "robotics", "agents", "ethics"]}}}}},
- {"type": "function", "function": {"name": "find_universities",
-  "description": "Saudi universities with AI programs from verified pages, optionally filtered by city.",
-  "parameters": {"type": "object", "properties": {"city": {"type": "string"}}}}},
- {"type": "function", "function": {"name": "program_details",
-  "description": "Official record of one program by id: KAUST-MS-CS, KFUPM-BS-AICS, KFUPM-BS-BAAI, KSU-MSC-AI, KSU-MINOR-AI, UJ-BAI, UJ-BDS, PNU-BS-AI, IAU-BS-AI, KFU-MSC-AI, PMU-BS-AI, SDAIA-LLM, SDAIA-AGENTS, SAMAI, KAUST-ACAD-AI, TUWAIQ-AI, SDAIA-BADGE-ENG, DLAI-ML, DLAI-DL, HF-LLM, GOOGLE-MLCC, FASTAI, ELEMENTS-AI, MS-AI-FUND.",
-  "parameters": {"type": "object", "properties": {"program_id": {"type": "string"}}, "required": ["program_id"]}}},
- {"type": "function", "function": {"name": "compare_programs",
-  "description": "Compare two programs side by side by id.",
-  "parameters": {"type": "object", "properties": {"program_a": {"type": "string"}, "program_b": {"type": "string"}}, "required": ["program_a", "program_b"]}}},
- {"type": "function", "function": {"name": "save_to_plan",
-  "description": "Save programs to the learner's plan in this browser. Only when the learner explicitly asks to save.",
-  "parameters": {"type": "object", "properties": {"program_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 5}}, "required": ["program_ids"]}}},
- {"type": "function", "function": {"name": "show_plan",
-  "description": "Show the learner's saved plan.", "parameters": {"type": "object", "properties": {}}}},
- {"type": "function", "function": {"name": "list_sources",
-  "description": "Where Manara's information comes from and when it was checked.", "parameters": {"type": "object", "properties": {}}}}
+ {
+  "type": "function",
+  "function": {
+   "name": "recommend_programs",
+   "description": "Rank Manara's verified catalog for a learner. Python-equivalent rules filter and score programs and decide eligibility. Use for 'what should I study / which program fits me'.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string",
+      "enum": [
+       "ml",
+       "dl",
+       "nlp",
+       "cv",
+       "genai",
+       "data",
+       "robotics",
+       "agents",
+       "ethics",
+       "general"
+      ]
+     },
+     "goal": {
+      "type": "string",
+      "enum": [
+       "degree",
+       "course",
+       "bootcamp",
+       "certificate"
+      ]
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "high_school",
+       "university_student",
+       "recent_graduate",
+       "employee"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "online",
+       "in_person",
+       "any"
+      ]
+     },
+     "cost": {
+      "type": "string",
+      "enum": [
+       "free",
+       "any"
+      ]
+     },
+     "city": {
+      "type": "string",
+      "description": "Saudi city in English, e.g. Riyadh, Jeddah"
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "explain_field",
+   "description": "Definition and where-to-start advice for one AI field; call with no field to list all fields.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string",
+      "enum": [
+       "ml",
+       "dl",
+       "nlp",
+       "cv",
+       "genai",
+       "data",
+       "robotics",
+       "agents",
+       "ethics"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "find_universities",
+   "description": "Saudi universities with AI programs from verified pages, optionally filtered by city.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "program_details",
+   "description": "Official record of one program by id: KAUST-MS-CS, KFUPM-BS-AICS, KFUPM-BS-BAAI, KSU-MSC-AI, KSU-MINOR-AI, UJ-BAI, UJ-BDS, PNU-BS-AI, IAU-BS-AI, KFU-MSC-AI, PMU-BS-AI, SDAIA-LLM, SDAIA-AGENTS, SAMAI, KAUST-ACAD-AI, TUWAIQ-AI, SDAIA-BADGE-ENG, DLAI-ML, DLAI-DL, HF-LLM, GOOGLE-MLCC, FASTAI, ELEMENTS-AI, MS-AI-FUND.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "program_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "program_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "compare_programs",
+   "description": "Compare two programs side by side by id.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "program_a": {
+      "type": "string"
+     },
+     "program_b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "program_a",
+     "program_b"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "save_to_plan",
+   "description": "Save programs to the learner's plan in this browser. Only when the learner explicitly asks to save.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "program_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5
+     }
+    },
+    "required": [
+     "program_ids"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "show_plan",
+   "description": "Show the learner's saved plan.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_sources",
+   "description": "Where Manara's information comes from and when it was checked.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_library",
+   "description": "Search SDAIA's library of AI publications 2022-2026 (studies, guides, regulatory documents, glossary, radar). Returns the best matches with their citation ref, year, summary and official PDF links.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The topic to search for, in Arabic or English, e.g. 'prompt engineering' or 'تحيز'"
+     },
+     "year": {
+      "type": "integer",
+      "minimum": 2022,
+      "maximum": 2026,
+      "description": "Only publications from this year"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "study",
+       "regulatory",
+       "guide",
+       "glossary",
+       "radar",
+       "profile"
+      ]
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ }
 ]
