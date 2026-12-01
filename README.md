@@ -21,7 +21,7 @@ Manara answers one question well: *given who I am and what I want, which verifie
 
 ![The landing](docs/screenshots/hero.png)
 
-**The landing.** A short intro lights the lantern; then the harbour at night, where the beam sweeps the sky and lights up the names of real programs as it passes.
+**The landing.** A constellation of real programs and universities around one lantern. The beam sweeps the sky and lights each name as it passes; every one of them is in the catalog.
 
 ![The agent at work](docs/screenshots/agent.png)
 
