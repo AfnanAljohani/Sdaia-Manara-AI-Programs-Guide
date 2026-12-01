@@ -50,7 +50,8 @@ A question arrives in free Arabic or English. The assistant extracts the learner
 | 🧩 | **Structured extraction** | A Pydantic `LearnerRequest` reads field, goal, level, status, format, cost and city |
 | 🧮 | **Recommendations decided in Python** | `recommend_programs()` filters and ranks the catalog; `check_eligibility()` says yes / no / check the requirements |
 | 🛠️ | **Function calling** | `get_program_details` and `save_learning_plan` tools, called by a LangChain agent |
-| ✅ | **Human confirmation** | A learning plan is saved only after the learner confirms |
+| ✅ | **Human in the loop** | `HumanInTheLoopMiddleware` pauses before `save_learning_plan`; the plan is saved only after the learner types **Approve** (or dropped with **Reject**) |
+| 🧠 | **Conversation memory** | An `InMemorySaver` checkpointer keeps each conversation by `thread_id` (one per chat session), as in the Darb lab |
 | ❓ | **Missing information & unsupported questions** | Asks a clarifying question, or says the answer is not in its verified sources |
 | 🛡️ | **Safety** | Masks phone numbers, e-mails and IDs; refuses prompt-injection text; no keys in the code |
 | 📚 | **SDAIA library** | All 70 SDAIA AI publications from 2022 to 2026 (pages 1–9 of SDAIA's publications page): search by topic, year and type, cited as `[L25.1]` with the official PDF |
@@ -68,7 +69,7 @@ flowchart LR
     E -->|info| R[🔎 RAG<br/>ChromaDB + citations]
     E -->|recommend| P[🧮 recommend_programs<br/>+ check_eligibility<br/>Python only]
     E -->|program details| T[🛠️ get_program_details]
-    P -->|learner confirms| L[✅ save_learning_plan]
+    P -->|learner types Approve| L[✅ save_learning_plan]
     R --> A([🗼 Cited answer<br/>with official link])
     P --> A
     T --> A
@@ -94,7 +95,7 @@ flowchart LR
     E -- "SDAIA guides on prompting" --> B[search_sdaia_library]
     E -- "field or goal missing" --> C[ask one clarifying question]
     R -- "not in the sources" --> N[NOT_IN_CORPUS: say so + official link]
-    P -- "learner confirms: save it" --> S[save_learning_plan → plan ID]
+    P -- "save it → Approve" --> S[save_learning_plan → plan ID]
     R --> A[Cited answer]
     P --> A
     D --> A
@@ -153,7 +154,7 @@ An automated scan with axe-core (WCAG 2.1 AA and best practices) reports **0 vio
 |---|---|
 | Language & notebook | Python · Google Colab |
 | LLM | Groq API — `openai/gpt-oss-20b` (via `langchain-groq`) |
-| Orchestration | LangChain — prompts, `@tool`, `bind_tools`, `create_agent` |
+| Orchestration | LangChain — prompts, `@tool`, `bind_tools`, `create_agent`, `HumanInTheLoopMiddleware` · LangGraph `InMemorySaver` |
 | Retrieval | ChromaDB · Hugging Face `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
 | Structured output | Pydantic + `with_structured_output(method="function_calling")` |
 | Evaluation | Golden dataset · LLM-as-a-judge · Python citation and PII checks · pytest |
@@ -178,7 +179,7 @@ The golden dataset covers field, university, registration and certificate questi
 1. Open [`agent/Manara_AI_Guide_Capstone.ipynb`](agent/Manara_AI_Guide_Capstone.ipynb) in Google Colab.
 2. Add your Groq API key to **Colab Secrets** (🔑 icon) with the name `GROQ_API_KEY`, and enable notebook access.
 3. Run all cells. The first cells install the libraries and download the helper file (`manara.py`) and the data from this repository.
-4. Ask a question in the Gradio chat at the end of the notebook.
+4. Ask a question in the Gradio chat at the end of the notebook. To save a learning plan, ask for it, then type **Approve** or **Reject**.
 
 > **Note:** API keys must not be included in the repository. The notebook reads only the key's *name* from Colab Secrets.
 
@@ -228,13 +229,13 @@ Sdaia-Manara-AI-Programs-Guide/
 - Library search reads titles, types and our summaries of each publication, not the full text of the PDFs; the link opens the original file.
 - Eligibility uses the learner's status only; nationality, GPA, age and other conditions are left to the official page.
 - Incorrect retrieval or extraction can affect an answer; the evaluation measures both.
-- Each question is handled independently (no conversation memory in the notebook agent).
+- Conversation memory lives in RAM (`InMemorySaver`), so it resets when the Colab runtime restarts.
 
 ## 10. Future Improvements
 
 - Grow the catalog and add a scheduled check of every official link.
 - Hybrid search (BM25 + embeddings) and a larger evaluation set (40+ cases).
-- Conversation memory and application-deadline reminders.
+- Persistent memory (a database checkpointer) and application-deadline reminders.
 - A FastAPI service for the assistant, with the same offline tests.
 
 ## 11. Course Requirements
@@ -247,7 +248,8 @@ Sdaia-Manara-AI-Programs-Guide/
 | Tools and function calling with an agent | `get_program_details`, `save_learning_plan` · notebook sections 5 and 7 |
 | Missing information, unsupported questions, tool failure | Golden dataset cases · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Evaluation with two runs compared | Notebook section 8 · golden dataset, k=2 vs k=4, LLM judge + Python checks |
-| Interface | Gradio chat in notebook section 9 · web app on GitHub Pages with a chatbot window |
+| Memory and human approval | `InMemorySaver` + `thread_id`, Approve / Reject before `save_learning_plan` · notebook sections 7 and 9 |
+| Interface | Gradio `ChatInterface` in notebook section 9 (one thread per session) · web app on GitHub Pages with a chatbot window |
 | Extra: SDAIA AI publications 2022–2026 | 70 files from SDAIA's publications page (pages 1–9), searchable in the notebook and the web app |
 | No exercise hints or task comments | Clean notebook and code |
 | No API key in the repository | `api_key=userdata.get("GROQ_API_KEY")` from Colab Secrets |
