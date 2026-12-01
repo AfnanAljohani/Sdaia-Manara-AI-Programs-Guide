@@ -21,7 +21,7 @@ Manara answers one question well: *given who I am and what I want, which verifie
 
 ![The landing](docs/screenshots/hero.png)
 
-**The landing.** A constellation of real programs and universities around one lantern. The beam sweeps the sky and lights each name as it passes; every one of them is in the catalog.
+**The landing.** A night harbour with one lighthouse. The beam sweeps the sky and lights up the names of real programs as it passes; beside the headline, a live card replays the agent answering a question, tool call and source included.
 
 ![The agent at work](docs/screenshots/agent.png)
 
