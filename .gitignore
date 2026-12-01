@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.key
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.csv
+runs.jsonl
+chroma/
