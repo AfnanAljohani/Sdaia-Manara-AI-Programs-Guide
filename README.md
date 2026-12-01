@@ -22,11 +22,11 @@
 </p>
 
 <p align="center">
-  <a href="https://afnanaljohani.github.io/manara-ai-programs-guide/"><b>🗼 Live demo</b></a> ·
+  <a href="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/"><b>🗼 Live demo</b></a> ·
   <a href="agent/Manara_AI_Guide_Capstone.ipynb"><b>📓 Colab notebook</b></a> ·
   <a href="SOURCES.md"><b>🔗 Sources</b></a> ·
   <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a> ·
-  <a href="https://afnanaljohani.github.io/manara-ai-programs-guide/slides/"><b>🎞️ Presentation</b></a> (<a href="docs/slides/Manara_Presentation.pdf">PDF</a> · <a href="docs/slides/Manara_Presentation.pptx">PowerPoint</a>)
+  <a href="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/slides/"><b>🎞️ Presentation</b></a> (<a href="docs/slides/Manara_Presentation.pdf">PDF</a> · <a href="docs/slides/Manara_Presentation.pptx">PowerPoint</a>)
 </p>
 
 <p align="center"><img src="docs/screenshots/showcase.png" alt="Manara on desktop and phone" width="100%"></p>
@@ -171,11 +171,11 @@ The golden dataset covers field, university, registration and certificate questi
 
 ### The web app
 
-Open the **[live demo](https://afnanaljohani.github.io/manara-ai-programs-guide/)**, or run it locally:
+Open the **[live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)**, or run it locally:
 
 ```bash
-git clone https://github.com/AfnanAljohani/manara-ai-programs-guide.git
-cd manara-ai-programs-guide/frontend
+git clone https://github.com/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide.git
+cd Sdaia-Manara-AI-Programs-Guide/frontend
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
@@ -189,7 +189,7 @@ cd frontend && npm install && npx playwright install chromium && npm test
 ## 8. Repository Structure
 
 ```
-manara-ai-programs-guide/
+Sdaia-Manara-AI-Programs-Guide/
 ├── agent/                         📓 the AE-203 capstone
 │   ├── Manara_AI_Guide_Capstone.ipynb
 │   ├── manara.py                  data access, tools' services, PII masking, injection check
@@ -240,11 +240,11 @@ manara-ai-programs-guide/
 | No API key in the repository | `api_key=userdata.get("GROQ_API_KEY")` from Colab Secrets |
 | Professional README with the academy's GitHub | This file · Acknowledgment below |
 
-## 12. Acknowledgment
+## Acknowledgment
 
-This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at [SDAIA Academy](https://sdaiaacademy.github.io/ae-203/).
+This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at SDAIA Academy.
 
-SDAIA Academy on GitHub: https://github.com/SDAIAAcademy
+https://github.com/SDAIAAcademy
 
 ---
 
