@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* ---------- header: transparent over the hero, solid after scrolling */
 header.top{position:fixed;top:0;inset-inline:0;z-index:40;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-header.top.solid{background:rgba(11,18,34,.82);backdrop-filter:saturate(140%) blur(12px);border-bottom-color:var(--h-line)}
+header.top.solid{background:rgba(11,18,34,.95);backdrop-filter:saturate(140%) blur(12px);border-bottom-color:var(--h-line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;color:var(--h-fg)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:600 21px/1 var(--f-display)}
 .brand svg{width:34px;height:34px}
@@ -96,8 +96,8 @@ nav.links a:hover{color:var(--h-fg);background:rgba(255,255,255,.06)}
 .live{display:inline-flex;align-items:center;gap:6px}.live i{width:6px;height:6px;border-radius:50%;background:#5fd59a;box-shadow:0 0 8px #5fd59a}
 .demo-body{padding:18px;display:flex;flex-direction:column;gap:10px;min-height:250px}
 .d-me{align-self:flex-end;max-width:85%;background:var(--oxblood);color:#fff7f8;border-radius:14px;border-start-end-radius:4px;padding:9px 13px;font-size:14.5px}
-.d-tool{align-self:flex-start;font:12px/1.5 var(--f-code);direction:ltr;background:rgba(0,0,0,.35);border:1px solid var(--h-line);color:#cfe3ee;border-radius:8px;padding:5px 10px}
-.d-tool b{color:var(--beam);font-weight:500}.d-tool .ok{color:#7ee2a8}
+.d-tool{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,255,255,.05);border:1px solid var(--h-line);color:var(--h-mut);border-radius:999px;padding:4px 12px 4px 10px}
+.d-tool .ok{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:rgba(95,213,154,.18);color:#7ee2a8;font-size:10.5px;font-weight:700}
 .d-bot{align-self:flex-start;max-width:92%;background:rgba(255,255,255,.06);border:1px solid var(--h-line);border-radius:14px;border-start-start-radius:4px;padding:10px 13px;font-size:14px;color:#ece6da;white-space:pre-line}
 .d-bot .ref{background:rgba(243,196,107,.14);color:var(--beam2)}
 .demo .fade{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
@@ -135,10 +135,9 @@ h2{font:600 clamp(30px,3.7vw,44px)/1.22 var(--f-display);margin:0 0 10px;color:v
 .msg.me{background:var(--oxblood);color:#fff7f8;align-self:flex-end;border-start-end-radius:5px}
 .msg a{color:var(--sea);word-break:break-all}
 .ref{display:inline-block;font:500 11.5px/1.6 var(--f-code);background:var(--sea-soft);color:var(--sea);border-radius:6px;padding:0 6px;margin-inline:2px;direction:ltr}
-.tool{flex:none;align-self:flex-start;font:12px/1.5 var(--f-code);direction:ltr;background:#18222b;color:#cfe3ee;border-radius:8px;padding:5px 10px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tool b{color:var(--beam);font-weight:500}
-.tool .ok{color:#7ee2a8}
-.tool .bad{color:#ff9d9d}
+.tool{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;background:var(--sunk);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px 4px 10px;max-width:92%}
+.tool .ok{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:700;flex:none}
+.tool .bad{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fde8e8;color:#b42318;font-size:11px;font-weight:700;flex:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;border-top:1px solid var(--line);scrollbar-width:thin}
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;color:var(--muted);transition:border-color .2s,color .2s}
 .chip:hover{border-color:var(--oxblood);color:var(--oxblood)}
@@ -468,8 +467,8 @@ const T = {
     tryKicker: 'جرّبها الآن', howKicker: 'طريقة العمل', srcKicker: 'الشفافية',
     footAbout: 'وكيل ذكاء اصطناعي يرشد المتعلمين لبرامج الذكاء الاصطناعي وجامعاته ودوراته ومجالاته في السعودية، من مصادر رسمية موثّقة.',
     footLinks: 'روابط', footRepo: 'الكود على GitHub', footAcademy: 'أكاديمية سدايا على GitHub', footNibras: 'نبراس · وكيل المذاكرة',
-    demo: [['أنا خريج في الرياض، أبي معسكر ذكاء توليدي مجاني', 'recommend_programs(field=genai, goal=bootcamp, cost=free, city=Riyadh)', 'أنسب خيار: **التدريب الاحترافي في النماذج اللغوية الكبيرة — أكاديمية سدايا**\nالرياض · مجاني · يناسب وضعك [T01.2]'],
-           ['وش الجامعات اللي تقدم ذكاء اصطناعي في جدة؟', 'find_universities(city=Jeddah)', '**جامعة جدة** تقدّم بكالوريوس الذكاء الاصطناعي وبكالوريوس علم البيانات [U04.1]']],
+    demo: [['أنا خريج في الرياض، أبي معسكر ذكاء توليدي مجاني', 'رتّبت البرامج حسب: الذكاء الاصطناعي التوليدي · معسكر · مجاني · الرياض', 'أنسب خيار: **التدريب الاحترافي في النماذج اللغوية الكبيرة — أكاديمية سدايا**\nالرياض · مجاني · يناسب وضعك [T01.2]'],
+           ['وش الجامعات اللي تقدم ذكاء اصطناعي في جدة؟', 'بحثت في الجامعات: جدة', '**جامعة جدة** تقدّم بكالوريوس الذكاء الاصطناعي وبكالوريوس علم البيانات [U04.1]']],
     ctaAsk: 'اسأل منارة', ctaBrowse: 'تصفّح البرامج',
     stats: (p, u, f) => [[p, 'برنامجًا موثّقًا'], [u, 'جامعة'], [f, 'مجالات'], ['0', 'تسجيل دخول']],
     tryTitle: 'اسألها مثل ما تسأل صديقًا يعرف المجال', trySub: 'اكتب سؤالك بالعربي أو الإنجليزي. منارة تختار الأداة المناسبة، تشغّلها قدامك، وترد من نتيجتها.',
@@ -511,8 +510,8 @@ const T = {
     tryKicker: 'Try it now', howKicker: 'How it works', srcKicker: 'Transparency',
     footAbout: 'An AI agent that guides learners to AI programs, universities, courses and fields in Saudi Arabia, from verified official sources.',
     footLinks: 'Links', footRepo: 'Code on GitHub', footAcademy: 'SDAIA Academy on GitHub', footNibras: 'Nibras · study agent',
-    demo: [["I'm a recent graduate in Riyadh, I want a free generative AI bootcamp", 'recommend_programs(field=genai, goal=bootcamp, cost=free, city=Riyadh)', 'Best match: **SDAIA Academy — Professional Training in LLMs**\nRiyadh · Free · fits your status [T01.2]'],
-           ['Which universities in Jeddah offer AI?', 'find_universities(city=Jeddah)', '**University of Jeddah** offers a Bachelor of AI and a Bachelor of Data Science [U04.1]']],
+    demo: [["I'm a recent graduate in Riyadh, I want a free generative AI bootcamp", 'Ranked programs for: Generative AI · bootcamp · free · Riyadh', 'Best match: **SDAIA Academy — Professional Training in LLMs**\nRiyadh · Free · fits your status [T01.2]'],
+           ['Which universities in Jeddah offer AI?', 'Searched universities: Jeddah', '**University of Jeddah** offers a Bachelor of AI and a Bachelor of Data Science [U04.1]']],
     ctaAsk: 'Ask Manara', ctaBrowse: 'Browse programs',
     stats: (p, u, f) => [[p, 'verified programs'], [u, 'universities'], [f, 'AI fields'], ['0', 'sign-ins']],
     tryTitle: 'Ask it the way you would ask a friend in the field', trySub: 'Write in Arabic or English. Manara picks the right tool, runs it in front of you, and answers from the result.',
@@ -847,10 +846,27 @@ async function aiTurn(raw, lang) {
 /* ------------------------------------------------ chat UI */
 const log = $('#log');
 function addMsg(text, who) { const d = document.createElement('div'); d.className = 'msg ' + who; d.dir = 'auto'; d.innerHTML = richText(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-function addTool(call) {
-  const d = document.createElement('div'); d.className = 'tool';
-  const args = Object.entries(call.args || {}).map(([k, v]) => `${k}=${Array.isArray(v) ? v.join('+') : v}`).join(', ');
-  d.innerHTML = `🔧 <b>${esc(call.name)}</b>(${esc(args)}) <span class="${call.ok ? 'ok' : 'bad'}">${call.ok ? '✓' : '✗'}</span>`;
+function stepNote(call, lang) {  // what the agent did, in plain words (no code)
+  const tr = T[lang], a = call.args || {}, ar = lang === 'ar';
+  const prog = id => { const c = CATALOG.find(x => x.id === id); return c ? nameOf(c, lang).split(' — ')[0] : id; };
+  const parts = [a.field && FIELDS[a.field] && FIELDS[a.field][ar ? 0 : 1], a.goal && tr.goals[a.goal], a.level && tr.levels[a.level],
+    a.format && a.format !== 'any' && tr[a.format], a.cost === 'free' && tr.costs.free, a.city && cityOf(a.city, lang)].filter(Boolean).join(' · ');
+  if (!call.ok) return ar ? 'ما لقيت المطلوب في مصادري' : 'Not found in my sources';
+  switch (call.name) {
+    case 'recommend_programs': return parts ? (ar ? 'رتّبت البرامج حسب: ' : 'Ranked programs for: ') + parts : (ar ? 'سأحتاج تفاصيل أكثر للترشيح' : 'Need a little more detail to recommend');
+    case 'explain_field': return a.field ? (ar ? 'فتحت صفحة المجال: ' : 'Opened the field page: ') + FIELDS[a.field][ar ? 0 : 1] : (ar ? 'عرضت مجالات الذكاء الاصطناعي' : 'Listed the fields of AI');
+    case 'find_universities': return (ar ? 'بحثت في الجامعات' : 'Searched universities') + (a.city ? (ar ? ': ' : ': ') + cityOf(a.city, lang) : '');
+    case 'program_details': return (ar ? 'فتحت بيانات البرنامج: ' : 'Opened the program record: ') + prog(a.program_id);
+    case 'compare_programs': return (ar ? 'قارنت بين: ' : 'Compared: ') + prog(a.program_a) + (ar ? ' و ' : ' and ') + prog(a.program_b);
+    case 'save_to_plan': return (ar ? 'حفظت في خطتك: ' : 'Saved to your plan: ') + (a.program_ids || []).map(prog).join(ar ? '، ' : ', ');
+    case 'show_plan': return ar ? 'فتحت خطتك' : 'Opened your plan';
+    case 'list_sources': return ar ? 'عرضت المصادر الرسمية' : 'Showed the official sources';
+  }
+  return ar ? 'نفّذت الخطوة' : 'Done';
+}
+function addTool(call, lang = LANG) {
+  const d = document.createElement('div'); d.className = 'tool'; d.dataset.tool = call.name; d.dataset.ok = call.ok ? '1' : '0'; d.dir = 'auto';
+  d.innerHTML = `<span class="${call.ok ? 'ok' : 'bad'}">${call.ok ? '✓' : '✕'}</span><span>${esc(stepNote(call, lang))}</span>`;
   log.appendChild(d);
 }
 async function handle(raw) {
@@ -864,7 +880,7 @@ async function handle(raw) {
     try { out = await aiTurn(raw, lang); wait.remove(); }
     catch (e) { wait.remove(); out = instant(raw, lang); out.text = L('(تعذّر الوصول للنموذج، رجعت للوضع الفوري) ', '(Model unreachable; using instant mode) ', lang) + out.text; }
   } else out = instant(raw, lang);
-  out.calls.forEach(addTool);
+  out.calls.forEach(c => addTool(c, lang));
   addMsg(out.text, 'bot');
 }
 $('#askForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#askInput').value; $('#askInput').value = ''; handle(v); });
@@ -1007,7 +1023,7 @@ function playDemo() {
   const scenes = t('demo'); let k = 0;
   const show = () => {
     const [q, call, a] = scenes[k % scenes.length];
-    box.innerHTML = `<div class="d-me fade" dir="auto">${esc(q)}</div><div class="d-tool fade">🔧 <b>${esc(call.split('(')[0])}</b>(${esc(call.slice(call.indexOf('(') + 1, -1))}) <span class="ok">✓</span></div><div class="d-bot fade" dir="auto">${richText(a)}</div>`;
+    box.innerHTML = `<div class="d-me fade" dir="auto">${esc(q)}</div><div class="d-tool fade" dir="auto"><span class="ok">✓</span><span>${esc(call)}</span></div><div class="d-bot fade" dir="auto">${richText(a)}</div>`;
     const els = [...box.querySelectorAll('.fade')];
     if (reduce) { els.forEach(e => e.classList.add('in')); return; }
     els.forEach((e, i) => setTimeout(() => e.classList.add("in"), 150 + i * 800));

@@ -42,15 +42,16 @@ for (const [msg, tool, must] of cases) {
   await page.fill('#askInput', msg);
   await page.press('#askInput', 'Enter');
   await page.waitForTimeout(120);
-  const added = await page.locator('#log > *').evaluateAll((els, n) => els.slice(n).map(e => ({ cls: e.className, text: e.textContent })), before);
-  const tools = added.filter(a => a.cls.includes('tool')).map(a => a.text);
+  const added = await page.locator('#log > *').evaluateAll((els, n) => els.slice(n).map(e => ({ cls: e.className, text: e.textContent, tool: e.dataset.tool || '', ok: e.dataset.ok === '1' })), before);
+  const tools = added.filter(a => a.cls.includes('tool'));
   const replyText = added.filter(a => a.cls.includes('bot')).map(a => a.text).join(' ');
-  const toolOk = tool === null ? tools.length === 0 : tools.some(x => x.includes(tool + '(') && x.includes('✓'));
+  const toolOk = tool === null ? tools.length === 0 : tools.some(x => x.tool === tool && x.ok);
+  const noCode = tools.every(x => !/[a-z_]+\(/.test(x.text));
   const textOk = replyText.includes(must);
   const rawOk = !/[{}]"|"status"|\[object/.test(replyText);
-  const ok = toolOk && textOk && rawOk;
+  const ok = toolOk && textOk && rawOk && noCode;
   if (!ok) failed++;
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}  →  ${tools.join(' ') || '(no tool)'}${textOk ? '' : `  [missing "${must}"]`}${rawOk ? '' : '  [raw output]'}`);
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}  →  ${tools.map(x => `${x.tool}: ${x.text}`).join(' | ') || '(no tool)'}${textOk ? '' : `  [missing "${must}"]`}${rawOk ? '' : '  [raw output]'}${noCode ? '' : '  [code shown]'}`);
 }
 // injection into the page must render as text
 await page.fill('#askInput', '<img src=x onerror="window.__pwned=1">');

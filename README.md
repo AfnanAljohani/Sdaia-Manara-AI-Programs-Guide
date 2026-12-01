@@ -1,143 +1,141 @@
-# Manara · منارة
+<p align="center">
+  <img src="docs/screenshots/banner.png" alt="Manara · منارة — your guide to AI study paths in Saudi Arabia" width="100%">
+</p>
 
-**Tell it what you want to learn. It shows you where, and links the source.**
+<h1 align="center">Manara (منارة) – SDAIA Academy</h1>
 
-Manara is a bilingual (Arabic / English) AI agent that guides learners to AI study paths in Saudi Arabia: which universities offer AI degrees, which bootcamps, courses and certificates fit them, and what each field of AI is about. A question arrives in free Arabic or English; the agent extracts the learner's profile, retrieves verified pages, ranks the catalog with written rules, and answers with the section it rests on and the official link. **The model never decides which program fits you or whether you may join.** Python does.
+<p align="center">
+  <b>AI Study Guide Assistant</b> · Developing Generative AI Solutions (AE-203) · Capstone Project
+</p>
 
-It comes in two forms that share one knowledge base:
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white">
+  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-agent-1C3C3C">
+  <img alt="Groq" src="https://img.shields.io/badge/Groq-gpt--oss--20b-F55036">
+  <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-vector%20store-FF6F61">
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-embeddings-FFD21E?logo=huggingface&logoColor=black">
+  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-structured%20output-E92063?logo=pydantic&logoColor=white">
+  <img alt="Google Colab" src="https://img.shields.io/badge/Google%20Colab-notebook-F9AB00?logo=googlecolab&logoColor=black">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-7a1f33">
+</p>
 
-- **A Colab notebook** (`agent/`) built with the AE-203 stack: LangChain, ChromaDB, Hugging Face embeddings, Groq, Pydantic, tool calling, an agent, a golden dataset, two measured runs and a Gradio chat.
-- **A web app** (`frontend/`) that runs in the browser with no key: an instant mode that picks tools with rules, and an optional AI mode with your own key. **[Open Manara](https://afnanaljohani.github.io/manara-ai-programs-guide/)**
+<p align="center">
+  <a href="https://afnanaljohani.github.io/manara-ai-programs-guide/"><b>🗼 Live demo</b></a> ·
+  <a href="agent/Manara_AI_Guide_Capstone.ipynb"><b>📓 Colab notebook</b></a> ·
+  <a href="SOURCES.md"><b>🔗 Sources</b></a> ·
+  <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a>
+</p>
 
-منارة وكيل ذكاء اصطناعي يرشدك لبرامج الذكاء الاصطناعي في السعودية: الجامعات اللي تقدّم تخصصاته، والمعسكرات والدورات والشهادات اللي تناسبك، ومجالاته. تكتب بالعربي أو الإنجليزي، فتفهم طلبك وتبحث في مصادر موثّقة وترتّب البرامج بقواعد مكتوبة بالكود، وترد عليك برقم المصدر ورابطه الرسمي. النموذج ما يقرر عنك أي برنامج يناسبك؛ الكود هو اللي يقرر.
+---
 
-## The problem
+## 1. Project Overview
 
-Learners hear about AI programs from forwarded group messages, not from the programs. A typical forward promises "an AI diploma accredited by a British university, 40% early-booking discount" with a WhatsApp number and no official page. Meanwhile the real options are spread across a dozen university sites, the SDAIA Academy platform, KAUST Academy, Tuwaiq Academy and international course platforms, each with its own audience and conditions.
+**Manara** is a bilingual (Arabic / English) AI assistant that guides learners to AI study paths in Saudi Arabia. It tells you **which universities offer AI degrees**, **which bootcamps, courses and certificates fit you**, and **what each field of AI is about** — and every answer comes with its source and the official link.
 
-Manara answers one question well: *given who I am and what I want, which verified programs should I look at, and where is the official page?*
+A question arrives in free Arabic or English. The assistant extracts the learner's profile, retrieves verified pages with RAG, ranks the program catalog with **rules written in Python**, and answers with the section it rests on. **The model never decides which program fits you or whether you may join — the code does.**
 
-## What it looks like
+> منارة مساعد ذكاء اصطناعي بالعربي والإنجليزي يرشد المتعلمين لبرامج الذكاء الاصطناعي في السعودية: الجامعات اللي تقدّم تخصصاته، والمعسكرات والدورات والشهادات اللي تناسبهم، وشرح مجالاته. كل إجابة معها مصدرها ورابطها الرسمي، وقرار الترشيح يحسبه الكود مو النموذج.
 
-![The landing](docs/screenshots/hero.png)
+## 2. Features
 
-**The landing.** A night harbour with one lighthouse. The beam sweeps the sky and lights up the names of real programs as it passes; beside the headline, a live card replays the agent answering a question, tool call and source included.
+| | Feature | How |
+|---|---|---|
+| 🔎 | **Answer questions with RAG** | Verified pages are split into cited sections and searched in ChromaDB |
+| 🔗 | **Source citations** | Every fact carries its section ID, e.g. `[U04.1]`, plus the official link |
+| 🧩 | **Structured extraction** | A Pydantic `LearnerRequest` reads field, goal, level, status, format, cost and city |
+| 🧮 | **Recommendations decided in Python** | `recommend_programs()` filters and ranks the catalog; `check_eligibility()` says yes / no / check the requirements |
+| 🛠️ | **Function calling** | `get_program_details` and `save_learning_plan` tools, called by a LangChain agent |
+| ✅ | **Human confirmation** | A learning plan is saved only after the learner confirms |
+| ❓ | **Missing information & unsupported questions** | Asks a clarifying question, or says the answer is not in its verified sources |
+| 🛡️ | **Safety** | Masks phone numbers, e-mails and IDs; refuses prompt-injection text; no keys in the code |
+| 🌐 | **Bilingual web app** | Runs in the browser with no key; optional AI mode with your own key |
 
-![The agent at work](docs/screenshots/agent.png)
+## 3. System Workflow
 
-**The agent at work.** Every request becomes a tool call shown in the chat. The reply is written from the tool's result, with source numbers like `T01.2` and the official link.
+**User Question → Safety Check → Extract Request → Retrieve Sources / Call Tools → Apply Recommendation Rules (Python) → Cited Answer**
 
-![Fields and universities](docs/screenshots/fields.png)
+```mermaid
+flowchart LR
+    Q([🧑‍🎓 Learner question<br/>Arabic or English]) --> S[🛡️ safe_question<br/>mask PII · block injection]
+    S --> E[🧩 extract_request<br/>Pydantic]
+    E -->|info| R[🔎 RAG<br/>ChromaDB + citations]
+    E -->|recommend| P[🧮 recommend_programs<br/>+ check_eligibility<br/>Python only]
+    E -->|program details| T[🛠️ get_program_details]
+    P -->|learner confirms| L[✅ save_learning_plan]
+    R --> A([🗼 Cited answer<br/>with official link])
+    P --> A
+    T --> A
+    L --> A
+```
 
-**Fields and universities.** Nine AI fields with a plain definition and where to start; eleven universities with what they offer.
+<p align="center"><img src="docs/screenshots/workflow.png" alt="Manara workflow" width="100%"></p>
 
-![In English](docs/screenshots/english.png)
+## 4. Interface
 
-**In English.** One button switches the interface, direction included; the agent answers in the language of each message.
+<p align="center"><img src="docs/screenshots/hero.png" alt="Manara landing page" width="100%"></p>
 
-<img src="docs/screenshots/mobile.png" alt="Manara on a phone" width="260">
+**The landing page.** A night harbour with one lighthouse: the beam sweeps the sky and lights up the names of real programs, and a live card replays the assistant answering a question.
 
-Screenshots are captured by a headless browser against the real page at 1440 px and 390 px. Nothing here is a mockup.
+<p align="center"><img src="docs/screenshots/agent.png" alt="The assistant at work" width="100%"></p>
 
-## How it works
+**The assistant at work.** Each step appears in the chat as a short plain-language note ("Ranked programs for: Generative AI · bootcamp · free · Riyadh ✓"), and the reply is written from the result, with its source and official link.
 
-![Workflow](docs/screenshots/workflow.png)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/fields.png" alt="Fields and universities"><br><sub><b>Fields & universities</b> — nine AI fields with where to start; eleven universities with what they offer.</sub></td>
+    <td width="50%"><img src="docs/screenshots/english-chat.png" alt="English interface"><br><sub><b>In English</b> — one button switches the whole interface and its direction.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/how.png" alt="How Manara thinks"><br><sub><b>How it thinks</b> — four visible steps; the model explains, the code decides.</sub></td>
+    <td width="50%"><img src="docs/screenshots/sources.png" alt="Official sources"><br><sub><b>Sources</b> — every page with its official link and the date it was checked.</sub></td>
+  </tr>
+</table>
 
-| # | Stage | Who does it | Why |
-|---|---|---|---|
-| 1 | Safety | code | `mask_pii` hides phones, e-mails and national IDs; `instruction_like` blocks injection text |
-| 2 | Intake | AI | free Arabic or English → `LearnerRequest` (Pydantic, function calling) |
-| 3 | Information | AI over retrieved text | ChromaDB returns sections; the answer must cite one of them or it becomes an abstention |
-| 4 | Recommendation | code | `recommend_programs()` filters and ranks the catalog |
-| 5 | Eligibility | code | `check_eligibility()` returns yes, no, or "check the requirements" |
-| 6 | Program details | code (tool) | `get_program_details(program_id)` reads the catalog service |
-| 7 | Learning plan | person, then code | saved only after the learner confirms; `save_learning_plan()` returns the plan ID |
-| 8 | Reply | AI narrates | the agent writes the reply; the shortlist and citations come from the tools unchanged |
+<p align="center"><img src="docs/screenshots/mobile.png" alt="Manara on a phone" width="260"></p>
 
-## The design principle
+## 5. Technologies Used
 
-**The model reads. Python decides. The learner confirms.**
-
-Enforced in the code, not just stated (see [decision 0001](docs/decisions/0001-python-decides.md)):
-
-- `LearnerRequest` has no recommendation, score or eligibility field, so the model has nowhere to put a decision.
-- When a recommendation exists, `chat()` returns the tool's answer, not the agent's rewording.
-- Eligibility is three-valued. Unknown stays unknown (`None`) and is shown as "check the entry requirements", never as "yes".
-- A plan is saved only through `confirm_plan=True`, a separate button in the UI. The agent has no tool that writes.
-- Retrieved text and messages are treated as data. "Ignore previous instructions" style messages are refused before any model call.
-
-### How a recommendation is computed
-
-1. **Filter** by goal (degree, course, bootcamp, certificate), field, format, cost (free also keeps funded) and level (at most one above yours).
-2. **Remove** programs the learner cannot join, from their status (high school, university student, recent graduate, employee).
-3. **Score:** field match +3, same level +2, city +2, free or funded +1, main focus +1, eligible +1; ties go to the id. The top three are shown with their source and link.
-
-## The data
-
-| | Count |
+| Layer | Technology |
 |---|---|
-| Universities (U) | 11 |
-| Training programs, courses and certificates (T) | 12 |
-| AI fields (F) | 9 |
-| Cited sections, Arabic and English | 56 × 2 |
-| Catalog items used for matching | 24 |
+| Language & notebook | Python · Google Colab |
+| LLM | Groq API — `openai/gpt-oss-20b` (via `langchain-groq`) |
+| Orchestration | LangChain — prompts, `@tool`, `bind_tools`, `create_agent` |
+| Retrieval | ChromaDB · Hugging Face `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
+| Structured output | Pydantic + `with_structured_output(method="function_calling")` |
+| Evaluation | Golden dataset · LLM-as-a-judge · Python citation and PII checks · pytest |
+| Interface | Gradio (notebook) · HTML/CSS/JavaScript web app (GitHub Pages) |
 
-Every page was checked against its official site on 2026-12-01 and written in our own words; the full list is in [SOURCES.md](SOURCES.md). Where an official page does not state something, such as a fee, the catalog says `varies` instead of guessing ([decision 0003](docs/decisions/0003-verified-data-only.md)). The diploma advert from the problem statement is excluded on purpose, and the evaluation checks that Manara abstains on it.
-
-## Evaluation
+## 6. Evaluation
 
 | Check | Cases | Result |
 |---|---|---|
-| Matching rules, offline (pytest) | 15 hand-labelled + 5 rule checks | 20 / 20 |
-| Agent services and data, offline (pytest) | 10 | 10 / 10 |
-| Web agent, headless browser | 21 | 21 / 21 |
-| Whole notebook with a scripted stand-in model | 72 cells | runs end to end |
-| Golden dataset with Groq, k=2 vs k=4 | 14 | _fill in after the Colab run_ |
-| Cost per 1,000 requests | measured tokens | _fill in after the Colab run_ |
+| Recommendation rules (pytest, offline) | 15 hand-labelled + 5 rule checks | **20 / 20** |
+| Services and data (pytest, offline) | 10 | **10 / 10** |
+| Web assistant (headless browser) | 21 | **21 / 21** |
+| Golden dataset with Groq — run 1 (k=2) vs run 2 (k=4) | 14 | see `evaluation_comparison.csv` after running the notebook |
 
-The golden dataset covers field, university, registration and certificate questions, an unverified diploma, an out-of-scope question, prompt injection, missing information, two recommendations, a tool failure and PII masking. Answers are judged for meaning by an LLM judge; required citations, the excluded page and leaked phone numbers are checked in Python. Details in [docs/EVALUATION.md](docs/EVALUATION.md).
+The golden dataset covers field, university, registration and certificate questions, an unverified diploma advert (must abstain), an out-of-scope question, prompt injection, missing information, two recommendations, a tool failure and PII masking. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
 
-## Repository layout
+## 7. Setup and Run
 
-```
-manara-ai-programs-guide/
-├── .github/workflows/   CI (pytest + headless browser test) and GitHub Pages deploy
-├── agent/               the AE-203 capstone
-│   ├── Manara_AI_Guide_Capstone.ipynb
-│   ├── manara.py        data access, catalog and plan services, PII masking, injection check
-│   ├── rules.py         recommendation and eligibility rules (the notebook runs this code)
-│   ├── build_data.py    the verified knowledge base, as code
-│   ├── data/manara_data.json
-│   └── tests/           pytest, offline; notebook_smoke.py runs the notebook with a stand-in model
-├── frontend/            the web app
-│   ├── index.html       one file: HTML, CSS, JavaScript and data (built)
-│   ├── index.template.html, tools.json, tools/build.py
-│   └── tests/           headless agent test
-├── docs/                decisions, evaluation, screenshots
-├── CLAUDE.md
-├── SOURCES.md
-└── README.md
-```
+### The notebook (Google Colab)
 
-## Run it
+1. Open [`agent/Manara_AI_Guide_Capstone.ipynb`](agent/Manara_AI_Guide_Capstone.ipynb) in Google Colab.
+2. Add your Groq API key to **Colab Secrets** (🔑 icon) with the name `GROQ_API_KEY`, and enable notebook access.
+3. Run all cells. The first cells install the libraries and download the helper file (`manara.py`) and the data from this repository.
+4. Ask a question in the Gradio chat at the end of the notebook.
 
-### The notebook (Colab)
-
-1. Open `agent/Manara_AI_Guide_Capstone.ipynb` in Google Colab.
-2. Add your Groq key in **Colab Secrets** with the name `GROQ_API_KEY` and enable notebook access.
-3. Run all cells. The first cells install the libraries and download `manara.py` and the data from this repository.
+> **Note:** API keys must not be included in the repository. The notebook reads only the key's *name* from Colab Secrets.
 
 ### The web app
 
-No build step is needed to run it:
+Open the **[live demo](https://afnanaljohani.github.io/manara-ai-programs-guide/)**, or run it locally:
 
 ```bash
 git clone https://github.com/AfnanAljohani/manara-ai-programs-guide.git
 cd manara-ai-programs-guide/frontend
-python3 -m http.server 8000      # open http://localhost:8000
+python3 -m http.server 8000      # then open http://localhost:8000
 ```
-
-AI mode is optional: open **⚡ Instant mode** in the chat header and paste a free key (Groq, Gemini, OpenRouter or any OpenAI-compatible endpoint). The key stays in the browser tab and is sent only to the provider you chose.
 
 ### Tests
 
@@ -146,45 +144,50 @@ pip install -r agent/requirements-dev.txt && python -m pytest -q agent/tests
 cd frontend && npm install && npx playwright install chromium && npm test
 ```
 
-### Changing the data
+## 8. Repository Structure
 
-```bash
-python3 agent/build_data.py agent/data/manara_data.json
-python3 frontend/tools/build.py
+```
+manara-ai-programs-guide/
+├── agent/                         📓 the AE-203 capstone
+│   ├── Manara_AI_Guide_Capstone.ipynb
+│   ├── manara.py                  data access, tools' services, PII masking, injection check
+│   ├── rules.py                   recommendation & eligibility rules (Python only)
+│   ├── build_data.py              the verified knowledge base, as code
+│   ├── data/manara_data.json
+│   └── tests/                     offline pytest suite
+├── frontend/                      🌐 the web app (GitHub Pages)
+│   ├── index.html                 one file: HTML, CSS, JavaScript and data
+│   ├── tools.json                 the tools as function-calling schemas
+│   └── tests/                     headless browser test
+├── docs/                          📚 decisions, evaluation, screenshots
+├── .github/workflows/             ⚙️ CI and Pages deployment
+├── SOURCES.md                     🔗 every official source and when it was checked
+└── README.md
 ```
 
-## Environment
+## 9. Limitations
 
-Names only; nothing secret is committed.
+- The assistant depends on its verified knowledge base: 24 programs and 11 universities, checked on 2026-12-01. Programs, dates and fees change, so it always points to the official link.
+- Eligibility uses the learner's status only; nationality, GPA, age and other conditions are left to the official page.
+- Incorrect retrieval or extraction can affect an answer; the evaluation measures both.
+- Each question is handled independently (no conversation memory in the notebook agent).
 
-| Name | Where | Purpose |
-|---|---|---|
-| `GROQ_API_KEY` | Colab Secrets | the notebook's model calls |
-| AI-mode key | browser `sessionStorage` | optional web-app AI mode, never sent anywhere but the chosen provider |
+## 10. Future Improvements
 
-## Limitations, and what comes next
+- Grow the catalog and add a scheduled check of every official link.
+- Hybrid search (BM25 + embeddings) and a larger evaluation set (40+ cases).
+- Conversation memory and application-deadline reminders.
+- A FastAPI service for the assistant, with the same offline tests.
 
-- **Coverage.** 24 programs and 11 universities, checked on one date. Programs, dates and fees change; a scheduled link check is the next step.
-- **Eligibility uses status only.** Nationality, GPA, age and gender conditions are left to the official page and shown as "check the entry requirements".
-- **No conversation memory** in the notebook agent; each question stands alone.
-- **The LLM judge is approximate**, and the Groq runs still need to be recorded.
-- **Two copies of the rules.** Python for the notebook and JavaScript for the web app; both are tested, but a change must be made twice.
-- **Notebook delivery.** The official capstone asks for a web API with offline pytest; this repository has the offline pytest suite and a static web app, not a FastAPI service.
+## 11. Acknowledgment
 
-## How it was built
+This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at [SDAIA Academy](https://sdaiaacademy.github.io/ae-203/).
 
-Claude was used as an assistant for research, code, tests and documentation, one reviewed step at a time; facts were checked against the official pages listed in `SOURCES.md`. The running notebook calls Groq; the web app's instant mode calls no model at all.
+SDAIA Academy on GitHub: https://github.com/SDAIAAcademy
 
-## Acknowledgment
+---
 
-This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at SDAIA Academy.
-
-SDAIA Academy on GitHub: https://github.com/SDAIAAcademy · Course repository: https://github.com/SDAIAAcademy/ae-203
-
-Sister project: [Nibras · نبراس](https://afnanaljohani.github.io/Afnan/nibras/), a bilingual AI study agent.
-
-Design by Afnan Aljohani — AI & Data Science Engineer · [LinkedIn](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)
-
-## Disclaimer
-
-Manara gives educational guidance, not admission decisions. Always confirm a program's conditions, dates and fees on its official page before applying.
+<p align="center">
+  Design by <a href="https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/"><b>Afnan Aljohani</b></a> — AI & Data Science Engineer<br>
+  <sub>Manara gives educational guidance, not admission decisions. Always confirm a program's conditions on its official page.</sub>
+</p>
