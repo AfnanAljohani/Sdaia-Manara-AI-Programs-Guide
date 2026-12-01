@@ -135,6 +135,18 @@ flowchart LR
   </tr>
 </table>
 
+### Design and accessibility
+
+The interface was reviewed with three design skills: Anthropic's **frontend-design** (keep one memorable element, the lighthouse beam, and cut template decoration), **UI/UX Pro Max** by NextLevelBuilder (accessibility, touch and layout rules), and Anthropic's **canvas-design** (the project guide's cover art). The review led to:
+
+- readable secondary text (contrast at least 4.5:1) and a focus ring that is visible on both the dark hero and the light sections;
+- buttons, chips and filters at least 40 px tall, and 44 px on touch screens;
+- a "skip to the assistant" link, correct heading order, and labels for the QR code and the floating button;
+- sources grouped into universities, programs and the SDAIA library, each link showing its site name;
+- headings balanced across lines in Arabic and English.
+
+An automated scan with axe-core (WCAG 2.1 AA and best practices) reports **0 violations**, and the page has no horizontal scroll at 390 px.
+
 ## 5. Technologies Used
 
 | Layer | Technology |
@@ -154,6 +166,7 @@ flowchart LR
 | Recommendation rules (pytest, offline) | 15 hand-labelled + 5 rule checks | **20 / 20** |
 | Services, data and SDAIA library (pytest, offline) | 15 | **15 / 15** |
 | Web assistant (headless browser) | 29 | **29 / 29** |
+| Accessibility scan (axe-core, WCAG 2.1 AA) | whole page | **0 violations** |
 | Golden dataset with Groq — run 1 (k=2) vs run 2 (k=4) | 15 | see `evaluation_comparison.csv` after running the notebook |
 
 The golden dataset covers field, university, registration and certificate questions, an unverified diploma advert (must abstain), an out-of-scope question, prompt injection, missing information, two recommendations, an SDAIA library question, a tool failure and PII masking. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
