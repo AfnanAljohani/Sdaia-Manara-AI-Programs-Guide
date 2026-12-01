@@ -25,7 +25,8 @@
   <a href="https://afnanaljohani.github.io/manara-ai-programs-guide/"><b>🗼 Live demo</b></a> ·
   <a href="agent/Manara_AI_Guide_Capstone.ipynb"><b>📓 Colab notebook</b></a> ·
   <a href="SOURCES.md"><b>🔗 Sources</b></a> ·
-  <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a>
+  <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a> ·
+  <a href="docs/slides/Manara_Presentation.pdf"><b>🎞️ Presentation</b></a>
 </p>
 
 <p align="center"><img src="docs/screenshots/showcase.png" alt="Manara on desktop and phone" width="100%"></p>
@@ -201,7 +202,7 @@ manara-ai-programs-guide/
 │   ├── index.html                 one file: HTML, CSS, JavaScript and data
 │   ├── tools.json                 the tools as function-calling schemas
 │   └── tests/                     headless browser test
-├── docs/                          📚 decisions, evaluation, screenshots
+├── docs/                          📚 decisions, evaluation, screenshots, slides (PDF + PowerPoint)
 ├── .github/workflows/             ⚙️ CI and Pages deployment
 ├── SOURCES.md                     🔗 every official source and when it was checked
 └── README.md
