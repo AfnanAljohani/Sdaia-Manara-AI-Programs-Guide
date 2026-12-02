@@ -248,7 +248,7 @@
    "city": "Riyadh",
    "title_ar": "أكاديمية سدايا",
    "title_en": "SDAIA Academy",
-   "url": "https://athkax.sdaia.gov.sa",
+   "url": "https://athkax.sdaia.gov.sa/programs",
    "sections": [
     {
      "ref": "T01.1",
@@ -270,6 +270,13 @@
      "heading_en": "Registration",
      "text_ar": "التسجيل في البرامج والمعسكرات عبر منصة الأكاديمية athkax.sdaia.gov.sa، والبرامج ومواعيدها تتغير.",
      "text_en": "Register for programs and camps on athkax.sdaia.gov.sa; programs and dates change."
+    },
+    {
+     "ref": "T01.4",
+     "heading_ar": "برامج مفتوحة للتسجيل على أذكى",
+     "heading_en": "Programs open on AthkaX",
+     "text_ar": "منصة أذكى تعرض قرابة 90 برنامجًا في الذكاء الاصطناعي وعلم البيانات والحوسبة السحابية، بمستويات مبتدئ ومختص وخبير. من البرامج المفتوحة للتسجيل في ديسمبر 2026: ورشة هندسة الأوامر والاستخدام المسؤول للذكاء الاصطناعي (مبتدئ، خمسة أيام في الرياض، وتشترط خلفية تقنية)، وبرنامج رؤية الحاسب للمطورين بإطار Ultralytics (مختص، في الرياض، ويشترط بكالوريوس علوم الحاسب)، وبرنامج هندسة تطبيقات النماذج اللغوية الكبيرة (مختص، أربعة أيام). كل برنامج يمنح شهادة معتمدة.",
+     "text_en": "The AthkaX platform lists about 90 programs in AI, data science and cloud computing, at beginner, specialist and expert levels. Programs open for registration in December 2026 include a Prompt Engineering and Responsible AI workshop (beginner, five days in Riyadh, technical background required), Computer Vision for Developers with Ultralytics (specialist, in Riyadh, computer science bachelor required) and LLM Application Engineering (specialist, four days). Each program gives an accredited certificate."
     }
    ],
    "status": "verified"
@@ -995,6 +1002,41 @@
    "city": "Riyadh",
    "audience": "adult_18_60",
    "url": "https://athkax.sdaia.gov.sa"
+  },
+  {
+   "id": "SDAIA-PROMPT",
+   "ref": "T01.4",
+   "name_en": "SDAIA Academy — Prompt Engineering and Responsible AI Use",
+   "name_ar": "هندسة الأوامر والاستخدام المسؤول للذكاء الاصطناعي — أكاديمية سدايا",
+   "kind": "bootcamp",
+   "fields": [
+    "genai"
+   ],
+   "level": "beginner",
+   "format": "in_person",
+   "cost": "free",
+   "lang": "both",
+   "city": "Riyadh",
+   "audience": "technical_background",
+   "url": "https://athkax.sdaia.gov.sa/programs/674892a3-8e69-4d81-a0c2-bfc15f13489f"
+  },
+  {
+   "id": "SDAIA-CV-DEV",
+   "ref": "T01.4",
+   "name_en": "SDAIA Academy — Computer Vision for Developers",
+   "name_ar": "رؤية الحاسب للمطورين — أكاديمية سدايا",
+   "kind": "bootcamp",
+   "fields": [
+    "cv",
+    "dl"
+   ],
+   "level": "intermediate",
+   "format": "in_person",
+   "cost": "free",
+   "lang": "both",
+   "city": "Riyadh",
+   "audience": "cs_bachelor",
+   "url": "https://athkax.sdaia.gov.sa/programs/ccef5710-0a24-4ec3-912e-243e9c74db01"
   },
   {
    "id": "SAMAI",

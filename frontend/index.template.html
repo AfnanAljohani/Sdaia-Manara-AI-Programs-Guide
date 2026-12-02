@@ -73,15 +73,18 @@ nav.links a:hover{color:var(--h-fg);background:rgba(255,255,255,.06)}
 .hero{position:relative;overflow:hidden;color:var(--h-fg);background:radial-gradient(110% 85% at 90% 100%,var(--plum) 0%,var(--night2) 42%,var(--night) 100%);min-height:min(860px,100vh);display:flex;align-items:center}
 .stars{position:absolute;inset:0;opacity:.8;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 34% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 76% 9%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 22% 48%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 36%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 46% 6%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 5% 70%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 66% 54%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 92% 64%,#fff5 50%,transparent 51%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(180deg,transparent,rgba(7,10,20,.55));pointer-events:none}
-.beam{position:absolute;width:2600px;height:2600px;left:var(--bx,80%);top:var(--by,52%);transform:translate(-50%,-50%) rotate(var(--angle,0deg));background:conic-gradient(from -13deg,rgba(243,196,107,.26) 0deg,rgba(243,196,107,.08) 13deg,transparent 26deg,transparent 360deg);pointer-events:none;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,#000 0 7%,rgba(0,0,0,.6) 28%,transparent 58%);mask:radial-gradient(circle,#000 0 7%,rgba(0,0,0,.6) 28%,transparent 58%)}
+.beam{position:absolute;width:2600px;height:2600px;left:var(--bx,80%);top:var(--by,52%);transform:translate(-50%,-50%) rotate(var(--angle,0deg));background:conic-gradient(from -13deg,rgba(243,196,107,.3) 0deg,rgba(243,196,107,.1) 13deg,transparent 26deg,transparent 360deg);pointer-events:none;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,#000 0 7%,rgba(0,0,0,.62) 34%,transparent 72%);mask:radial-gradient(circle,#000 0 7%,rgba(0,0,0,.62) 34%,transparent 72%)}
 .halo{position:absolute;width:150px;height:150px;border-radius:50%;left:var(--bx,80%);top:var(--by,52%);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,236,190,.55),rgba(243,196,107,.12) 45%,transparent 70%);pointer-events:none}
 .tower{position:absolute;bottom:0;width:min(132px,18vw);pointer-events:none;z-index:1;filter:drop-shadow(0 0 30px rgba(243,196,107,.12))}
 .sea{position:absolute;left:0;bottom:0;width:100%;height:96px;pointer-events:none;z-index:1}
-.buoys{position:absolute;inset:0;pointer-events:none}
-.buoy{position:absolute;display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(245,240,230,.28);transition:color .4s,text-shadow .4s;white-space:nowrap}
-.buoy i{width:6px;height:6px;border-radius:50%;background:rgba(245,240,230,.25);transition:background .4s,box-shadow .4s}
-.buoy.lit{color:#fff3d6;text-shadow:0 0 14px rgba(243,196,107,.6)}
-.buoy.lit i{background:var(--beam);box-shadow:0 0 12px var(--beam)}
+.buoys{position:absolute;inset:0;pointer-events:none;z-index:3}
+.buoy{position:absolute;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(245,240,230,.46);transition:color 1.4s,text-shadow 1.4s;white-space:nowrap;text-decoration:none;pointer-events:auto;padding:6px 4px;border-radius:999px}
+.buoy:hover{color:#fff3d6}
+.buoy::after{content:"↗";font-size:11px;opacity:0;transition:opacity 1.4s}
+.buoy.lit::after,.buoy:hover::after{opacity:.9;transition-duration:.25s}
+.buoy i{width:6px;height:6px;border-radius:50%;background:rgba(245,240,230,.4);transition:background 1.4s,box-shadow 1.4s}
+.buoy.lit{color:#fff3d6;text-shadow:0 0 14px rgba(243,196,107,.6);transition-duration:.25s}
+.buoy.lit i{background:var(--beam);box-shadow:0 0 12px var(--beam);transition-duration:.25s}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:130px 120px}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--h-line);background:rgba(255,255,255,.04);border-radius:999px;padding:5px 14px 5px 12px;font-size:13.5px;color:var(--h-mut)}
 .pill i{width:7px;height:7px;border-radius:50%;background:#5fd59a;box-shadow:0 0 10px #5fd59a}
@@ -751,6 +754,8 @@ const AUDIENCE = {
   saudi_student_or_recent_grad: { high_school: false, university_student: true, recent_graduate: true, employee: false },
   graduate_or_professional: { high_school: false, university_student: null, recent_graduate: true, employee: true },
   practitioner: { high_school: false, university_student: null, recent_graduate: null, employee: true },
+  technical_background: { high_school: null, university_student: null, recent_graduate: null, employee: null },
+  cs_bachelor: { high_school: false, university_student: null, recent_graduate: null, employee: null },
 };
 function checkEligibility(item, status) {
   const r = AUDIENCE[item.audience];
@@ -1207,11 +1212,16 @@ $('#aiOn').addEventListener('click', e => {
 $('#aiOff').addEventListener('click', () => { AI.on = false; store.set('ai', AI); try { sessionStorage.removeItem('manara:aiKey'); localStorage.removeItem('manara:aiKey'); } catch {} renderMode(); dlg.close(); });
 
 /* ------------------------------------------------ the beam (the one moving thing) */
-const BUOYS = ['KAUST', 'SDAIA Academy', 'سماي', 'Hugging Face', 'جامعة جدة', 'Tuwaiq', 'fast.ai', 'PNU', 'KFUPM', 'Elements of AI', 'شارة سدايا', 'Google MLCC'];
+const BUOYS = [['KAUST', 'U01'], ['SDAIA Academy', 'T01'], ['سماي', 'T02'], ['Hugging Face', 'T08'], ['جامعة جدة', 'U04'], ['Tuwaiq', 'T04'], ['fast.ai', 'T10'], ['PNU', 'U05'], ['KFUPM', 'U02'], ['Elements of AI', 'T11'], ['شارة سدايا', 'T05'], ['Google MLCC', 'T09']];
 function placeBuoys() {
   // spread around the lighthouse side, away from the headline
-  const pts = [[6, 12], [22, 9], [38, 14], [54, 10], [14, 20], [46, 21], [30, 86], [48, 90], [16, 92], [62, 88], [4, 80], [58, 18]];
-  $('#buoys').innerHTML = BUOYS.map((b, i) => { let [x, y] = pts[i]; if (LANG !== 'ar') x = 88 - x; return `<span class="buoy" style="left:${x}%;top:${y}%"><i></i>${esc(b)}</span>`; }).join('');
+  const pts = [[6, 12], [22, 9], [38, 14], [54, 10], [14, 20], [46, 21], [30, 86], [48, 90], [16, 92], [62, 88], [22, 78], [58, 18]];
+  $('#buoys').innerHTML = BUOYS.map(([b, id], i) => {
+    let [x, y] = pts[i]; if (LANG !== 'ar') x = 88 - x;
+    const url = (PAGES.find(p => p.id === id) || {}).url || '#';
+    // the same official links are in the sources section, so these stay out of the tab order
+    return `<a class="buoy" style="left:${x}%;top:${y}%" href="${esc(url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><i></i>${esc(b)}</a>`;
+  }).join('');
   placeTower();
 }
 const hero = $('.hero'), beam = $('#beam');
@@ -1222,14 +1232,16 @@ function beamFrame(ts) {
   const rect = hero.getBoundingClientRect(), tr = tower.getBoundingClientRect();
   const ox = tr.left - rect.left + tr.width / 2, oy = tr.top - rect.top + tr.height * 92 / 300;  // the lantern
   hero.style.setProperty('--bx', ox + 'px'); hero.style.setProperty('--by', oy + 'px');
-  const angle = reduce ? (LANG === 'ar' ? 40 : -40) : (ts / 55) % 360;
+  // sweep back and forth over the sea and the sky on the open side of the lighthouse, so every name gets lit
+  const sweep = 92 + 80 * Math.sin(ts / 2600);
+  const angle = reduce ? (LANG === 'ar' ? 40 : -40) : (LANG === 'ar' ? sweep : -sweep);
   beam.style.setProperty('--angle', angle + 'deg');
   document.querySelectorAll('.buoy').forEach(el => {
     const r = el.getBoundingClientRect();
     const cx = r.left - rect.left + 4, cy = r.top - rect.top + r.height / 2;
     let a = Math.atan2(cx - ox, -(cy - oy)) * 180 / Math.PI;  // clockwise from "up", like conic-gradient
     a = ((a - angle) % 360 + 360) % 360;
-    el.classList.toggle('lit', a < 20 || a > 346);
+    el.classList.toggle('lit', a < 22 || a > 344);
   });
   if (!reduce) requestAnimationFrame(beamFrame);
 }

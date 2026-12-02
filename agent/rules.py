@@ -20,6 +20,8 @@ AUDIENCE_RULES = {
     'saudi_student_or_recent_grad': {'high_school': False, 'university_student': True,  'recent_graduate': True,  'employee': False},
     'graduate_or_professional':     {'high_school': False, 'university_student': None,  'recent_graduate': True,  'employee': True},
     'practitioner':                 {'high_school': False, 'university_student': None,  'recent_graduate': None,  'employee': True},
+    'technical_background':         {'high_school': None,  'university_student': None,  'recent_graduate': None,  'employee': None},
+    'cs_bachelor':                  {'high_school': False, 'university_student': None,  'recent_graduate': None,  'employee': None},
 }
 
 

@@ -225,7 +225,7 @@ Sdaia-Manara-AI-Programs-Guide/
 
 ## 9. Limitations
 
-- The assistant depends on its verified knowledge base: 24 programs and 11 universities, checked on 2026-12-01. Programs, dates and fees change, so it always points to the official link.
+- The assistant depends on its verified knowledge base: 26 programs and 11 universities, checked on 2026-12-01 and 2026-12-02. Programs, dates and fees change, so it always points to the official link.
 - Library search reads titles, types and our summaries of each publication, not the full text of the PDFs; the link opens the original file.
 - Eligibility uses the learner's status only; nationality, GPA, age and other conditions are left to the official page.
 - Incorrect retrieval or extraction can affect an answer; the evaluation measures both.
