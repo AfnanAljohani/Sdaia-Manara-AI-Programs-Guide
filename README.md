@@ -138,7 +138,7 @@ flowchart LR
 
 ### Design and accessibility
 
-The interface was reviewed with three design skills: Anthropic's **frontend-design** (keep one memorable element, the lighthouse beam, and cut template decoration), **UI/UX Pro Max** by NextLevelBuilder (accessibility, touch and layout rules), and Anthropic's **canvas-design** (the project guide's cover art). The review led to:
+The interface went through a design and accessibility review: keep one memorable element, the lighthouse beam, cut template decoration, and follow accessibility, touch and layout rules. The review led to:
 
 - readable secondary text (contrast at least 4.5:1) and a focus ring that is visible on both the dark hero and the light sections;
 - buttons, chips and filters at least 40 px tall, and 44 px on touch screens;
