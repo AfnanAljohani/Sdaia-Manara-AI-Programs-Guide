@@ -264,6 +264,6 @@ https://github.com/SDAIAAcademy
 ---
 
 <p align="center">
-  Design by <a href="https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/"><b>Afnan Aljohani</b></a> — AI & Data Science Engineer<br>
+  Design by <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/"><b>Afnan Aljohani</b></a> — AI & Data Science Engineer<br>
   <sub>Manara gives educational guidance, not admission decisions. Always confirm a program's conditions on its official page.</sub>
 </p>

@@ -9,7 +9,18 @@
 <meta name="description" content="منارة وكيل ذكاء اصطناعي يرشدك لبرامج الذكاء الاصطناعي وجامعاته ودوراته ومجالاته في السعودية، وكل معلومة معها رابطها الرسمي.">
 <meta property="og:title" content="منارة · Manara">
 <meta property="og:description" content="مرشدك لبرامج الذكاء الاصطناعي وجامعاته ومجالاته في السعودية — بالعربي والإنجليزي.">
-<meta property="og:image" content="assets/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/">
+<meta property="og:site_name" content="Manara · منارة">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manara · منارة — AI programs, universities and fields in Saudi Arabia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Afnan Aljohani">
+<link rel="canonical" href="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1424'/%3E%3Cpath d='M13 27h6l-1-13h-4z' fill='%23f3c46b'/%3E%3Cpath d='M12 13h8v-2l-4-4-4 4z' fill='%23f3c46b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,7 +227,10 @@ footer{background:var(--night);color:var(--h-mut)}
 .foot a:hover{color:var(--beam)}
 .legal{border-top:1px solid var(--h-line);padding-block:20px;font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .legal a{color:var(--beam)}
-.qr{background:#fff;border-radius:12px;padding:8px;width:108px;height:108px}
+.qr{display:block;background:#fff;border-radius:12px;padding:8px;width:116px;height:116px}
+.qr-card{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--h-mut);font-size:13px;text-align:center;max-width:150px}
+.qr-card:hover .qr-cap{color:var(--beam)}
+@media (max-width:760px){.qr-card{justify-self:start}}
 .qr svg{width:100%;height:100%}
 
 /* ---------- AI settings dialog */
@@ -524,12 +538,13 @@ button,a,select,[role=tab],summary,label.toggle{touch-action:manipulation}
         <li><a href="https://github.com/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide" rel="noopener" data-i18n="footRepo">الكود على GitHub</a></li>
         <li><a href="https://github.com/SDAIAAcademy" rel="noopener" data-i18n="footAcademy">أكاديمية سدايا على GitHub</a></li>
         <li><a href="https://afnanaljohani.github.io/Afnan/nibras/" rel="noopener" data-i18n="footNibras">نبراس · وكيل المذاكرة</a></li>
+        <li><a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" rel="noopener" data-i18n="footLinkedIn">أفنان الجهني على LinkedIn</a></li>
       </ul>
     </div>
-    <div class="qr" role="img" aria-label="LinkedIn QR">__QR__</div>
+    <a class="qr-card" href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" rel="noopener"><span class="qr" role="img" aria-label="LinkedIn QR">__QR__</span><span class="qr-cap" data-i18n="footQr">امسح للتواصل على LinkedIn</span></a>
   </div>
   <div class="wrap legal">
-    <span data-i18n-html="footCredit">تصميم <a href="https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/" rel="noopener">أفنان الجهني</a> · مهندسة ذكاء اصطناعي وعلم بيانات</span>
+    <span data-i18n-html="footCredit">تصميم <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" rel="noopener">أفنان الجهني</a> · مهندسة ذكاء اصطناعي وعلم بيانات</span>
     <span data-i18n="footAck">مشروع ضمن برنامج تطوير حلول الذكاء الاصطناعي التوليدي (AE-203) في أكاديمية سدايا</span>
   </div>
 </footer>
@@ -579,7 +594,7 @@ const T = {
     demoLive: 'منارة · مباشر', trustLabel: 'من مصادرها الرسمية', tKSU: 'جامعة الملك سعود', tUJ: 'جامعة جدة', tPNU: 'جامعة الأميرة نورة', tSDAIA: 'أكاديمية سدايا', tTuwaiq: 'أكاديمية طويق',
     skipMain: 'انتقل إلى المساعد', srcUnis: 'الجامعات', srcProgs: 'البرامج والدورات', srcLib: 'مكتبة سدايا',
     footAbout: 'وكيل ذكاء اصطناعي يرشد المتعلمين لبرامج الذكاء الاصطناعي وجامعاته ودوراته ومجالاته في السعودية، من مصادر رسمية موثّقة.',
-    footLinks: 'روابط', footRepo: 'الكود على GitHub', footAcademy: 'أكاديمية سدايا على GitHub', footNibras: 'نبراس · وكيل المذاكرة',
+    footLinks: 'روابط', footLinkedIn: 'أفنان الجهني على LinkedIn', footQr: 'امسح للتواصل على LinkedIn', footRepo: 'الكود على GitHub', footAcademy: 'أكاديمية سدايا على GitHub', footNibras: 'نبراس · وكيل المذاكرة',
     demo: [['أنا خريج في الرياض، أبي معسكر ذكاء توليدي مجاني', 'رتّبت البرامج حسب: الذكاء الاصطناعي التوليدي · معسكر · مجاني · الرياض', 'أنسب خيار: **التدريب الاحترافي في النماذج اللغوية الكبيرة — أكاديمية سدايا**\nالرياض · مجاني · يناسب وضعك [T01.2]'],
            ['وش الجامعات اللي تقدم ذكاء اصطناعي في جدة؟', 'بحثت في الجامعات: جدة', '**جامعة جدة** تقدّم بكالوريوس الذكاء الاصطناعي وبكالوريوس علم البيانات [U04.1]'],
            ['وش إصدارات سدايا عن هندسة الأوامر؟', 'بحثت في مكتبة سدايا', '**هندسة الأوامر: دليل المستخدم المهني**\nدليل إرشادي · 2025 [L25.1]']],
@@ -613,7 +628,7 @@ const T = {
     srcTitle: 'من وين جات المعلومات', srcSub: d => `كل صفحة راجعناها من موقعها الرسمي بتاريخ ${d}، ورقمها هو اللي تشوفه في ردود منارة.`,
     srcNote: 'الإعلانات المتداولة في القروبات لدبلومات غير موثّقة مستبعدة عمدًا. البرامج ومواعيدها تتغير، فتأكد دائمًا من الرابط الرسمي قبل التسجيل.',
     footSig: 'منارة · Manara',
-    footCredit: 'تصميم <a href="https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/" rel="noopener">أفنان الجهني</a> · مهندسة ذكاء اصطناعي وعلم بيانات',
+    footCredit: 'تصميم <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" rel="noopener">أفنان الجهني</a> · مهندسة ذكاء اصطناعي وعلم بيانات',
     footAck: 'مشروع ضمن برنامج تطوير حلول الذكاء الاصطناعي التوليدي (AE-203) في أكاديمية سدايا',
     aiTitle: 'وضع الذكاء الاصطناعي', aiSub: 'اختياري. ألصق مفتاحًا مجانيًا، ويقرأ نموذج لغوي رسالتك بأي صياغة ويستدعي نفس الأدوات. إذا فشل، ترجع منارة للوضع الفوري.',
     aiProvider: 'المزوّد', aiBase: 'الرابط الأساسي', aiModel: 'النموذج', aiKey: 'المفتاح', aiRemember: 'تذكّر المفتاح على هذا الجهاز',
@@ -629,7 +644,7 @@ const T = {
     demoLive: 'Manara · live', trustLabel: 'Official sources include', tKSU: 'King Saud University', tUJ: 'University of Jeddah', tPNU: 'Princess Nourah University', tSDAIA: 'SDAIA Academy', tTuwaiq: 'Tuwaiq Academy',
     skipMain: 'Skip to the assistant', srcUnis: 'Universities', srcProgs: 'Programs and courses', srcLib: 'SDAIA library',
     footAbout: 'An AI agent that guides learners to AI programs, universities, courses and fields in Saudi Arabia, from verified official sources.',
-    footLinks: 'Links', footRepo: 'Code on GitHub', footAcademy: 'SDAIA Academy on GitHub', footNibras: 'Nibras · study agent',
+    footLinks: 'Links', footLinkedIn: 'Afnan Aljohani on LinkedIn', footQr: 'Scan to connect on LinkedIn', footRepo: 'Code on GitHub', footAcademy: 'SDAIA Academy on GitHub', footNibras: 'Nibras · study agent',
     demo: [["I'm a recent graduate in Riyadh, I want a free generative AI bootcamp", 'Ranked programs for: Generative AI · bootcamp · free · Riyadh', 'Best match: **SDAIA Academy — Professional Training in LLMs**\nRiyadh · Free · fits your status [T01.2]'],
            ['Which universities in Jeddah offer AI?', 'Searched universities: Jeddah', '**University of Jeddah** offers a Bachelor of AI and a Bachelor of Data Science [U04.1]'],
            ['Which SDAIA publications cover prompt engineering?', "Searched SDAIA's library", "**Prompt Engineering: A Professional User's Guide**\nGuide · 2025 [L25.1]"]],
@@ -663,7 +678,7 @@ const T = {
     srcTitle: 'Where the information comes from', srcSub: d => `Each page was checked against its official site on ${d}; its number is the one you see in Manara's replies.`,
     srcNote: 'Unverified diploma adverts forwarded in group chats are excluded on purpose. Programs and dates change, so always confirm on the official link before applying.',
     footSig: 'Manara · منارة',
-    footCredit: 'Design by <a href="https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/" rel="noopener">Afnan Aljohani</a> · AI & Data Science Engineer',
+    footCredit: 'Design by <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" rel="noopener">Afnan Aljohani</a> · AI & Data Science Engineer',
     footAck: 'Built in the Developing Generative AI Solutions (AE-203) program at SDAIA Academy',
     aiTitle: 'AI mode', aiSub: 'Optional. Paste a free key and a language model reads your message in any wording and calls the same tools. If it fails, Manara falls back to instant mode.',
     aiProvider: 'Provider', aiBase: 'Base URL', aiModel: 'Model', aiKey: 'API key', aiRemember: 'Remember the key on this device',
