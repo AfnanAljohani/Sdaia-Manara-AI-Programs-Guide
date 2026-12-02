@@ -11,18 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white">
-  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-agent-1C3C3C">
-  <img alt="Groq" src="https://img.shields.io/badge/Groq-gpt--oss--20b-F55036">
-  <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-vector%20store-FF6F61">
-  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-embeddings-FFD21E?logo=huggingface&logoColor=black">
-  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-structured%20output-E92063?logo=pydantic&logoColor=white">
-  <a href="https://colab.research.google.com/github/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide/blob/main/agent/Manara_AI_Guide_Capstone.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-7a1f33">
-</p>
-
-<p align="center">
-  <a href="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/"><b>🗼 Live demo</b></a> ·
+  <a href="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/"><b>🗼 Live demo</b></a> ·
   <a href="https://colab.research.google.com/github/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide/blob/main/agent/Manara_AI_Guide_Capstone.ipynb"><b>📓 Open in Colab</b></a> (<a href="agent/Manara_AI_Guide_Capstone.ipynb">file</a>) ·
   <a href="SOURCES.md"><b>🔗 Sources</b></a> ·
   <a href="docs/EVALUATION.md"><b>📊 Evaluation</b></a> ·
@@ -179,7 +168,7 @@ The golden dataset covers field, university, registration and certificate questi
 1. Open the notebook straight from GitHub in Google Colab: [Open in Colab](https://colab.research.google.com/github/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide/blob/main/agent/Manara_AI_Guide_Capstone.ipynb) (file: [`agent/Manara_AI_Guide_Capstone.ipynb`](agent/Manara_AI_Guide_Capstone.ipynb)).
 2. Add your Groq API key to **Colab Secrets** (🔑 icon) with the name `GROQ_API_KEY`, and enable notebook access.
 3. Run all cells. The first cells install the libraries and download the helper file (`manara.py`) and the data from this repository.
-4. Section 9 prints a temporary public link (`Running on public URL: https://….gradio.live`, valid while the Colab session runs); open it and ask a question. The permanent interface is the [live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/). To save a learning plan, ask for it, then type **Approve** or **Reject**.
+4. Section 9 prints a temporary public link (`Running on public URL: https://….gradio.live`, valid while the Colab session runs); open it and ask a question. The permanent interface is the [live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/). To save a learning plan, ask for it, then type **Approve** or **Reject**.
 
 > **Note:** API keys must not be included in the repository. The notebook reads only the key's *name* from Colab Secrets.
 
@@ -187,7 +176,7 @@ The golden dataset covers field, university, registration and certificate questi
 
 The site has four pages: the **[home page](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)** with the assistant, **[Platform](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)** (how a question becomes a cited answer), **[About](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/about/)** (the project, the course and the developer) and the **[presentation](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/slides/)**, all in Arabic and English.
 
-Open the **[live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)**, or run it locally:
+Open the **[live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)**, or run it locally:
 
 ```bash
 git clone https://github.com/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide.git
@@ -269,4 +258,15 @@ https://github.com/SDAIAAcademy
 <p align="center">
   Design by <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/"><b>Afnan Aljohani</b></a> — AI & Data Science Engineer<br>
   <sub>Manara gives educational guidance, not admission decisions. Always confirm a program's conditions on its official page.</sub>
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white">
+  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-agent-1C3C3C">
+  <img alt="Groq" src="https://img.shields.io/badge/Groq-gpt--oss--20b-F55036">
+  <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-vector%20store-FF6F61">
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-embeddings-FFD21E?logo=huggingface&logoColor=black">
+  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-structured%20output-E92063?logo=pydantic&logoColor=white">
+  <a href="https://colab.research.google.com/github/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide/blob/main/agent/Manara_AI_Guide_Capstone.ipynb"><img alt="Google Colab" src="https://img.shields.io/badge/Google%20Colab-notebook-F9AB00?logo=googlecolab&logoColor=black"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-7a1f33">
 </p>
