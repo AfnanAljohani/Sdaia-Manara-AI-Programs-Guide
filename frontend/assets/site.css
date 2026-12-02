@@ -1,7 +1,7 @@
 /* Shared styles for Manara's inner pages (platform, about). The home page keeps its own inline styles. */
 :root{
-  --night:#08101f; --night2:#0d1730; --deep:#0a2a30; --ink:#eef1ee; --mute:#b4bcc4; --faint:#8d97a3;
-  --gold:#f3c46b; --gold2:#ffdf9e; --sea:#4fd1c5; --sea2:#1f6f78; --ox:#7a1f33; --line:rgba(238,241,238,.12);
+  --night:#0b1222; --night2:#141a30; --deep:#1a1530; --plum:#2a1222; --ink:#eef1ee; --mute:#b4bcc4; --faint:#8d97a3;
+  --gold:#f3c46b; --gold2:#ffdf9e; --sea:#ffdf9e; --sea2:#c98d2e; --ox:#7a1f33; --cream:#f5f0e6; --ember:#d9788a; --line:rgba(238,241,238,.12);
   --paper:#f5f4f2; --paper-ink:#1b1d26; --paper-mute:#5d6170; --paper-line:#e3dfda;
   --f-display:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
@@ -22,7 +22,7 @@ p{text-wrap:pretty}
 section[id]{scroll-margin-top:84px}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:rgba(5,9,20,.88);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:40;background:rgba(11,18,34,.9);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px/1 var(--f-display);min-height:44px}
 .brand svg{width:34px;height:34px}
@@ -49,7 +49,7 @@ section[id]{scroll-margin-top:84px}
 }
 
 /* footer */
-footer{border-top:1px solid var(--line);background:#050914;color:var(--mute)}
+footer{border-top:1px solid var(--line);background:#070c18;color:var(--mute)}
 .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-block:56px 34px}
 .foot h3{margin:0 0 12px;color:var(--ink);font-size:15px;font-weight:600}
 .foot p{margin:0;font-size:14.5px;max-width:46ch}

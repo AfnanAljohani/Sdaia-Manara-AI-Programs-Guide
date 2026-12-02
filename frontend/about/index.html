@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-.intro{position:relative;overflow:hidden;padding:120px 0 96px;background:radial-gradient(70% 90% at 85% 10%,rgba(243,196,107,.14),transparent 60%),radial-gradient(60% 80% at 10% 100%,rgba(79,209,197,.12),transparent 60%),var(--night)}
-.intro h1{margin:14px 0 18px;font:700 clamp(42px,5.6vw,76px)/1.12 var(--f-display);max-width:15ch;color:transparent;background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,var(--sea));-webkit-background-clip:text;background-clip:text}
+.intro{position:relative;overflow:hidden;padding:120px 0 96px;background:radial-gradient(70% 90% at 85% 10%,rgba(243,196,107,.14),transparent 60%),radial-gradient(60% 80% at 10% 100%,rgba(122,31,51,.35),transparent 60%),var(--night)}
+.intro h1{margin:14px 0 18px;font:700 clamp(42px,5.6vw,76px)/1.12 var(--f-display);max-width:15ch;color:transparent;background:linear-gradient(180deg,#fff3d1 10%,var(--gold) 68%,#d39a3c);-webkit-background-clip:text;background-clip:text}
 .intro p{font-size:clamp(17px,1.6vw,20px);color:#dfe6e3;max-width:60ch;margin:0}
 .intro .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px}
 .intro .meta b{color:var(--ink);font-weight:600}
@@ -48,7 +48,7 @@
 .qr{display:grid;justify-items:center;gap:8px;text-decoration:none;color:var(--paper-mute);font-size:13px}
 .qr img{width:124px;height:124px;border-radius:12px;border:1px solid var(--paper-line);padding:6px;background:#fff}
 @media (max-width:760px){.person{grid-template-columns:1fr;justify-items:start;padding:26px}}
-.ack{margin-top:40px;padding:32px 34px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(243,196,107,.08),rgba(79,209,197,.06))}
+.ack{margin-top:40px;padding:32px 34px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(243,196,107,.08),rgba(122,31,51,.18))}
 .ack h2{margin:0 0 12px;font:600 26px var(--f-display);direction:ltr;text-align:left}
 .ack p{margin:0 0 10px;direction:ltr;text-align:left;font-size:17px;color:#e7ece9}
 .ack a{color:var(--gold2);direction:ltr}
@@ -65,7 +65,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Pages">
       <a href="../" data-t="navHome">الرئيسية</a>
-      <a href="../platform/" data-t="navPlatform">المنصة</a>
+      <a href="../platform/" data-t="navPlatform">الواجهة</a>
       <a href="./" aria-current="page" data-t="navAbout">عن المشروع</a>
       <a href="../slides/" data-t="navSlides">العرض التقديمي</a>
     </nav>
@@ -155,7 +155,7 @@
       <h3 data-t="footPages">الصفحات</h3>
       <ul>
         <li><a href="../" data-t="navHome">الرئيسية</a></li>
-        <li><a href="../platform/" data-t="navPlatform">المنصة</a></li>
+        <li><a href="../platform/" data-t="navPlatform">الواجهة</a></li>
         <li><a href="./" data-t="navAbout">عن المشروع</a></li>
         <li><a href="../slides/" data-t="navSlides">العرض التقديمي</a></li>
       </ul>
@@ -178,7 +178,7 @@
 <script>
 window.MANARA_T = { ar: {}, en: {
   __title: 'About Manara · The project and its developer',
-  skip: 'Skip to content', brand: 'Manara', navHome: 'Home', navPlatform: 'Platform', navAbout: 'About', navSlides: 'Presentation', ask: 'Ask Manara', menu: 'Menu',
+  skip: 'Skip to content', brand: 'Manara', navHome: 'Home', navPlatform: 'Overview', navAbout: 'About', navSlides: 'Presentation', ask: 'Ask Manara', menu: 'Menu',
   kick: 'About the project', h1: 'Manara shows you the first step into AI',
   introP: 'Manara started from a question asked every day in student and graduate group chats: "What should I study to get into AI?" The information exists, but it is spread over dozens of sites, and some of it is unverified advertising. Manara brings the official sources into one place and answers from them instead of guessing.',
   m1: 'Course:', m1v: 'Developing Generative AI Solutions (AE-203)', m2: 'Provider:', m2v: 'SDAIA Academy', m3: 'Date:', m3v: 'December 2026',

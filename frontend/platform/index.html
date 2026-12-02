@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
 <meta name="referrer" content="no-referrer">
-<title>منصة منارة · كيف تعمل</title>
+<title>واجهة منارة · كيف تعمل</title>
 <meta name="description" content="كيف تحوّل منارة سؤال المتعلم إلى مسار تعلّم موثّق: فحص الأمان، الاستخراج المنظّم، البحث في المصادر الرسمية، قواعد مكتوبة بـ Python، وإجابة معها مصدرها.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="منصة منارة · Manara platform">
+<meta property="og:title" content="واجهة منارة · Manara overview">
 <meta property="og:description" content="من سؤال إلى مسار تعلّم موثّق، في ثوانٍ.">
 <meta property="og:url" content="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/">
 <meta property="og:image" content="https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/assets/preview.png">
@@ -20,62 +20,49 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-/* ---------- hero: the lens and the stream of sources */
+/* ---------- hero: a Fresnel lens whose beam finds the sources */
 .hero{position:relative;overflow:hidden;min-height:min(860px,calc(100vh - 72px));display:flex;align-items:center;
-  background:radial-gradient(90% 80% at 18% 52%,#0d3a3c 0%,#08202a 38%,var(--night) 78%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(80% 70% at 30% 50%,#000,transparent 85%);mask:radial-gradient(80% 70% at 30% 50%,#000,transparent 85%)}
+  background:radial-gradient(110% 85% at 90% 100%,var(--plum) 0%,var(--night2) 42%,var(--night) 100%)}
+.stars{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 34% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 76% 9%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 22% 48%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 36%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 6%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 8% 66%,#fff4 50%,transparent 51%)}
 .scene{position:absolute;inset:0;pointer-events:none}
-[dir=ltr] .scene{transform:scaleX(-1)}
-[dir=ltr] .scene .stream span{transform:scaleX(-1);display:inline-block}
-.lens{position:absolute;left:7%;top:50%;width:min(30vw,380px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
-  background:radial-gradient(circle at 46% 44%,#0e3b47 0%,#0a2733 48%,#08202a 60%,rgba(8,32,42,0) 61%),
-             radial-gradient(circle,rgba(0,0,0,0) 58%,rgba(243,196,107,.95) 61%,rgba(79,209,197,.55) 66%,rgba(79,209,197,0) 74%);
-  box-shadow:0 0 80px rgba(243,196,107,.28),0 0 160px rgba(79,209,197,.18)}
-.lens::after{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle at 92% 50%,rgba(255,240,200,.95) 0 3%,rgba(243,196,107,.35) 9%,transparent 22%)}
-.beamband{position:absolute;left:calc(7% + min(15vw,190px));top:50%;width:52%;height:min(30vw,380px);transform:translateY(-50%);
-  background:linear-gradient(90deg,rgba(243,196,107,.55),rgba(79,209,197,.22) 30%,rgba(79,209,197,.06) 62%,transparent 88%);
-  -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
-.stream{position:absolute;left:calc(7% + min(27vw,345px));top:50%;width:34%;transform:translateY(-50%);display:grid;gap:clamp(10px,1.5vw,18px);
-  -webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.65) 35%,transparent 92%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.5) 45%,transparent 96%);overflow:hidden}
-.stream div{white-space:nowrap;font:500 clamp(18px,2.3vw,30px)/1 var(--f-code);letter-spacing:.12em;color:rgba(214,255,240,.55);animation:flow 26s linear infinite}
-.stream div:nth-child(2){animation-duration:31s;color:rgba(255,226,160,.6)}
-.stream div:nth-child(3){animation-duration:22s}
-.stream div:nth-child(4){animation-duration:35s;color:rgba(255,226,160,.45)}
-.stream div:nth-child(5){animation-duration:28s}
-@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.orb{position:absolute;height:22px;width:min(44vw,560px);border-radius:999px;background:linear-gradient(90deg,var(--c) 0 22px,color-mix(in srgb,var(--c) 30%,transparent) 22px,transparent);
-  filter:blur(.4px);opacity:.55;animation:drift var(--d) linear infinite;animation-delay:var(--s)}
-.orb::before{content:"";position:absolute;left:0;top:50%;width:30px;height:30px;transform:translate(-4px,-50%);border-radius:50%;background:var(--c);box-shadow:0 0 26px var(--c)}
-@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-60vw)}}
+.pbeam{position:absolute;width:2800px;height:2800px;left:var(--bx,16%);top:var(--by,50%);transform:translate(-50%,-50%) rotate(var(--angle,60deg));
+  background:conic-gradient(from -12deg,rgba(243,196,107,.34) 0deg,rgba(243,196,107,.1) 12deg,transparent 24deg,transparent 360deg);mix-blend-mode:screen;
+  -webkit-mask:radial-gradient(circle,#000 0 6%,rgba(0,0,0,.62) 34%,transparent 70%);mask:radial-gradient(circle,#000 0 6%,rgba(0,0,0,.62) 34%,transparent 70%)}
+.lensbox{position:absolute;left:16%;top:52%;width:min(30vw,380px);aspect-ratio:1;transform:translate(-50%,-50%)}
+[dir=ltr] .lensbox{left:84%}
+.lensbox svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 40px rgba(243,196,107,.25))}
+.cid{position:absolute;font:500 15px var(--f-code);letter-spacing:.06em;color:rgba(245,240,230,.3);white-space:nowrap;direction:ltr;transition:color 1.4s,text-shadow 1.4s}
+.cid.lit{color:#fff3d6;text-shadow:0 0 16px rgba(243,196,107,.75);transition-duration:.2s}
+.sea{position:absolute;left:0;bottom:0;width:100%;height:110px}
 .hero .wrap{position:relative;z-index:2;display:flex;justify-content:flex-start}
 .copy{max-width:600px;padding-block:96px;position:relative}
-[dir=ltr] .hero h1{font-size:clamp(40px,4.8vw,70px)}
 .tag{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--f-body);color:var(--mute)}
 .tag b{font:700 20px var(--f-display);color:var(--ink)}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--sea);box-shadow:0 0 10px var(--sea)}
-.hero h1{margin:22px 0 18px;font:700 clamp(44px,5.8vw,84px)/1.1 var(--f-display);color:transparent;
-  background:linear-gradient(100deg,var(--sea) 0%,#9be7c8 40%,var(--gold) 85%);-webkit-background-clip:text;background-clip:text}
-.hero p{font-size:clamp(17px,1.6vw,21px);color:#dfe6e3;margin:0 0 34px;max-width:52ch}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hero h1{margin:22px 0 18px;font:700 clamp(44px,5.8vw,84px)/1.12 var(--f-display);color:transparent;
+  background:linear-gradient(180deg,#fff3d1 10%,var(--gold) 68%,#d39a3c);-webkit-background-clip:text;background-clip:text}
+[dir=ltr] .hero h1{font-size:clamp(40px,4.8vw,70px)}
+.hero p{font-size:clamp(17px,1.6vw,21px);color:#e9e3d6;margin:0 0 34px;max-width:52ch}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:900px){
-  .lens{left:-18%;top:30%;width:70vw;opacity:.55}
-  .beamband,.stream{display:none}
-  .hero .wrap{justify-content:flex-start}
-  .copy{padding-block:72px}
+  .lensbox{left:50%;top:calc(26vw + 36px);width:52vw}
+  [dir=ltr] .lensbox{left:50%}
+  .cid{display:none}
+  .copy{padding-block:calc(52vw + 64px) 96px}
 }
 
 /* ---------- pipeline: from a question to a cited answer */
 .flow{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-.flow::before{content:"";position:absolute;inset-inline:6% 6%;top:27px;height:2px;background:linear-gradient(90deg,var(--sea),var(--gold));opacity:.6}
-[dir=rtl] .flow::before{background:linear-gradient(270deg,var(--sea),var(--gold))}
+.flow::before{content:"";position:absolute;inset-inline:6% 6%;top:27px;height:2px;background:linear-gradient(90deg,var(--ox),var(--gold));opacity:.8}
+[dir=rtl] .flow::before{background:linear-gradient(270deg,var(--ox),var(--gold))}
 .flow li{position:relative;padding:0 14px;text-align:center}
 .flow .n{position:relative;z-index:1;display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--night);border:1.5px solid var(--gold);font:600 18px var(--f-code);color:var(--gold2)}
 .flow h3{margin:18px 0 6px;font:600 19px/1.4 var(--f-display)}
 .flow p{margin:0 0 10px;color:var(--mute);font-size:15px}
-.flow code{font:13px var(--f-code);color:var(--sea);background:rgba(79,209,197,.08);padding:2px 8px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.flow code{font:13px var(--f-code);color:var(--gold2);background:rgba(243,196,107,.1);padding:2px 8px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
 @media (max-width:900px){
   .flow{grid-template-columns:1fr;gap:26px}
-  .flow::before{inset:28px auto 28px 27px;width:2px;height:auto;background:linear-gradient(180deg,var(--sea),var(--gold))}
+  .flow::before{inset:28px auto 28px 27px;width:2px;height:auto;background:linear-gradient(180deg,var(--ox),var(--gold))}
   [dir=rtl] .flow::before{inset:28px 27px 28px auto}
   .flow li{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;text-align:start;padding:0}
   .flow .n{grid-row:span 3}
@@ -89,7 +76,7 @@
 .row h3{margin:0 0 8px;font:600 clamp(22px,2.2vw,28px)/1.35 var(--f-display)}
 .row p{margin:0;color:var(--paper-mute);font-size:16.5px;max-width:52ch}
 .art{background:#0d1426;color:#e8e6df;border-radius:16px;padding:20px 22px;font:14px/1.75 var(--f-code);direction:ltr;text-align:left;overflow:auto;white-space:pre-wrap;box-shadow:0 20px 40px rgba(13,20,38,.18)}
-.art .k{color:#f3c46b}.art .s{color:#8fe3cf}.art .c{color:#8d97a3}.art .ok{color:#7ee2a8}.art .no{color:#ff9a9a}
+.art .k{color:#f3c46b}.art .s{color:#f2c3cc}.art .c{color:#8d97a3}.art .ok{color:#7ee2a8}.art .no{color:#ff9a9a}
 .art .ar{direction:rtl;unicode-bidi:isolate;font-family:var(--f-body);font-size:15px}
 @media (max-width:900px){.row{grid-template-columns:1fr;gap:18px}}
 
@@ -104,7 +91,7 @@
 .stack span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font:14px var(--f-code);color:#d8dee2;direction:ltr}
 
 /* ---------- closing call */
-.cta{position:relative;overflow:hidden;border-radius:28px;padding:64px 56px;background:radial-gradient(70% 120% at 0% 50%,rgba(79,209,197,.22),transparent 60%),radial-gradient(60% 120% at 100% 50%,rgba(243,196,107,.18),transparent 60%),#0b1a2b;border:1px solid var(--line)}
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:64px 56px;background:radial-gradient(70% 120% at 0% 50%,rgba(122,31,51,.45),transparent 60%),radial-gradient(60% 120% at 100% 50%,rgba(243,196,107,.2),transparent 60%),var(--night2);border:1px solid var(--line)}
 .cta h2{margin:0 0 10px;font:700 clamp(28px,3.4vw,42px)/1.25 var(--f-display)}
 .cta p{margin:0 0 28px;color:var(--mute);max-width:56ch}
 @media (max-width:640px){.cta{padding:44px 24px}}
@@ -120,7 +107,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Pages">
       <a href="../" data-t="navHome">الرئيسية</a>
-      <a href="./" aria-current="page" data-t="navPlatform">المنصة</a>
+      <a href="./" aria-current="page" data-t="navPlatform">الواجهة</a>
       <a href="../about/" data-t="navAbout">عن المشروع</a>
       <a href="../slides/" data-t="navSlides">العرض التقديمي</a>
     </nav>
@@ -134,25 +121,57 @@
 
 <main id="main">
 <section class="hero" aria-labelledby="heroTitle">
-  <div class="grid"></div>
+  <div class="stars"></div>
   <div class="scene" aria-hidden="true">
-    <span class="orb" style="--c:#c9f26b;top:9%;--d:19s;--s:-4s"></span>
-    <span class="orb" style="--c:#4fd1c5;top:29%;--d:24s;--s:-14s"></span>
-    <span class="orb" style="--c:#f3c46b;top:74%;--d:21s;--s:-9s"></span>
-    <span class="orb" style="--c:#4fd1c5;top:88%;--d:27s;--s:-2s"></span>
-    <div class="beamband"></div>
-    <div class="stream">
-      <div><span>U04.1 · T01.4 · L69.1 · F03.1 · U01.2 · T09.1 · L25.1 · U04.1 · T01.4 · L69.1 · F03.1 · U01.2 · T09.1 · L25.1 · </span></div>
-      <div><span>T08.1 · U02.2 · L14.1 · T05.2 · F08.1 · U05.1 · T02.1 · T08.1 · U02.2 · L14.1 · T05.2 · F08.1 · U05.1 · T02.1 · </span></div>
-      <div><span>F01.1 · T10.1 · U03.1 · L02.1 · T04.1 · U09.1 · F05.1 · F01.1 · T10.1 · U03.1 · L02.1 · T04.1 · U09.1 · F05.1 · </span></div>
-      <div><span>L70.1 · U11.1 · T12.1 · F09.1 · U07.1 · T06.1 · L41.1 · L70.1 · U11.1 · T12.1 · F09.1 · U07.1 · T06.1 · L41.1 · </span></div>
-      <div><span>T03.1 · U06.1 · L33.1 · T11.1 · U08.1 · F02.1 · U10.1 · T03.1 · U06.1 · L33.1 · T11.1 · U08.1 · F02.1 · U10.1 · </span></div>
+    <div class="pbeam" id="pbeam"></div>
+    <span class="cid" data-x="30" style="top:14%">[U04.1]</span>
+    <span class="cid" data-x="44" style="top:9%">[T01.4]</span>
+    <span class="cid" data-x="58" style="top:6%">[L69.1]</span>
+    <span class="cid" data-x="72" style="top:12%">[F03.1]</span>
+    <span class="cid" data-x="88" style="top:8%">[U01.2]</span>
+    <span class="cid" data-x="62" style="top:19%">[T09.1]</span>
+    <span class="cid" data-x="38" style="top:24%">[L25.1]</span>
+    <span class="cid" data-x="47" style="top:40%">[T08.1]</span>
+    <span class="cid" data-x="32" style="top:47%">[U02.2]</span>
+    <span class="cid" data-x="43" style="top:58%">[L14.1]</span>
+    <span class="cid" data-x="33" style="top:77%">[T05.2]</span>
+    <span class="cid" data-x="46" style="top:73%">[F08.1]</span>
+    <span class="cid" data-x="34" style="top:84%">[U05.1]</span>
+    <span class="cid" data-x="54" style="top:91%">[T02.1]</span>
+    <span class="cid" data-x="70" style="top:94%">[T10.1]</span>
+    <span class="cid" data-x="86" style="top:92%">[U03.1]</span>
+    <span class="cid" data-x="10" style="top:90%">[L02.1]</span>
+    <span class="cid" data-x="18" style="top:80%">[T04.1]</span>
+    <div class="lensbox" id="lens">
+      <svg viewBox="-200 -200 400 400">
+        <defs>
+          <radialGradient id="core"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#ffdf9e"/><stop offset="1" stop-color="#f3c46b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="prism" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1"/><stop offset=".5" stop-color="#f3c46b"/><stop offset="1" stop-color="#b9782c"/></linearGradient>
+          <clipPath id="disc"><circle r="184"/></clipPath>
+        </defs>
+        <circle r="196" fill="#120d1c" stroke="#7a1f33" stroke-width="8"/>
+        <circle r="186" fill="none" stroke="#f3c46b" stroke-opacity=".55" stroke-width="1.2"/>
+        <g clip-path="url(#disc)" fill="none" stroke="url(#prism)">
+          <circle r="44" stroke-width="7" stroke-opacity=".95"/>
+          <circle r="62" stroke-width="7" stroke-opacity=".85"/>
+          <circle r="80" stroke-width="7" stroke-opacity=".75"/>
+          <circle r="98" stroke-width="7" stroke-opacity=".62"/>
+          <circle r="116" stroke-width="7" stroke-opacity=".5"/>
+          <circle r="134" stroke-width="7" stroke-opacity=".4"/>
+          <circle r="152" stroke-width="7" stroke-opacity=".3"/>
+          <circle r="170" stroke-width="7" stroke-opacity=".22"/>
+          <path d="M-200 -64H200M-200 64H200" stroke="#7a1f33" stroke-width="5" stroke-opacity=".9"/>
+          <path d="M-64 -200V200M64 -200V200" stroke="#7a1f33" stroke-width="3" stroke-opacity=".55"/>
+        </g>
+        <circle r="40" fill="url(#core)"/>
+        <circle r="13" fill="#fffaf0"/>
+      </svg>
     </div>
-    <div class="lens"></div>
+    <svg class="sea" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 60 C 240 30 480 90 720 60 S 1200 30 1440 60 V110 H0z" fill="#0d1428"/><path d="M0 82 C 260 62 520 104 780 82 S 1240 62 1440 84 V110 H0z" fill="#090f1f"/></svg>
   </div>
   <div class="wrap">
     <div class="copy">
-      <span class="tag"><i></i><b data-t="brand">منارة</b><span data-t="tag">المنصة</span></span>
+      <span class="tag"><i></i><b data-t="brand">منارة</b><span data-t="tag">الواجهة</span></span>
       <h1 id="heroTitle" data-t="h1">حوّل سؤالك إلى مسار تعلّم موثّق</h1>
       <p data-t="heroP">منارة تقرأ سؤالك بالعربي أو الإنجليزي، وتبحث في 32 صفحة رسمية و70 إصدارًا من سدايا، وترتّب البرامج بقواعد مكتوبة، ثم تجيبك ومعك مصدر كل معلومة. في ثوانٍ، لا في أيام من البحث.</p>
       <div class="ctas">
@@ -257,7 +276,7 @@ Learning plan saved: <span class="k">MN-1003</span></div>
       <h3 data-t="footPages">الصفحات</h3>
       <ul>
         <li><a href="../" data-t="navHome">الرئيسية</a></li>
-        <li><a href="./" data-t="navPlatform">المنصة</a></li>
+        <li><a href="./" data-t="navPlatform">الواجهة</a></li>
         <li><a href="../about/" data-t="navAbout">عن المشروع</a></li>
         <li><a href="../slides/" data-t="navSlides">العرض التقديمي</a></li>
       </ul>
@@ -279,9 +298,9 @@ Learning plan saved: <span class="k">MN-1003</span></div>
 
 <script>
 window.MANARA_T = { ar: {}, en: {
-  __title: 'Manara platform · How it works',
-  skip: 'Skip to content', brand: 'Manara', navHome: 'Home', navPlatform: 'Platform', navAbout: 'About', navSlides: 'Presentation',
-  ask: 'Ask Manara', menu: 'Menu', tag: 'Platform',
+  __title: 'Manara overview · How it works',
+  skip: 'Skip to content', brand: 'Manara', navHome: 'Home', navPlatform: 'Overview', navAbout: 'About', navSlides: 'Presentation',
+  ask: 'Ask Manara', menu: 'Menu', tag: 'Overview',
   h1: 'Turn your question into a verified learning path',
   heroP: 'Manara reads your question in Arabic or English, searches 32 official pages and 70 SDAIA publications, ranks programs with written rules, and answers with the source of every fact. In seconds, not days of searching.',
   try: 'Try Manara now', seeHow: 'See how it works',
@@ -309,5 +328,32 @@ window.MANARA_T = { ar: {}, en: {
 } };
 </script>
 <script src="../assets/site.js"></script>
+<script>
+(function () {
+  const hero = document.querySelector('.hero'), lens = document.getElementById('lens'), beam = document.getElementById('pbeam');
+  const ids = [...document.querySelectorAll('.cid')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const place = () => ids.forEach(el => { const x = +el.dataset.x; el.style.left = (document.dir === 'rtl' ? x : 100 - x) + '%'; });
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+  place();
+  function frame(ts) {
+    const h = hero.getBoundingClientRect(), l = lens.getBoundingClientRect();
+    const ox = l.left - h.left + l.width / 2, oy = l.top - h.top + l.height / 2;
+    beam.style.setProperty('--bx', ox + 'px'); beam.style.setProperty('--by', oy + 'px');
+    const sweep = 90 + 72 * Math.sin((ts || 0) / 2400);
+    const angle = reduce ? (document.dir === 'rtl' ? 70 : -70) : (document.dir === 'rtl' ? sweep : -sweep);
+    beam.style.setProperty('--angle', angle + 'deg');
+    ids.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const cx = r.left - h.left + r.width / 2, cy = r.top - h.top + r.height / 2;
+      let a = Math.atan2(cx - ox, -(cy - oy)) * 180 / Math.PI;
+      a = ((a - angle) % 360 + 360) % 360;
+      el.classList.toggle('lit', a < 14 || a > 346);
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
