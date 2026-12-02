@@ -31,7 +31,7 @@
   --oxblood:#7a1f33; --oxblood-ink:#5e1626; --oxblood-soft:#f4e6e9;
   --bg:#f5f4f2; --surface:#ffffff; --sunk:#efedea; --line:#e3dfda; --line2:#d6d0c9;
   --ink:#1b1d26; --muted:#5d6170; --faint:#6c6f7b;
-  --sea:#1f6f78; --sea-soft:#e1f0ef; --ok:#2f7a55; --ok-soft:#e3f2ea; --warn-soft:#fbefd6;
+  --sea:#1f6f78; --sea-soft:#e1f0ef; --ok:#286b4a; --ok-soft:#e3f2ea; --warn-soft:#fbefd6;
   --h-fg:#f5f0e6; --h-mut:#b8b4c3; --h-line:rgba(255,236,210,.12);
   --f-display:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
@@ -363,7 +363,8 @@ button,a,select,[role=tab],summary,label.toggle{touch-action:manipulation}
     <nav class="links" aria-label="Sections">
       <a href="#try" data-i18n="navTry">جرّبها</a>
       <a href="#try" class="hide-sm" id="navLib" data-i18n="navLib">مكتبة سدايا</a>
-      <a href="#how" class="hide-sm" data-i18n="navHow">كيف تفكّر</a>
+      <a href="platform/" class="hide-sm" data-i18n="navPlatform">المنصة</a>
+      <a href="about/" class="hide-sm" data-i18n="navAbout">عن المشروع</a>
       <a href="#sources" class="hide-sm" data-i18n="navSources">المصادر</a>
       <button type="button" class="lang" id="langBtn">English</button>
     </nav>
@@ -538,6 +539,9 @@ button,a,select,[role=tab],summary,label.toggle{touch-action:manipulation}
     <div>
       <h3 data-i18n="footLinks">روابط</h3>
       <ul>
+        <li><a href="platform/" data-i18n="navPlatform">المنصة</a></li>
+        <li><a href="about/" data-i18n="navAbout">عن المشروع</a></li>
+        <li><a href="slides/" data-i18n="navSlides">العرض التقديمي</a></li>
         <li><a href="https://github.com/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide" rel="noopener" data-i18n="footRepo">الكود على GitHub</a></li>
         <li><a href="https://github.com/SDAIAAcademy" rel="noopener" data-i18n="footAcademy">أكاديمية سدايا على GitHub</a></li>
         <li><a href="https://afnanaljohani.github.io/Afnan/nibras/" rel="noopener" data-i18n="footNibras">نبراس · وكيل المذاكرة</a></li>
@@ -591,7 +595,7 @@ let LANG = store.get('lang', 'ar');
 /* ------------------------------------------------ i18n */
 const T = {
   ar: {
-    skip: 'تخطَّ المقدمة', brand: 'منارة', navTry: 'جرّبها', navHow: 'كيف تفكّر', navSources: 'المصادر',
+    skip: 'تخطَّ المقدمة', brand: 'منارة', navTry: 'جرّبها', navHow: 'كيف تفكّر', navPlatform: 'المنصة', navAbout: 'عن المشروع', navSlides: 'العرض التقديمي', navSources: 'المصادر',
     pill: 'وكيل ذكاء اصطناعي بالعربي والإنجليزي', tagline: 'مرشدك لبرامج الذكاء الاصطناعي في السعودية',
     heroLead: 'قل لها وش تبي تتعلم، وتدلّك على الجامعات والمعسكرات والدورات اللي تناسبك، وتشرح لك مجالات الذكاء الاصطناعي. كل إجابة معها مصدرها ورابطها الرسمي.',
     demoLive: 'منارة · مباشر', trustLabel: 'من مصادرها الرسمية', tKSU: 'جامعة الملك سعود', tUJ: 'جامعة جدة', tPNU: 'جامعة الأميرة نورة', tSDAIA: 'أكاديمية سدايا', tTuwaiq: 'أكاديمية طويق',
@@ -641,7 +645,7 @@ const T = {
     welcome: 'هلا! أنا **منارة** 🗼 مرشدك لبرامج الذكاء الاصطناعي في السعودية.\nقل لي وش يهمك (المجال، ونوع البرنامج، ومستواك، ومدينتك) وأرشّح لك من مصادر موثّقة، أو اسألني عن جامعة أو مجال.',
   },
   en: {
-    skip: 'Skip intro', brand: 'Manara', navTry: 'Try it', navHow: 'How it thinks', navSources: 'Sources',
+    skip: 'Skip intro', brand: 'Manara', navTry: 'Try it', navHow: 'How it thinks', navPlatform: 'Platform', navAbout: 'About', navSlides: 'Presentation', navSources: 'Sources',
     pill: 'A bilingual AI agent, Arabic and English', tagline: 'Your guide to AI study paths in Saudi Arabia',
     heroLead: 'Tell it what you want to learn. It points you to the universities, bootcamps and courses that fit, and explains every field of AI, with the source and official link on each answer.',
     demoLive: 'Manara · live', trustLabel: 'Official sources include', tKSU: 'King Saud University', tUJ: 'University of Jeddah', tPNU: 'Princess Nourah University', tSDAIA: 'SDAIA Academy', tTuwaiq: 'Tuwaiq Academy',

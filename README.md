@@ -185,6 +185,8 @@ The golden dataset covers field, university, registration and certificate questi
 
 ### The web app
 
+The site has four pages: the **[home page](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)** with the assistant, **[Platform](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)** (how a question becomes a cited answer), **[About](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/about/)** (the project, the course and the developer) and the **[presentation](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/slides/)**, all in Arabic and English.
+
 Open the **[live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)**, or run it locally:
 
 ```bash
@@ -215,6 +217,7 @@ Sdaia-Manara-AI-Programs-Guide/
 ├── frontend/                      🌐 the web app (GitHub Pages)
 │   ├── index.html                 one file: HTML, CSS, JavaScript and data
 │   ├── tools.json                 the tools as function-calling schemas
+│   ├── platform/ · about/         the Platform and About pages (shared assets/site.css and site.js)
 │   ├── slides/                    the presentation as a web page
 │   └── tests/                     headless browser test
 ├── docs/                          📚 decisions, evaluation, screenshots, slides (PDF + PowerPoint)
