@@ -146,7 +146,7 @@ An automated scan with axe-core (WCAG 2.1 AA and best practices) reports **0 vio
 | Orchestration | LangChain — prompts, `@tool`, `bind_tools`, `create_agent`, `HumanInTheLoopMiddleware` · LangGraph `InMemorySaver` |
 | Retrieval | ChromaDB · Hugging Face `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
 | Structured output | Pydantic + `with_structured_output(method="function_calling")` |
-| Evaluation | Golden dataset · LLM-as-a-judge · Python citation and PII checks · pytest |
+| Evaluation | Golden dataset · LLM-as-a-judge (`openai/gpt-oss-120b`) · Python citation and PII checks · pytest |
 | Interface | Gradio (notebook) · HTML/CSS/JavaScript web app (GitHub Pages) |
 
 ## 6. Evaluation
