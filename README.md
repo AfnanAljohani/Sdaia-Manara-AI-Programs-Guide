@@ -47,6 +47,24 @@ A question arrives in free Arabic or English. The assistant extracts the learner
 | 💬 | **Chatbot window** | A lighthouse button follows you down the page and opens Manara in a chat window |
 | 🌐 | **Bilingual web app** | Runs in the browser with no key; optional AI mode with your own key |
 
+## What's new in v2 (in review, branch `enhance/trust-compass-radar`)
+
+> النسخة المطوّرة قيد المراجعة: ثقة وحداثة المعلومة، بطاقات المصادر، ذاكرة المحادثة، مقارنة حتى 4 برامج، بوصلة منارة، رادار الفرص، وإصلاح وضع الذكاء الاصطناعي على الجوال.
+
+| | Feature | Details |
+|---|---|---|
+| 🟢 | **Trust & Freshness** | Every program shows its registration status (open · soon · closed · always available · not confirmed), the date Manara last verified it, and a note. After 45 days it shows *needs re-check*. Open or closed only when an official page says so. See the [trust page](frontend/trust/) and [`docs/UPDATING_SOURCES.md`](docs/UPDATING_SOURCES.md). |
+| 🔗 | **Source cards** | Numbered citations and cards under «المصادر التي استندت إليها منارة» instead of raw IDs. |
+| 🧠 | **Smarter chat** | Remembers the learner's profile and last results: “أبيها مجانية وفي جدة”, “وش المتاح عن بعد؟”, “قارن لي بين أول برنامجين”, “احفظ الثاني”. |
+| ⚖️ | **Compare 2–4 programs** | Table or cards, only fields the sources hold, ending with «أيّهما أنسب لك؟». |
+| 🧭 | **Manara Compass** | Nine questions → field, verified programs from the same rules engine, plan, projects and a first step today; saves to «خطتي». |
+| 📡 | **Opportunity radar** | Open now, last chance, soon, free bootcamps, remote, by city, for graduates; sort, save, share. |
+| 💬 | **Chat controls** | New chat, expand, copy, share, save, retry, rate, report an error, typing indicator, follow-up chips. |
+| 🔒 | **AI mode fixed** | Works without a key in instant mode; developer settings hidden; localhost only on a local page; 20 s timeout and one retry; honest fallback. Optional [proxy](backend/README.md) keeps a shared key in server env vars (not deployed). |
+| 🗓️ | **Weekly source check** | A GitHub Action opens a review issue for broken links and changed pages. It never publishes by itself. |
+
+Docs: [audit](docs/AUDIT.md) · [before/after](docs/BEFORE_AFTER.md) · [architecture](docs/ARCHITECTURE.md) · [test report](docs/TEST_REPORT.md) · [changelog](CHANGELOG.md).
+
 ## 3. System Workflow
 
 **User Question → Safety Check → Extract Request → Retrieve Sources / Call Tools → Apply Recommendation Rules (Python) → Cited Answer**
@@ -201,16 +219,21 @@ Sdaia-Manara-AI-Programs-Guide/
 │   ├── rules.py                   recommendation & eligibility rules (Python only)
 │   ├── build_data.py              the verified knowledge base, as code
 │   ├── library_data.py            SDAIA's 70 AI publications 2022–2026, with PDF links
+│   ├── trust_data.py              registration status, last verified date and notes per program
+│   ├── check_sources.py           weekly link and change check (report only)
 │   ├── data/manara_data.json
 │   └── tests/                     offline pytest suite
 ├── frontend/                      🌐 the web app (GitHub Pages)
 │   ├── index.html                 one file: HTML, CSS, JavaScript and data
 │   ├── tools.json                 the tools as function-calling schemas
 │   ├── platform/ · about/         the Platform and About pages (shared assets/site.css and site.js)
+│   ├── trust/                     how Manara keeps information updated, with live statuses
+│   ├── assets/catalog-status.json statuses for the trust page (built)
 │   ├── slides/                    the presentation as a web page
-│   └── tests/                     headless browser test
+│   └── tests/                     headless browser tests (agent + v2)
+├── backend/                       🔒 optional AI proxy (Cloudflare Worker), not deployed
 ├── docs/                          📚 decisions, evaluation, screenshots, slides (PDF + PowerPoint)
-├── .github/workflows/             ⚙️ CI and Pages deployment
+├── .github/workflows/             ⚙️ CI, Pages deployment and the weekly source check
 ├── SOURCES.md                     🔗 every official source and when it was checked
 └── README.md
 ```
@@ -225,7 +248,7 @@ Sdaia-Manara-AI-Programs-Guide/
 
 ## 10. Future Improvements
 
-- Grow the catalog and add a scheduled check of every official link.
+- Grow the catalog. (A weekly check of every official link is now in v2.)
 - Hybrid search (BM25 + embeddings) and a larger evaluation set (40+ cases).
 - Persistent memory (a database checkpointer) and application-deadline reminders.
 - A FastAPI service for the assistant, with the same offline tests.

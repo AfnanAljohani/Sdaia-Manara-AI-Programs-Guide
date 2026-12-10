@@ -6,6 +6,7 @@ import json, sys
 from pathlib import Path
 
 import library_data
+import trust_data
 
 CHECKED = "2026-12-01"
 
@@ -391,16 +392,20 @@ def build():
         q = {k: v for k, v in p.items() if k != "sections"}
         q["sections"] = secs
         q["status"] = "verified"
+        q["verified"] = CHECKED
         out_pages.append(q)
     refs = {s["ref"] for p in out_pages for s in p["sections"]}
+    by_id = {p["id"]: p for p in out_pages}
     for c in catalog:
         assert c["ref"] in refs, c
+        c["trust"] = trust_data.trust_for(c, by_id, CHECKED)
     library = library_data.library()
     assert len(library) == 70 and not refs & {x["ref"] for x in library}
     data = {"name": "Manara", "checked": CHECKED, "pages": out_pages, "excluded": excluded, "catalog": catalog, "fields": fields,
             "library": library, "library_kinds": library_data.KINDS, "library_topics": library_data.TOPICS,
             "library_source": {"url": library_data.SOURCE_PAGE, "checked": library_data.CHECKED},
-            "library_search": {"stop": sorted(set(library_data.STOP_WORDS.split())), "synonyms": library_data.SYNONYMS}}
+            "library_search": {"stop": sorted(set(library_data.STOP_WORDS.split())), "synonyms": library_data.SYNONYMS},
+            "trust": {"recheck_days": trust_data.RECHECK_DAYS, "labels": trust_data.STATUS_LABELS, "unknown_note": trust_data.UNKNOWN_NOTE}}
     return data
 
 if __name__ == "__main__":

@@ -7,3 +7,6 @@ __pycache__/
 *.csv
 runs.jsonl
 chroma/
+backend/wrangler.toml
+source_state.json
+source_report.md

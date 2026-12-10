@@ -134,10 +134,19 @@
   "type": "function",
   "function": {
    "name": "compare_programs",
-   "description": "Compare two programs side by side by id.",
+   "description": "Compare 2 to 4 programs side by side by id. Use program_ids (preferred), or program_a and program_b.",
    "parameters": {
     "type": "object",
     "properties": {
+     "program_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 4,
+      "description": "2 to 4 program ids, e.g. from the last recommendation"
+     },
      "program_a": {
       "type": "string"
      },
@@ -145,10 +154,7 @@
       "type": "string"
      }
     },
-    "required": [
-     "program_a",
-     "program_b"
-    ]
+    "required": []
    }
   }
  },

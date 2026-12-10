@@ -1,0 +1,578 @@
+{
+ "checked": "2026-12-01",
+ "recheck_days": 45,
+ "labels": {
+  "open": [
+   "التسجيل مفتوح",
+   "Registration open"
+  ],
+  "soon": [
+   "التسجيل قريبًا",
+   "Opening soon"
+  ],
+  "closed": [
+   "التسجيل مغلق",
+   "Registration closed"
+  ],
+  "ongoing": [
+   "متاح بشكل مستمر",
+   "Always available"
+  ],
+  "unknown": [
+   "حالة التسجيل غير مؤكدة",
+   "Registration status not confirmed"
+  ],
+  "recheck": [
+   "يحتاج إلى إعادة تحقق",
+   "Needs re-check"
+  ]
+ },
+ "items": [
+  {
+   "id": "KAUST-MS-CS",
+   "name_ar": "ماجستير/دكتوراه علوم الحاسب بمسار الذكاء الاصطناعي — كاوست",
+   "name_en": "KAUST MS/PhD in Computer Science (AI track)",
+   "kind": "master",
+   "url": "https://www.kaust.edu.sa/study",
+   "ref": "U01.1",
+   "trust": {
+    "source_ar": "جامعة الملك عبدالله للعلوم والتقنية (كاوست)",
+    "source_en": "KAUST — King Abdullah University of Science and Technology",
+    "source_url": "https://www.kaust.edu.sa/study",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "KFUPM-BS-AICS",
+   "name_ar": "بكالوريوس الذكاء الاصطناعي والأمن السيبراني — جامعة الملك فهد",
+   "name_en": "KFUPM BS in AI and Cybersecurity",
+   "kind": "bachelor",
+   "url": "https://kfupm.edu.sa/study/bachelor-of-science",
+   "ref": "U02.2",
+   "trust": {
+    "source_ar": "جامعة الملك فهد للبترول والمعادن",
+    "source_en": "KFUPM — King Fahd University of Petroleum & Minerals",
+    "source_url": "https://kfupm.edu.sa/study/bachelor-of-science",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "KFUPM-BS-BAAI",
+   "name_ar": "بكالوريوس تحليلات الأعمال والذكاء الاصطناعي — جامعة الملك فهد",
+   "name_en": "KFUPM BS in Business Analytics and AI",
+   "kind": "bachelor",
+   "url": "https://kbs.kfupm.edu.sa/?p=15031",
+   "ref": "U02.2",
+   "trust": {
+    "source_ar": "جامعة الملك فهد للبترول والمعادن",
+    "source_en": "KFUPM — King Fahd University of Petroleum & Minerals",
+    "source_url": "https://kbs.kfupm.edu.sa/?p=15031",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "KSU-MSC-AI",
+   "name_ar": "ماجستير الذكاء الاصطناعي — جامعة الملك سعود",
+   "name_en": "KSU MSc in Artificial Intelligence",
+   "kind": "master",
+   "url": "https://ccis.ksu.edu.sa/en/msc-ai-program",
+   "ref": "U03.1",
+   "trust": {
+    "source_ar": "جامعة الملك سعود",
+    "source_en": "King Saud University",
+    "source_url": "https://ccis.ksu.edu.sa/en/msc-ai-program",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "KSU-MINOR-AI",
+   "name_ar": "التخصص الفرعي في الذكاء الاصطناعي — جامعة الملك سعود",
+   "name_en": "KSU Minor in AI",
+   "kind": "minor",
+   "url": "https://ccis.ksu.edu.sa/en/node/2966",
+   "ref": "U03.2",
+   "trust": {
+    "source_ar": "جامعة الملك سعود",
+    "source_en": "King Saud University",
+    "source_url": "https://ccis.ksu.edu.sa/en/node/2966",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "UJ-BAI",
+   "name_ar": "بكالوريوس الذكاء الاصطناعي — جامعة جدة",
+   "name_en": "University of Jeddah Bachelor of AI",
+   "kind": "bachelor",
+   "url": "https://cs.uj.edu.sa/en",
+   "ref": "U04.1",
+   "trust": {
+    "source_ar": "جامعة جدة",
+    "source_en": "University of Jeddah",
+    "source_url": "https://cs.uj.edu.sa/en",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "UJ-BDS",
+   "name_ar": "بكالوريوس علم البيانات — جامعة جدة",
+   "name_en": "University of Jeddah Bachelor of Data Science",
+   "kind": "bachelor",
+   "url": "https://cs.uj.edu.sa/en",
+   "ref": "U04.1",
+   "trust": {
+    "source_ar": "جامعة جدة",
+    "source_en": "University of Jeddah",
+    "source_url": "https://cs.uj.edu.sa/en",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "PNU-BS-AI",
+   "name_ar": "بكالوريوس علوم الذكاء الاصطناعي — جامعة الأميرة نورة (للطالبات)",
+   "name_en": "PNU BS in AI Sciences (women)",
+   "kind": "bachelor",
+   "url": "https://pnu.edu.sa/en/Faculties/ComputerScience/Programs_Bachelors_Degree_2Semesters/artificial_intelligence_sciences_3semesters",
+   "ref": "U05.1",
+   "trust": {
+    "source_ar": "جامعة الأميرة نورة بنت عبدالرحمن",
+    "source_en": "Princess Nourah bint Abdulrahman University",
+    "source_url": "https://pnu.edu.sa/en/Faculties/ComputerScience/Programs_Bachelors_Degree_2Semesters/artificial_intelligence_sciences_3semesters",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "IAU-BS-AI",
+   "name_ar": "بكالوريوس الذكاء الاصطناعي — جامعة الإمام عبدالرحمن",
+   "name_en": "IAU BS in Artificial Intelligence",
+   "kind": "bachelor",
+   "url": "https://iau.edu.sa/en/colleges/college-of-computer-science-and-information-technology/programs/bachelor-of-science-in-artificial-intelligence-0",
+   "ref": "U06.1",
+   "trust": {
+    "source_ar": "جامعة الإمام عبدالرحمن بن فيصل",
+    "source_en": "Imam Abdulrahman Bin Faisal University (IAU)",
+    "source_url": "https://iau.edu.sa/en/colleges/college-of-computer-science-and-information-technology/programs/bachelor-of-science-in-artificial-intelligence-0",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "KFU-MSC-AI",
+   "name_ar": "ماجستير الذكاء الاصطناعي — جامعة الملك فيصل",
+   "name_en": "King Faisal University MSc in AI",
+   "kind": "master",
+   "url": "https://www.kfu.edu.sa/ar/Colleges/Computer_Science/Documents/MS-CIS/MasterInAI_en.html",
+   "ref": "U07.1",
+   "trust": {
+    "source_ar": "جامعة الملك فيصل",
+    "source_en": "King Faisal University",
+    "source_url": "https://www.kfu.edu.sa/ar/Colleges/Computer_Science/Documents/MS-CIS/MasterInAI_en.html",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "PMU-BS-AI",
+   "name_ar": "بكالوريوس الذكاء الاصطناعي — جامعة الأمير محمد بن فهد",
+   "name_en": "PMU BS in Artificial Intelligence",
+   "kind": "bachelor",
+   "url": "https://pmu.edu.sa/attachments/academics/pdf/udp/cces/dept/ce/ai_study_plan.pdf",
+   "ref": "U09.1",
+   "trust": {
+    "source_ar": "جامعة الأمير محمد بن فهد",
+    "source_en": "Prince Mohammad Bin Fahd University (PMU)",
+    "source_url": "https://pmu.edu.sa/attachments/academics/pdf/udp/cces/dept/ce/ai_study_plan.pdf",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "القبول حسب مواعيد الجامعة في كل فصل؛ راجع صفحة القبول الرسمية.",
+    "note_en": "Admission follows the university's calendar each term; check its official admissions page."
+   }
+  },
+  {
+   "id": "SDAIA-LLM",
+   "name_ar": "التدريب الاحترافي في النماذج اللغوية الكبيرة — أكاديمية سدايا",
+   "name_en": "SDAIA Academy — Professional Training in LLMs",
+   "kind": "bootcamp",
+   "url": "https://athkax.sdaia.gov.sa",
+   "ref": "T01.2",
+   "trust": {
+    "source_ar": "أكاديمية سدايا",
+    "source_en": "SDAIA Academy",
+    "source_url": "https://athkax.sdaia.gov.sa",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "SDAIA-AGENTS",
+   "name_ar": "معسكر الذكاء الاصطناعي التطبيقي (الأنظمة الوكيلة) — أكاديمية سدايا",
+   "name_en": "SDAIA Academy — Applied AI Bootcamp (agentic systems)",
+   "kind": "bootcamp",
+   "url": "https://athkax.sdaia.gov.sa",
+   "ref": "T01.2",
+   "trust": {
+    "source_ar": "أكاديمية سدايا",
+    "source_en": "SDAIA Academy",
+    "source_url": "https://athkax.sdaia.gov.sa",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "SDAIA-PROMPT",
+   "name_ar": "هندسة الأوامر والاستخدام المسؤول للذكاء الاصطناعي — أكاديمية سدايا",
+   "name_en": "SDAIA Academy — Prompt Engineering and Responsible AI Use",
+   "kind": "bootcamp",
+   "url": "https://athkax.sdaia.gov.sa/programs/674892a3-8e69-4d81-a0c2-bfc15f13489f",
+   "ref": "T01.4",
+   "trust": {
+    "source_ar": "أكاديمية سدايا",
+    "source_en": "SDAIA Academy",
+    "source_url": "https://athkax.sdaia.gov.sa/programs/674892a3-8e69-4d81-a0c2-bfc15f13489f",
+    "verified": "2026-12-02",
+    "published": null,
+    "source_updated": null,
+    "registration": "open",
+    "opens": null,
+    "closes": null,
+    "note_ar": "مدرجة ضمن البرامج المفتوحة للتسجيل في ديسمبر 2026 على منصة أذكى. تاريخ الإغلاق غير منشور في المصدر.",
+    "note_en": "Listed among programs open for registration in December 2026 on AthkaX. No closing date is published."
+   }
+  },
+  {
+   "id": "SDAIA-CV-DEV",
+   "name_ar": "رؤية الحاسب للمطورين — أكاديمية سدايا",
+   "name_en": "SDAIA Academy — Computer Vision for Developers",
+   "kind": "bootcamp",
+   "url": "https://athkax.sdaia.gov.sa/programs/ccef5710-0a24-4ec3-912e-243e9c74db01",
+   "ref": "T01.4",
+   "trust": {
+    "source_ar": "أكاديمية سدايا",
+    "source_en": "SDAIA Academy",
+    "source_url": "https://athkax.sdaia.gov.sa/programs/ccef5710-0a24-4ec3-912e-243e9c74db01",
+    "verified": "2026-12-02",
+    "published": null,
+    "source_updated": null,
+    "registration": "open",
+    "opens": null,
+    "closes": null,
+    "note_ar": "مدرج ضمن البرامج المفتوحة للتسجيل في ديسمبر 2026 على منصة أذكى. تاريخ الإغلاق غير منشور في المصدر.",
+    "note_en": "Listed among programs open for registration in December 2026 on AthkaX. No closing date is published."
+   }
+  },
+  {
+   "id": "SAMAI",
+   "name_ar": "مبادرة سماي — مليون سعودي للذكاء الاصطناعي",
+   "name_en": "SAMAI — One Million Saudis in AI",
+   "kind": "initiative",
+   "url": "https://samai.futurex.sa",
+   "ref": "T02.1",
+   "trust": {
+    "source_ar": "مبادرة سماي (مليون سعودي للذكاء الاصطناعي)",
+    "source_en": "SAMAI — One Million Saudis in AI",
+    "source_url": "https://samai.futurex.sa",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "KAUST-ACAD-AI",
+   "name_ar": "تخصص الذكاء الاصطناعي — أكاديمية كاوست",
+   "name_en": "KAUST Academy AI Specialization",
+   "kind": "bootcamp",
+   "url": "https://academy.kaust.edu.sa/courses/ai-specialization",
+   "ref": "T03.1",
+   "trust": {
+    "source_ar": "تخصص الذكاء الاصطناعي — أكاديمية كاوست",
+    "source_en": "KAUST Academy — AI Specialization",
+    "source_url": "https://academy.kaust.edu.sa/courses/ai-specialization",
+    "verified": "2026-12-10",
+    "published": null,
+    "source_updated": null,
+    "registration": "closed",
+    "opens": null,
+    "closes": null,
+    "note_ar": "صفحة البرنامج الرسمية تعرض «Applications closed». البرنامج نفسه يمتد من 30 أكتوبر 2026 إلى 26 أغسطس 2027.",
+    "note_en": "The official page shows “Applications closed”. The program itself runs from 30 Oct 2026 to 26 Aug 2027."
+   }
+  },
+  {
+   "id": "TUWAIQ-AI",
+   "name_ar": "معسكرات الذكاء الاصطناعي — أكاديمية طويق",
+   "name_en": "Tuwaiq Academy AI bootcamps",
+   "kind": "bootcamp",
+   "url": "https://tuwaiq.edu.sa",
+   "ref": "T04.1",
+   "trust": {
+    "source_ar": "أكاديمية طويق",
+    "source_en": "Tuwaiq Academy",
+    "source_url": "https://tuwaiq.edu.sa",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "SDAIA-BADGE-ENG",
+   "name_ar": "شارة مهندس الذكاء الاصطناعي — سدايا",
+   "name_en": "SDAIA AI Engineer Badge",
+   "kind": "certificate",
+   "url": "https://athkax.sdaia.gov.sa/badges",
+   "ref": "T05.2",
+   "trust": {
+    "source_ar": "شارات محترفي الذكاء الاصطناعي — سدايا",
+    "source_en": "SDAIA AI Professional Badges",
+    "source_url": "https://athkax.sdaia.gov.sa/badges",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "DLAI-ML",
+   "name_ar": "تخصص تعلّم الآلة — DeepLearning.AI",
+   "name_en": "DeepLearning.AI Machine Learning Specialization",
+   "kind": "online_course",
+   "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+   "ref": "T06.1",
+   "trust": {
+    "source_ar": "تخصص تعلّم الآلة — DeepLearning.AI",
+    "source_en": "Machine Learning Specialization — DeepLearning.AI",
+    "source_url": "https://www.coursera.org/specializations/machine-learning-introduction",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "DLAI-DL",
+   "name_ar": "تخصص التعلّم العميق — DeepLearning.AI",
+   "name_en": "DeepLearning.AI Deep Learning Specialization",
+   "kind": "online_course",
+   "url": "https://www.coursera.org/specializations/deep-learning",
+   "ref": "T07.1",
+   "trust": {
+    "source_ar": "تخصص التعلّم العميق — DeepLearning.AI",
+    "source_en": "Deep Learning Specialization — DeepLearning.AI",
+    "source_url": "https://www.coursera.org/specializations/deep-learning",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  },
+  {
+   "id": "HF-LLM",
+   "name_ar": "دورة النماذج اللغوية الكبيرة — Hugging Face",
+   "name_en": "Hugging Face LLM Course",
+   "kind": "online_course",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+   "ref": "T08.1",
+   "trust": {
+    "source_ar": "دورة النماذج اللغوية الكبيرة — Hugging Face",
+    "source_en": "Hugging Face LLM Course",
+    "source_url": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "ongoing",
+    "opens": null,
+    "closes": null,
+    "note_ar": "دورة ذاتية مجانية متاحة في أي وقت حسب صفحتها الرسمية.",
+    "note_en": "A free self-paced course you can start any time, per its official page."
+   }
+  },
+  {
+   "id": "GOOGLE-MLCC",
+   "name_ar": "دورة تعلّم الآلة المكثفة — Google",
+   "name_en": "Google Machine Learning Crash Course",
+   "kind": "online_course",
+   "url": "https://developers.google.com/machine-learning/crash-course",
+   "ref": "T09.1",
+   "trust": {
+    "source_ar": "دورة تعلّم الآلة المكثفة — Google",
+    "source_en": "Google Machine Learning Crash Course",
+    "source_url": "https://developers.google.com/machine-learning/crash-course",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "ongoing",
+    "opens": null,
+    "closes": null,
+    "note_ar": "دورة ذاتية مجانية متاحة في أي وقت حسب صفحتها الرسمية.",
+    "note_en": "A free self-paced course you can start any time, per its official page."
+   }
+  },
+  {
+   "id": "FASTAI",
+   "name_ar": "التعلّم العميق العملي — fast.ai",
+   "name_en": "fast.ai Practical Deep Learning",
+   "kind": "online_course",
+   "url": "https://course.fast.ai/",
+   "ref": "T10.1",
+   "trust": {
+    "source_ar": "التعلّم العميق العملي — fast.ai",
+    "source_en": "fast.ai Practical Deep Learning",
+    "source_url": "https://course.fast.ai/",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "ongoing",
+    "opens": null,
+    "closes": null,
+    "note_ar": "دورة ذاتية مجانية متاحة في أي وقت حسب صفحتها الرسمية.",
+    "note_en": "A free self-paced course you can start any time, per its official page."
+   }
+  },
+  {
+   "id": "ELEMENTS-AI",
+   "name_ar": "عناصر الذكاء الاصطناعي",
+   "name_en": "Elements of AI",
+   "kind": "online_course",
+   "url": "https://www.elementsofai.com/",
+   "ref": "T11.1",
+   "trust": {
+    "source_ar": "عناصر الذكاء الاصطناعي — جامعة هلسنكي",
+    "source_en": "Elements of AI — University of Helsinki",
+    "source_url": "https://www.elementsofai.com/",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "ongoing",
+    "opens": null,
+    "closes": null,
+    "note_ar": "دورة ذاتية مجانية متاحة في أي وقت حسب صفحتها الرسمية.",
+    "note_en": "A free self-paced course you can start any time, per its official page."
+   }
+  },
+  {
+   "id": "MS-AI-FUND",
+   "name_ar": "شهادة Azure AI Fundamentals من مايكروسوفت",
+   "name_en": "Microsoft Azure AI Fundamentals (AI-901)",
+   "kind": "certificate",
+   "url": "https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/",
+   "ref": "T12.1",
+   "trust": {
+    "source_ar": "شهادة Microsoft Azure AI Fundamentals",
+    "source_en": "Microsoft Certified: Azure AI Fundamentals",
+    "source_url": "https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/",
+    "verified": "2026-12-01",
+    "published": null,
+    "source_updated": null,
+    "registration": "unknown",
+    "opens": null,
+    "closes": null,
+    "note_ar": "لم نتمكن من تأكيد حالة التسجيل حاليًا، يُرجى مراجعة المصدر الرسمي.",
+    "note_en": "We couldn't confirm the registration status right now. Please check the official source."
+   }
+  }
+ ]
+}
