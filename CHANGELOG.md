@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.0 · branch `enhance/landing-library`
+
+- **Landing screen**: the first screen of each visit is the lens hero «حوّل سؤالك إلى مسار تعلّم موثّق», replacing the short lantern intro. «جرّب منارة الآن» opens the chat with the cursor in it; «شوف كيف تعمل» opens the Manara library. Shown once per visit; Escape closes it; language button on it; `?nointro` skips it.
+- **مكتبة منارة / Manara library**: the Overview page (`/platform/`, same URL, so old links keep working) is renamed everywhere: menu, footer, page title and tag.
+- Library numbers updated: 42/42 Python tests, 133/133 browser checks.
+- Accessibility: axe-core (WCAG 2.2 AA rules) now runs in the tests on the landing, home, library, trust and about pages at 390 and 1440 px; fixed decorative demo links that were focusable inside `aria-hidden`.
+- Tests: 23 new checks (v2 suite now 104).
+
 ## v2.0.0 · development branch `enhance/trust-compass-radar` (not merged, not published)
 
 Everything below adds to the existing project; no page, source, feature, link or text was removed.

@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = 'http://manara.test/';
@@ -279,6 +280,50 @@ const toolCount = page => page.locator('#log .tool').count();
   await page.click('#langBtn');
   check('the trust page switches to English', (await page.locator('h1').innerText()).includes('How Manara Keeps'));
   check('no page errors (trust page)', page.errors.length === 0, page.errors.join(' | '));
+  await ctx.close();
+}
+
+/* ---------- landing screen and the Manara library name */
+{
+  const axeSrc = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+  const axeRun = async page => { await page.addScriptTag({ content: axeSrc }); return page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map(v => `${v.id}×${v.nodes.length}`)); };
+  for (const [w, h, mobile] of [[390, 844, true], [1440, 900, false]]) {
+    const { ctx, page } = await open({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile });
+    await page.evaluate(() => sessionStorage.clear());  // open() visited with ?nointro; start a fresh visit
+    await page.goto(HOST);
+    await page.waitForTimeout(300);
+    const land = await page.evaluate(() => { const i = document.getElementById('intro'); return i && getComputedStyle(i).opacity === '1' && i.getAttribute('role') === 'dialog' && document.getElementById('landTitle').textContent.includes('حوّل سؤالك') && document.activeElement.id === 'skipIntro'; });
+    check(`${w}px: the landing screen opens first, with its title and focus on "try Manara"`, land);
+    if (shots) await page.screenshot({ path: path.join(shots, `w${w}-landing.png`) });
+    let v = await axeRun(page);
+    check(`${w}px: landing has no accessibility violations (axe-core)`, v.length === 0, v.join(', '));
+    check('"see how it works" opens the Manara library', (await page.getAttribute('#intro .lhow', 'href')) === 'platform/#flow');
+    await page.click('#skipIntro'); await page.waitForTimeout(700);
+    check('"try Manara now" closes the landing and puts the cursor in the chat', await page.evaluate(() => !document.getElementById('intro') && document.activeElement.id === 'askInput' && document.body.style.overflow === ''));
+    v = await axeRun(page);
+    check(`${w}px: home page has no accessibility violations (axe-core)`, v.length === 0, v.join(', '));
+    await page.reload(); await page.waitForTimeout(200);
+    check('the landing shows once per visit', await page.evaluate(() => !document.getElementById('intro')));
+    for (const pg of ['platform/', 'trust/', 'about/']) {
+      await page.goto(HOST + pg); await page.waitForTimeout(250);
+      v = await axeRun(page);
+      check(`${w}px: ${pg} has no accessibility violations (axe-core)`, v.length === 0, v.join(', '));
+    }
+    await ctx.close();
+  }
+  const { ctx, page } = await open();
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(HOST); await page.waitForTimeout(200);
+  await page.click('#landLang');
+  check('the landing switches to English', (await page.locator('#landTitle').innerText()).includes('verified learning path') && (await page.evaluate(() => document.documentElement.dir)) === 'ltr');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+  check('Escape closes the landing', await page.evaluate(() => !document.getElementById('intro')));
+  const labels = await page.evaluate(() => [...document.querySelectorAll('a[href="platform/"]')].map(a => a.textContent.trim()));
+  check('"Overview" is now called "Manara library" in the menu and footer', labels.length >= 2 && labels.every(l => l === 'Manara library'), labels.join(','));
+  await page.goto(HOST + 'platform/'); await page.waitForTimeout(200);
+  const lib = await page.evaluate(() => [document.title, document.querySelector('.hero .tag').textContent, [...document.querySelectorAll('dd')].map(d => d.textContent).join(' ')]);
+  check('the library page carries its new name and current test counts', /مكتبة منارة|Manara library/.test(lib[0]) && /مكتبة منارة|Manara library/.test(lib[1]) && lib[2].includes('42/42') && lib[2].includes('133/133'), lib.join(' | '));
+  check('no page errors (landing, library)', page.errors.length === 0, page.errors.join(' | '));
   await ctx.close();
 }
 

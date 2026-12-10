@@ -61,6 +61,7 @@ A question arrives in free Arabic or English. The assistant extracts the learner
 | 📡 | **Opportunity radar** | Open now, last chance, soon, free bootcamps, remote, by city, for graduates; sort, save, share. |
 | 💬 | **Chat controls** | New chat, expand, copy, share, save, retry, rate, report an error, typing indicator, follow-up chips. |
 | 🔒 | **AI mode fixed** | Works without a key in instant mode; developer settings hidden; localhost only on a local page; 20 s timeout and one retry; honest fallback. Optional [proxy](backend/README.md) keeps a shared key in server env vars (not deployed). |
+| 🏠 | **Landing + مكتبة منارة** | Each visit opens on the lens hero; the Overview page is now the *Manara library* (same `/platform/` link). |
 | 🗓️ | **Weekly source check** | A GitHub Action opens a review issue for broken links and changed pages. It never publishes by itself. |
 
 Docs: [audit](docs/AUDIT.md) · [before/after](docs/BEFORE_AFTER.md) · [architecture](docs/ARCHITECTURE.md) · [test report](docs/TEST_REPORT.md) · [changelog](CHANGELOG.md).
@@ -192,7 +193,7 @@ The golden dataset covers field, university, registration and certificate questi
 
 ### The web app
 
-The site has four pages: the **[home page](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)** with the assistant, **[Platform](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)** (how a question becomes a cited answer), **[About](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/about/)** (the project, the course and the developer) and the **[presentation](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/slides/)**, all in Arabic and English.
+The site has four pages: the **[home page](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/)** with the assistant, **[Manara library](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)** (مكتبة منارة: how a question becomes a cited answer), **[About](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/about/)** (the project, the course and the developer) and the **[presentation](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/slides/)**, all in Arabic and English.
 
 Open the **[live demo](https://afnanaljohani.github.io/Sdaia-Manara-AI-Programs-Guide/platform/)**, or run it locally:
 

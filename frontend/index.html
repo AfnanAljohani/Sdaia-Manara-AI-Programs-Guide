@@ -48,12 +48,28 @@ button,input,select{font:inherit;color:inherit}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- intro: the lantern lights once */
-#intro{position:fixed;inset:0;z-index:60;background:var(--night);display:grid;place-items:center;transition:opacity .6s ease}
+/* ---------- landing: the first screen of a visit (same lens and words as the Manara library page) */
+#intro{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;color:var(--h-fg);transition:opacity .5s ease;
+  background:radial-gradient(110% 85% at 90% 100%,#2a1222 0%,#141a30 42%,var(--night) 100%)}
 #intro.gone{opacity:0;pointer-events:none}
-#intro .lamp{position:relative;font:700 clamp(64px,13vw,140px)/1 var(--f-display);color:transparent;background:linear-gradient(180deg,#fff3d1,var(--beam) 62%,#c98d2e);-webkit-background-clip:text;background-clip:text;opacity:0;animation:lampOn 1.5s .25s ease forwards}
-#intro .sweep{position:absolute;inset:0;background:conic-gradient(from 200deg at 50% 52%,transparent 0deg,var(--beam-soft) 18deg,transparent 36deg);animation:introSweep 2.2s ease-out forwards}
-#intro button{position:absolute;bottom:24px;inset-inline-end:24px;background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--h-fg);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px}
+#intro .land{min-height:100%;width:min(1180px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding:calc(40px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
+#intro .lens{width:min(100%,380px);aspect-ratio:1;justify-self:center;filter:drop-shadow(0 0 40px rgba(243,196,107,.25))}
+#intro .lens svg{width:100%;height:100%;overflow:visible}
+#intro .ltag{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--h-mut)}
+#intro .ltag b{font:700 20px var(--f-display);color:var(--h-fg)}
+#intro .ltag i{width:7px;height:7px;border-radius:50%;background:var(--beam);box-shadow:0 0 10px var(--beam)}
+#intro h1{margin:20px 0 16px;font:700 clamp(40px,5.6vw,80px)/1.14 var(--f-display);color:transparent;background:linear-gradient(180deg,#fff3d1 10%,var(--beam) 68%,#d39a3c);-webkit-background-clip:text;background-clip:text}
+[dir=ltr] #intro h1{font-size:clamp(36px,4.6vw,66px)}
+#intro p{font-size:clamp(17px,1.6vw,20px);line-height:1.8;color:#e9e3d6;margin:0 0 30px;max-width:52ch}
+#intro .lctas{display:flex;flex-wrap:wrap;gap:12px}
+#intro .lctas a,#intro .lctas button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:999px;font:600 16px var(--f-body);cursor:pointer;text-decoration:none}
+#intro .lgo{border:0;background:linear-gradient(180deg,var(--beam2),var(--beam));color:#2a1a05}
+#intro .lgo svg{width:16px;height:16px}[dir=rtl] #intro .lgo svg{transform:scaleX(-1)}
+#intro .lhow{border:1px solid rgba(255,255,255,.28);color:var(--h-fg);background:transparent}
+#intro .lhow:hover{border-color:var(--beam);color:var(--beam2)}
+#intro .llang{position:absolute;top:calc(16px + env(safe-area-inset-top));inset-inline-end:20px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--h-fg);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:14px}
+@media (max-width:900px){#intro .land{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:calc(72px + env(safe-area-inset-top))}#intro .lens{width:min(62vw,300px)}#intro .copy{order:2}}
+@media (prefers-reduced-motion:reduce){#intro{transition:none}}
 @keyframes lampOn{0%{opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1}}
 @keyframes introSweep{from{transform:rotate(-40deg)}to{transform:rotate(320deg)}}
 
@@ -321,7 +337,6 @@ dialog::backdrop{background:rgba(11,18,34,.6)}
 @media (prefers-reduced-motion:reduce){.launch,.launch button{transition:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  #intro{display:none}
   .demo .fade{opacity:1;transform:none;transition:none}
 }
 
@@ -472,10 +487,20 @@ body.chat-full .launch{display:none}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
-  <div class="sweep"></div>
-  <div class="lamp" data-i18n="brand">منارة</div>
-  <button type="button" id="skipIntro" data-i18n="skip">تخطَّ المقدمة</button>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="landTitle">
+  <button type="button" class="llang" id="landLang">English</button>
+  <div class="land">
+    <div class="copy">
+      <span class="ltag"><i></i><b data-i18n="brand">منارة</b><span data-i18n="landTag">مرشدك لبرامج الذكاء الاصطناعي</span></span>
+      <h1 id="landTitle" data-i18n="landH1">حوّل سؤالك إلى مسار تعلّم موثّق</h1>
+      <p data-i18n="landP">منارة تقرأ سؤالك بالعربي أو الإنجليزي، وتبحث في 32 صفحة رسمية و70 إصدارًا من سدايا، وترتّب البرامج بقواعد مكتوبة، ثم تجيبك ومعك مصدر كل معلومة. في ثوانٍ، لا في أيام من البحث.</p>
+      <div class="lctas">
+        <button type="button" class="lgo" id="skipIntro"><span data-i18n="landTry">جرّب منارة الآن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <a class="lhow" href="platform/#flow" data-i18n="landHow">شوف كيف تعمل</a>
+      </div>
+    </div>
+    <div class="lens"><svg viewBox="-200 -200 400 400" aria-hidden="true"><defs><radialGradient id="lcore"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#ffdf9e"/><stop offset="1" stop-color="#f3c46b" stop-opacity="0"/></radialGradient><linearGradient id="lprism" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#fff3d1"/><stop offset=".5" stop-color="#f3c46b"/><stop offset="1" stop-color="#b9782c"/></linearGradient><clipPath id="ldisc"><circle r="184"/></clipPath></defs><circle r="196" fill="#120d1c" stroke="#7a1f33" stroke-width="8"/><circle r="186" fill="none" stroke="#f3c46b" stroke-opacity=".55" stroke-width="1.2"/><g clip-path="url(#ldisc)" fill="none" stroke="url(#lprism)"><circle r="44" stroke-width="7" stroke-opacity=".95"/><circle r="62" stroke-width="7" stroke-opacity=".85"/><circle r="80" stroke-width="7" stroke-opacity=".75"/><circle r="98" stroke-width="7" stroke-opacity=".62"/><circle r="116" stroke-width="7" stroke-opacity=".5"/><circle r="134" stroke-width="7" stroke-opacity=".4"/><circle r="152" stroke-width="7" stroke-opacity=".3"/><circle r="170" stroke-width="7" stroke-opacity=".22"/><path d="M-200 -64H200M-200 64H200" stroke="#7a1f33" stroke-width="5" stroke-opacity=".9"/><path d="M-64 -200V200M64 -200V200" stroke="#7a1f33" stroke-width="3" stroke-opacity=".55"/></g><circle r="40" fill="url(#lcore)"/><circle r="13" fill="#fffaf0"/></svg></div>
+  </div>
 </div>
 
 <a class="skip" href="#try" data-i18n="skipMain">انتقل إلى المساعد</a>
@@ -488,7 +513,7 @@ body.chat-full .launch{display:none}
     <nav class="links" aria-label="Sections">
       <a href="#try" data-i18n="navTry">جرّبها</a>
       <a href="#try" class="hide-sm" id="navLib" data-i18n="navLib">مكتبة سدايا</a>
-      <a href="platform/" data-i18n="navPlatform">الواجهة</a>
+      <a href="platform/" data-i18n="navPlatform">مكتبة منارة</a>
       <a href="about/" class="hide-sm" data-i18n="navAbout">عن المشروع</a>
       <a href="#sources" class="hide-sm" data-i18n="navSources">المصادر</a>
       <button type="button" class="lang" id="langBtn">English</button>
@@ -709,7 +734,7 @@ body.chat-full .launch{display:none}
     <div>
       <h3 data-i18n="footLinks">روابط</h3>
       <ul>
-        <li><a href="platform/" data-i18n="navPlatform">الواجهة</a></li>
+        <li><a href="platform/" data-i18n="navPlatform">مكتبة منارة</a></li>
         <li><a href="about/" data-i18n="navAbout">عن المشروع</a></li>
         <li><a href="slides/" data-i18n="navSlides">العرض التقديمي</a></li>
         <li><a href="trust/" data-i18n="trustLink">كيف نحدّث معلومات منارة؟</a></li>
@@ -789,7 +814,7 @@ let LANG = store.get('lang', 'ar');
 /* ------------------------------------------------ i18n */
 const T = {
   ar: {
-    skip: 'تخطَّ المقدمة', brand: 'منارة', navTry: 'جرّبها', navHow: 'كيف تفكّر', navPlatform: 'الواجهة', navAbout: 'عن المشروع', navSlides: 'العرض التقديمي', navSources: 'المصادر',
+    skip: 'تخطَّ المقدمة', brand: 'منارة', navTry: 'جرّبها', navHow: 'كيف تفكّر', navPlatform: 'مكتبة منارة', landTag: 'مرشدك لبرامج الذكاء الاصطناعي', landH1: 'حوّل سؤالك إلى مسار تعلّم موثّق', landP: 'منارة تقرأ سؤالك بالعربي أو الإنجليزي، وتبحث في 32 صفحة رسمية و70 إصدارًا من سدايا، وترتّب البرامج بقواعد مكتوبة، ثم تجيبك ومعك مصدر كل معلومة. في ثوانٍ، لا في أيام من البحث.', landTry: 'جرّب منارة الآن', landHow: 'شوف كيف تعمل', navAbout: 'عن المشروع', navSlides: 'العرض التقديمي', navSources: 'المصادر',
     pill: 'وكيل ذكاء اصطناعي بالعربي والإنجليزي', tagline: 'مرشدك لبرامج الذكاء الاصطناعي في السعودية',
     heroLead: 'قل لها وش تبي تتعلم، وتدلّك على الجامعات والمعسكرات والدورات اللي تناسبك، وتشرح لك مجالات الذكاء الاصطناعي. كل إجابة معها مصدرها ورابطها الرسمي.',
     demoLive: 'منارة · مباشر', trustLabel: 'من مصادرها الرسمية', tKSU: 'جامعة الملك سعود', tUJ: 'جامعة جدة', tPNU: 'جامعة الأميرة نورة', tSDAIA: 'أكاديمية سدايا', tTuwaiq: 'أكاديمية طويق',
@@ -839,7 +864,7 @@ const T = {
     welcome: 'هلا! أنا **منارة** 🗼 مرشدك لبرامج الذكاء الاصطناعي في السعودية.\nقل لي وش يهمك (المجال، ونوع البرنامج، ومستواك، ومدينتك) وأرشّح لك من مصادر موثّقة، أو اسألني عن جامعة أو مجال.',
   },
   en: {
-    skip: 'Skip intro', brand: 'Manara', navTry: 'Try it', navHow: 'How it thinks', navPlatform: 'Overview', navAbout: 'About', navSlides: 'Presentation', navSources: 'Sources',
+    skip: 'Skip intro', brand: 'Manara', navTry: 'Try it', navHow: 'How it thinks', navPlatform: 'Manara library', landTag: 'Your guide to AI programs', landH1: 'Turn your question into a verified learning path', landP: 'Manara reads your question in Arabic or English, searches 32 official pages and 70 SDAIA publications, ranks programs with written rules, and answers with the source of every fact. In seconds, not days of searching.', landTry: 'Try Manara now', landHow: 'See how it works', navAbout: 'About', navSlides: 'Presentation', navSources: 'Sources',
     pill: 'A bilingual AI agent, Arabic and English', tagline: 'Your guide to AI study paths in Saudi Arabia',
     heroLead: 'Tell it what you want to learn. It points you to the universities, bootcamps and courses that fit, and explains every field of AI, with the source and official link on each answer.',
     demoLive: 'Manara · live', trustLabel: 'Official sources include', tKSU: 'King Saud University', tUJ: 'University of Jeddah', tPNU: 'Princess Nourah University', tSDAIA: 'SDAIA Academy', tTuwaiq: 'Tuwaiq Academy',
@@ -2024,6 +2049,7 @@ function playDemo() {
   const show = () => {
     const [q, call, a] = scenes[k % scenes.length];
     box.innerHTML = `<div class="d-me fade" dir="auto">${esc(q)}</div><div class="d-tool fade" dir="auto"><span class="ok">✓</span><span>${esc(call)}</span></div><div class="d-bot fade" dir="auto">${richText(a)}</div>`;
+    box.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });  // the demo is decorative (aria-hidden): its citations stay out of the tab order
     const els = [...box.querySelectorAll('.fade')];
     if (reduce) { els.forEach(e => e.classList.add('in')); return; }
     els.forEach((e, i) => setTimeout(() => e.classList.add("in"), 150 + i * 800));
@@ -2036,11 +2062,20 @@ const onScroll = () => topbar.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ------------------------------------------------ start */
+// the landing screen: shown once per visit, until the visitor picks "try Manara" or "see how it works"
 const intro = $('#intro');
-function endIntro() { intro.classList.add('gone'); setTimeout(() => intro.remove(), 700); }
-$('#skipIntro').addEventListener('click', endIntro);
+function endIntro(toChat) {
+  if (!intro.isConnected) return;
+  intro.classList.add('gone'); document.body.style.overflow = '';
+  setTimeout(() => intro.remove(), reduce ? 0 : 520);
+  if (toChat) { $('#try').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('#askInput').focus({ preventScroll: true }), reduce ? 0 : 500); }
+}
+$('#skipIntro').addEventListener('click', () => endIntro(true));
+intro.addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(false); });
+$('#landLang').addEventListener('click', () => { $('#langBtn').click(); $('#landLang').textContent = LANG === 'ar' ? 'English' : 'العربية'; });
 let seen = false; try { seen = !!sessionStorage.getItem('manara:introSeen'); sessionStorage.setItem('manara:introSeen', '1'); } catch {}
-if (reduce || seen || new URLSearchParams(location.search).has('nointro')) intro.remove(); else setTimeout(endIntro, 2600);
+if (seen || new URLSearchParams(location.search).has('nointro')) intro.remove();
+else { document.body.style.overflow = 'hidden'; $('#landLang').textContent = LANG === 'ar' ? 'English' : 'العربية'; setTimeout(() => $('#skipIntro').focus({ preventScroll: true }), 50); }
 applyLang();
 addMsg(t('welcome'), 'bot');
 if (aiNotice) { addNotice(t(aiNotice), log); }

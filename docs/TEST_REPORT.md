@@ -6,8 +6,8 @@ Branch `enhance/trust-compass-radar`. All runs are local and headless (Chromium 
 |---|---|---|
 | Python rules, services, data, trust data, source checker | `python -m pytest -q agent/tests` | **42 passed** (35 existing + 7 new) |
 | Browser: existing agent checks | `node frontend/tests/agent.test.mjs` | **29 / 29 passed** |
-| Browser: v2 checks | `node frontend/tests/v2.test.mjs` | **81 / 81 passed** |
-| **Total** | `npm test` + pytest | **152 checks, 0 failures** |
+| Browser: v2 checks | `node frontend/tests/v2.test.mjs` | **104 / 104 passed** (81 + 23 for the landing screen, the library name and axe-core) |
+| **Total** | `npm test` + pytest | **175 checks, 0 failures** |
 
 ## What the v2 suite covers (81 checks)
 
@@ -33,5 +33,5 @@ Screenshots of each width (chat and AI dialog) are produced with `SHOTS=<folder>
 - Real AI providers (Groq, Gemini, OpenRouter): calls were mocked; use **Test connection** with a real key.
 - The weekly GitHub Action on GitHub (runs after merge, or by *Run workflow*); the checker itself is unit-tested offline.
 - The Cloudflare Worker (not deployed).
-- Automated axe/Lighthouse audits (not installed in this environment).
+- Lighthouse performance audit. (axe-core accessibility checks now run in the suite: 0 violations on the landing, home, library, trust and about pages at 390 and 1440 px.)
 - Live checks of athkax.sdaia.gov.sa and samai.futurex.sa: unreachable from the build environment, so their statuses stay as last verified.
