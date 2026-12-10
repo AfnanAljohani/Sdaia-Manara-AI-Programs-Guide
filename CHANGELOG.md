@@ -1,0 +1,31 @@
+# Changelog
+
+## v2.0.0 · development branch `enhance/trust-compass-radar` (not merged, not published)
+
+Everything below adds to the existing project; no page, source, feature, link or text was removed.
+
+### Fixed
+- AI mode: localhost/developer settings no longer reach visitors; a saved localhost setting is reset on the published site with an explanation.
+- AI requests: 20-second timeout and one retry (timeout, network error, 429, 5xx).
+- Honest fallback notice «أعرض لك الآن النتائج المباشرة من دليل منارة الموثّق.» and an honest status line.
+- AI settings dialog fits small screens (scrolling body, sticky buttons, safe area).
+- Floating chat button hides while the main chat is on screen.
+- `dvh` units and safe-area insets for the chat window; 16 px input on phones; chat header wraps on narrow screens.
+
+### Added
+- **Trust & Freshness**: `agent/trust_data.py`, merged into the data by `build_data.py`; status badges, last verified dates, notes; automatic “needs re-check” after 45 days; `frontend/assets/catalog-status.json`.
+- **Source cards** under every answer, with numbered citations; IDs kept internally.
+- **Trust page** `frontend/trust/` («كيف نحدّث معلومات منارة؟ / How Manara Keeps Information Updated»), linked from the home page, about and platform pages.
+- **Smarter chat**: per-window memory, follow-ups, ordinals, one clarifying question, Saudi dialect and mixed Arabic/English phrases.
+- **Compare 2–4 programs** (`compare_programs` accepts `program_ids`), table or cards, «أيّهما أنسب لك؟».
+- **Chat controls**: new chat, expand, copy, share, save to plan, retry, rate (device only), report an error (GitHub issue), typing indicator, latest-message button, follow-up chips.
+- **Manara Compass** wizard and **Opportunity radar** tab.
+- **How Manara works**: fifth step and a technical level separating live, notebook and planned technology.
+- **Weekly source check**: `agent/check_sources.py` and `.github/workflows/source-check.yml` (report and issue only, never publishes).
+- **Optional backend**: `backend/worker.js` (Cloudflare Worker), `backend/wrangler.toml.example`, `.env.example`. Not deployed.
+- Tests: `agent/tests/test_trust.py` (7), `frontend/tests/v2.test.mjs` (81 checks, 7 widths).
+- Docs: AUDIT, BEFORE_AFTER, ARCHITECTURE, UPDATING_SOURCES, TEST_REPORT, backend README.
+
+### Changed
+- Welcome message uses the Manara logo instead of 🗼.
+- CI also checks that `assets/catalog-status.json` is current; `npm test` runs both browser suites.

@@ -15,3 +15,9 @@ def safe_json(obj):  # never let data close the <script> block
 html = html.replace("__DATA__", safe_json(data)).replace("__TOOLS__", safe_json(tools)).replace("__QR__", qr)
 (root / "index.html").write_text(html, encoding="utf-8")
 print("index.html", len(html) // 1024, "KB")
+
+# the trust page reads the registration statuses from the same data
+status = {"checked": data["checked"], "recheck_days": data["trust"]["recheck_days"], "labels": data["trust"]["labels"],
+          "items": [{k: c[k] for k in ("id", "name_ar", "name_en", "kind", "url", "ref", "trust")} for c in data["catalog"]]}
+(root / "assets/catalog-status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print("assets/catalog-status.json", len(status["items"]), "items")

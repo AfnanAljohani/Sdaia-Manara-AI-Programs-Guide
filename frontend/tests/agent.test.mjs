@@ -46,7 +46,8 @@ for (const [msg, tool, must] of cases) {
   await page.fill('#askInput', msg);
   await page.press('#askInput', 'Enter');
   await page.waitForTimeout(120);
-  const added = await page.locator('#log > *').evaluateAll((els, n) => els.slice(n).map(e => ({ cls: e.className, text: e.textContent, tool: e.dataset.tool || '', ok: e.dataset.ok === '1' })), before);
+  // source ids are kept in data-ref (the reader sees numbered citations and source cards)
+  const added = await page.locator('#log > *').evaluateAll((els, n) => els.slice(n).map(e => ({ cls: e.className, text: e.textContent + ' ' + [...e.querySelectorAll('[data-ref]')].map(x => x.dataset.ref).join(' '), tool: e.dataset.tool || '', ok: e.dataset.ok === '1' })), before);
   const tools = added.filter(a => a.cls.includes('tool'));
   const replyText = added.filter(a => a.cls.includes('bot')).map(a => a.text).join(' ');
   const toolOk = tool === null ? tools.length === 0 : tools.some(x => x.tool === tool && x.ok);
@@ -95,7 +96,7 @@ const mainBefore = await page.locator('#log > *').count();
 await page.fill('#dockInput', 'وش إصدارات سدايا عن هندسة الأوامر؟');
 await page.press('#dockInput', 'Enter');
 await page.waitForTimeout(150);
-const dockText = await page.locator('#dlog').textContent();
+const dockText = await page.locator('#dlog').evaluate(e => e.textContent + ' ' + [...e.querySelectorAll('[data-ref]')].map(x => x.dataset.ref).join(' ') + ' ' + [...e.querySelectorAll('a')].map(a => a.href).join(' '));
 const mainAfter = await page.locator('#log > *').count();
 await page.keyboard.press('Escape');
 const closed = await page.evaluate(() => !document.getElementById('dock').classList.contains('open'));

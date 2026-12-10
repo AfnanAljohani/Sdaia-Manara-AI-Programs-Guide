@@ -1,0 +1,45 @@
+name: Source check (weekly, review only)
+# Opens every official link, compares with last week, and opens an issue for a person to review.
+# It never edits data and never deploys: statuses change only through a reviewed commit to agent/trust_data.py.
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC (08:17 Riyadh)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore last week's results
+        uses: actions/cache/restore@v4
+        with:
+          path: source_state.json
+          key: source-state-${{ github.run_id }}
+          restore-keys: source-state-
+      - run: python agent/check_sources.py --state source_state.json --report source_report.md
+      - name: Keep this week's results for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: source_state.json
+          key: source-state-${{ github.run_id }}
+      - name: Keep the report (change log)
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-report-${{ github.run_number }}
+          path: |
+            source_report.md
+            source_state.json
+          retention-days: 90
+      - name: Open a review issue when something needs a look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "Nothing needs review this week." source_report.md; then echo "nothing to review"; exit 0; fi
+          gh label create source-check --color FBCA04 --description "Weekly source check" 2>/dev/null || true
+          gh issue create --title "Source check $(date -u +%Y-%m-%d): review needed" --label source-check --body-file source_report.md

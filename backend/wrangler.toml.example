@@ -1,0 +1,14 @@
+# Copy to wrangler.toml, then:  npx wrangler secret put GROQ_API_KEY  &&  npx wrangler deploy
+name = "manara-ai-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://afnanaljohani.github.io"
+MANARA_MODEL = "openai/gpt-oss-20b"
+DAILY_LIMIT = "60"
+
+# Optional per-visitor daily limit:  npx wrangler kv namespace create LIMITS  and paste the id here
+# [[kv_namespaces]]
+# binding = "LIMITS"
+# id = "<your-namespace-id>"

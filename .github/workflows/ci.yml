@@ -31,5 +31,5 @@ jobs:
       - name: index.html is up to date with the data
         run: |
           python3 tools/build.py
-          git diff --exit-code index.html
+          git diff --exit-code index.html assets/catalog-status.json
       - run: npm test
