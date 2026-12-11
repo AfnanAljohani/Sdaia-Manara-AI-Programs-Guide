@@ -66,3 +66,17 @@ def test_a_working_link_is_not_a_status():
 
 def test_visible_text_drops_scripts():
     assert check_sources.visible_text("<p>Hi</p><script>var x='apply now'</script>") == "Hi"
+
+
+def test_social_sources_are_kept_apart_and_honest():
+    import social_data
+    soc = DATA["social"]
+    ids = [r["id"] for r in soc["resources"]]
+    assert len(ids) == len(set(ids)) == 5
+    fields = set(build_data.build()["fields"]) if "fields" in DATA else None
+    for r in soc["resources"]:
+        assert r["url"].startswith("https://") and r["checked"] <= "2026-12-11"
+        assert r["free"] in (True, None)  # "free" only when the page says so
+        assert r["id"] not in {c["id"] for c in DATA["catalog"]}  # never mixed into the verified catalog
+    assert [r["id"] for r in soc["resources"] if r["free"]] == ["S01"]
+    assert social_data.POSTS[0]["tips_ar"] and len(social_data.POSTS[0]["tips_ar"]) == len(social_data.POSTS[0]["tips_en"])

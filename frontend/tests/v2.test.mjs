@@ -283,6 +283,31 @@ const toolCount = page => page.locator('#log .tool').count();
   await ctx.close();
 }
 
+/* ---------- social media sources */
+{
+  const { ctx, page } = await open();
+  await page.click('#t-social');
+  const rows = await page.locator('#socList [data-soc]').count();
+  check('the social media tab lists every shared resource', rows === 5, String(rows));
+  const tab = await page.locator('#tab-social').innerText();
+  check('social resources are labelled as not official, with a checked date', tab.includes('مو برامج رسمية') && (await page.locator('#socList .badge.via').count()) === 5 && tab.includes('الرابط يعمل'));
+  check('"free" appears only where the page says so', (await page.locator('#socList .badge.ongoing').count()) === 1);
+  check('the post\'s tips are shown with it', tab.includes('طبّق ما تتعلمه'));
+  await page.click('#socBar [data-sf="cv"]');
+  const cv = await page.evaluate(() => [...document.querySelectorAll('#socList [data-soc]')].map(r => r.dataset.soc));
+  check('social resources filter by field', cv.join() === 'S04', cv.join());
+  const n = await page.locator('#programList .row').count();
+  check('social resources never enter the verified catalog', n === 26 && !(await page.evaluate(() => CATALOG.some(c => c.id.startsWith('S0')))));
+  const before = await toolCount(page);
+  await say(page, 'وش مصادر السوشيال ميديا؟');
+  const b = await lastBot(page);
+  check('asking for social media sources lists them with links and the caveat', b.text.includes('مو برامج رسمية') && ['aiengineeringfromscratch.com', 'karpathy.ai', 'deeplearning.ai', 'huggingface.co/learn', 'madewithml.com'].every(u => b.text.includes(u)) && (await toolCount(page)) === before);
+  await page.click('#langBtn');
+  check('the social media tab switches to English', (await page.locator('#t-social').innerText()) === 'Social media sources');
+  check('no page errors (social media sources)', page.errors.length === 0, page.errors.join(' | '));
+  await ctx.close();
+}
+
 /* ---------- landing screen and the Manara library name */
 {
   const axeSrc = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -322,7 +347,7 @@ const toolCount = page => page.locator('#log .tool').count();
   check('"Overview" is now called "Manara library" in the menu and footer', labels.length >= 2 && labels.every(l => l === 'Manara library'), labels.join(','));
   await page.goto(HOST + 'platform/'); await page.waitForTimeout(200);
   const lib = await page.evaluate(() => [document.title, document.querySelector('.hero .tag').textContent, [...document.querySelectorAll('dd')].map(d => d.textContent).join(' ')]);
-  check('the library page carries its new name and current test counts', /مكتبة منارة|Manara library/.test(lib[0]) && /مكتبة منارة|Manara library/.test(lib[1]) && lib[2].includes('42/42') && lib[2].includes('133/133'), lib.join(' | '));
+  check('the library page carries its new name and current test counts', /مكتبة منارة|Manara library/.test(lib[0]) && /مكتبة منارة|Manara library/.test(lib[1]) && lib[2].includes('43/43') && lib[2].includes('142/142'), lib.join(' | '));
   check('no page errors (landing, library)', page.errors.length === 0, page.errors.join(' | '));
   await ctx.close();
 }

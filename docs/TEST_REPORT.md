@@ -4,10 +4,10 @@ Branch `enhance/trust-compass-radar`. All runs are local and headless (Chromium 
 
 | Suite | Command | Result |
 |---|---|---|
-| Python rules, services, data, trust data, source checker | `python -m pytest -q agent/tests` | **42 passed** (35 existing + 7 new) |
+| Python rules, services, data, trust data, source checker, social sources | `python -m pytest -q agent/tests` | **43 passed** (35 existing + 8 new) |
 | Browser: existing agent checks | `node frontend/tests/agent.test.mjs` | **29 / 29 passed** |
-| Browser: v2 checks | `node frontend/tests/v2.test.mjs` | **104 / 104 passed** (81 + 23 for the landing screen, the library name and axe-core) |
-| **Total** | `npm test` + pytest | **175 checks, 0 failures** |
+| Browser: v2 checks | `node frontend/tests/v2.test.mjs` | **113 / 113 passed** (81 + 32 for the landing screen, the library name, axe-core and social media sources) |
+| **Total** | `npm test` + pytest | **185 checks, 0 failures** |
 
 ## What the v2 suite covers (81 checks)
 

@@ -457,6 +457,12 @@ body.chat-full .launch{display:none}
 .radar-bar button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--beam)}
 .radar-bar select{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;background:var(--surface);min-height:36px}
 .radar-note{font-size:13px;color:var(--faint);margin:6px 2px 0}
+.soc .meta b{font-weight:600;color:var(--muted)}
+.soc p{margin:4px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.soc .trust .badge.via{background:#efe9f6;color:#4b2a6b}
+.soc-tips{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--sunk);font-size:14px;line-height:1.8}
+.soc-tips b{display:block;margin-bottom:4px}
+.soc-tips ul{margin:0;padding-inline-start:18px}
 .row .trust{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
 .row .trust p{margin:0;font-size:12.5px;color:var(--faint);flex-basis:100%}
 .count-down{font-size:12px;color:#7a5a06}
@@ -604,6 +610,7 @@ body.chat-full .launch{display:none}
           <button role="tab" aria-selected="false" aria-controls="tab-fields" id="t-fields" data-i18n="tabFields">المجالات</button>
           <button role="tab" aria-selected="false" aria-controls="tab-lib" id="t-lib" data-i18n="tabLib">مكتبة سدايا</button>
           <button role="tab" aria-selected="false" aria-controls="tab-radar" id="t-radar" data-i18n="tabRadar">رادار الفرص</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-social" id="t-social" data-i18n="tabSocial">مصادر السوشيال ميديا</button>
           <button role="tab" aria-selected="false" aria-controls="tab-plan" id="t-plan" data-i18n="tabPlan">خطتي</button>
         </div>
         <div class="tabpane" id="tab-programs" role="tabpanel" aria-labelledby="t-programs">
@@ -633,6 +640,12 @@ body.chat-full .launch{display:none}
           <div class="filters" style="margin:0 0 6px"><select id="radarCity" aria-label="City"></select><select id="radarSort" aria-label="Sort"></select><span class="count" id="radarCount"></span></div>
           <div id="radarList"></div>
           <p class="radar-note" id="radarNote"></p>
+        </div>
+        <div class="tabpane" id="tab-social" role="tabpanel" aria-labelledby="t-social" hidden>
+          <p class="radar-note" style="margin:0 0 10px" data-i18n="socNote">مصادر تعلّم ذاتي تجمعها منارة من منشورات السوشيال ميديا. هي مو برامج رسمية: تحققنا إن روابطها تفتح، والتفاصيل مأخوذة من صفحاتها.</p>
+          <div class="radar-bar" id="socBar" role="group" aria-label="Fields"></div>
+          <div id="socList"></div>
+          <div id="socTips"></div>
         </div>
         <div class="tabpane" id="tab-plan" role="tabpanel" aria-labelledby="t-plan" hidden><div id="planList"></div></div>
       </div>
@@ -972,6 +985,7 @@ Object.assign(T.ar, {
     program_details: ['احفظه في خطتي', 'رشّح لي برامج مشابهة'],
     search_library: ['تقارير سدايا 2025', 'إصدارات سدايا عن التعليم'],
     save_to_plan: ['خطتي', 'رشّح لي برنامج ثاني'], show_plan: ['رشّح لي برنامج ثاني'],
+    social: ['رشّح لي دورة مجانية في تعلم الآلة', 'رشّح لي دورة في التعلم العميق'],
   },
   unknownNote: DATA.trust.unknown_note[0],
   compassCta: 'محتار من وين تبدأ؟ خلّ منارة ترشدك', compassCtaSub: 'تسعة أسئلة قصيرة، وتطلع لك بمجال وبرامج موثّقة وخطة وأول خطوة اليوم.', compassOpen: 'ابدأ بوصلة منارة',
@@ -983,6 +997,10 @@ Object.assign(T.ar, {
   wSteps: (start, p1, proj, p2) => [`الأساسيات: ${start}`, `ابدأ بـ «${p1}» وتأكد من حالة التسجيل.`, `طبّق مشروعًا صغيرًا: ${proj}.`, p2 ? `بعدها: «${p2}».` : 'بعدها: شهادة أو برنامج أعمق في نفس المجال.'],
   wFirstOpen: n => `افتح صفحة «${n}» الرسمية وابدأ التسجيل.`, wFirstCheck: n => `افتح صفحة «${n}» الرسمية وتأكد من حالة التسجيل ومواعيده.`,
   wWhyText: (f, lvl, time) => `اخترنا «${f}» حسب اهتمامك، وبمستوى ${lvl}، مع وقت أسبوعي ${time} ساعة.`, wGeneral: 'لأنك مو متأكد من المجال، نبدأ بأساسيات الذكاء الاصطناعي ثم تختار تخصصًا.',
+  tabSocial: 'مصادر السوشيال ميديا', socNote: 'مصادر تعلّم ذاتي تجمعها منارة من منشورات السوشيال ميديا. هي مو برامج رسمية: تحققنا إن روابطها تفتح، والتفاصيل مأخوذة من صفحاتها.',
+  socVia: 'من السوشيال ميديا', socChecked: d => `الرابط يعمل · تحقق \u2066${d}\u2069`, socOpen: 'افتح المصدر', socTips: t => `نصائح من منشور «${t}»`,
+  socIntro: 'هذي مصادر تعلّم ذاتي جمعتها منارة من السوشيال ميديا. هي مو برامج رسمية، بس تحققنا إن روابطها تفتح:',
+  socOutro: 'تلقاها كلها في تبويب «مصادر السوشيال ميديا». والأهم: طبّق اللي تتعلمه وابنِ مشاريعك من البداية.',
   tabRadar: 'رادار الفرص', rf: { all: 'الكل', open: 'مفتوح الآن', last: 'آخر فرصة', soon: 'قريبًا', ongoing: 'متاح باستمرار', freeboot: 'معسكرات مجانية', remote: 'عن بعد', grads: 'للخريجين' },
   rAnyCity: 'كل المدن', rSorts: { status: 'الأهم أولًا', closing: 'أقرب إغلاق', verified: 'آخر تحقق', name: 'الاسم' }, rShare: 'شارك', rShared: 'تم النسخ',
   rNote: 'العدّ التنازلي يظهر فقط إذا نشرت الجهة تاريخ إغلاق رسمي، وفلتر «جديد» يظهر لما نسجّل تاريخ إضافة موثّق. لا يوجد تنبيه تلقائي حاليًا؛ احفظ الفرصة في خطتك وراجع رابطها.',
@@ -1028,6 +1046,7 @@ Object.assign(T.en, {
     program_details: ['Save it to my plan', 'Recommend similar programs'],
     search_library: ['SDAIA reports 2025', 'SDAIA publications on education'],
     save_to_plan: ['My plan', 'Recommend another program'], show_plan: ['Recommend another program'],
+    social: ['Recommend a free machine learning course', 'Recommend a deep learning course'],
   },
   unknownNote: DATA.trust.unknown_note[1],
   compassCta: 'Not sure where to start? Let Manara guide you', compassCtaSub: 'Nine short questions give you a field, verified programs, a plan and a first step for today.', compassOpen: 'Start Manara Compass',
@@ -1039,6 +1058,10 @@ Object.assign(T.en, {
   wSteps: (start, p1, proj, p2) => [`Foundations: ${start}`, `Start with “${p1}” and check its registration status.`, `Build a small project: ${proj}.`, p2 ? `Then: “${p2}”.` : 'Then: a certificate or a deeper program in the same field.'],
   wFirstOpen: n => `Open the official page of “${n}” and register.`, wFirstCheck: n => `Open the official page of “${n}” and check its registration status and dates.`,
   wWhyText: (f, lvl, time) => `We picked “${f}” from your interests, at ${lvl} level, with ${time} hours a week.`, wGeneral: "Since you're not sure yet, start with AI foundations and choose a specialty after.",
+  tabSocial: 'Social media sources', socNote: 'Self-study resources Manara collects from social media posts. They are not official programs: we checked that the links open, and the details come from their own pages.',
+  socVia: 'From social media', socChecked: d => `Link works · checked \u2066${d}\u2069`, socOpen: 'Open resource', socTips: t => `Tips from the post “${t}”`,
+  socIntro: 'These are self-study resources Manara collected from social media. They are not official programs, but we checked that the links open:',
+  socOutro: 'You will find them all in the “Social media sources” tab. Most of all: apply what you learn and build projects from day one.',
   tabRadar: 'Opportunity radar', rf: { all: 'All', open: 'Open now', last: 'Last chance', soon: 'Opening soon', ongoing: 'Always available', freeboot: 'Free bootcamps', remote: 'Remote', grads: 'For graduates' },
   rAnyCity: 'All cities', rSorts: { status: 'Most relevant', closing: 'Closing soonest', verified: 'Last verified', name: 'Name' }, rShare: 'Share', rShared: 'Copied',
   rNote: 'A countdown appears only when the provider publishes an official closing date, and a “new” filter appears once we record a verified date added. There are no automatic reminders yet; save the opportunity to your plan and check its link.',
@@ -1348,6 +1371,7 @@ function decide(raw, ctx = { profile: {}, last: lastResults, pending: null }) {
     if (withNamed.length >= 2) return { name: 'compare_programs', args: { program_ids: withNamed } };
     return { say: 'cmpNeed' };
   }
+  if (has(x, ['سوشيال', 'السوشل', 'social media', 'مصادر تعلم ذاتي', 'self-study', 'مصادر مجانيه للتعلم', 'free learning resources'])) return { social: true };
   if (has(x, ['مصادر', 'مصدر', 'source', 'من وين'])) return { name: 'list_sources', args: {} };
   if (has(x, ['جامعه', 'جامعات', 'university', 'universities', 'college'])) return { name: 'find_universities', args: { city: s.city } };
   if (has(x, ['مجالات', 'fields of ai', 'ai fields', 'areas of ai'])) return { name: 'explain_field', args: {} };
@@ -1376,6 +1400,7 @@ function instant(raw, lang, ctx) {
   const c = ctx || { profile: {}, last: lastResults };
   if (d.blocked) return { text: L('ما أقدر أنفّذ هذا الطلب. أقدر أساعدك في برامج الذكاء الاصطناعي وجامعاته ومجالاته.', "I can't do that. I can help with AI programs, universities and fields.", lang), calls: [] };
   if (d.say) return { text: T[lang][d.say], calls: [] };
+  if (d.social) return { text: socialText(lang), calls: [], follow: 'social' };
   if (d.remember) { Object.assign(c.profile, d.remember); c.pending = 'recommend'; return { text: T[lang].askField(describeProfile(c.profile, lang)), calls: [], follow: 'need' }; }
   if (d.none) return { text: L('ما لقيت هذي المعلومة في مصادري الموثّقة. أقدر أرشّح لك برنامجًا، أو أعرّفك بالجامعات، أو أشرح مجالًا، مثل: «رشّح لي دورة مجانية في تعلم الآلة».', "I couldn't find that in my verified sources. I can recommend a program, list universities or explain a field, e.g. “recommend a free machine learning course”.", lang), calls: [] };
   try {
@@ -1905,6 +1930,30 @@ $('#wizBody').addEventListener('click', e => {
   $('#try').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
 
+/* ------------------------------------------------ social media sources: self-study resources, kept apart from the verified catalog */
+const SOC = DATA.social;
+let socField = null;
+function socialText(lang) {
+  const ar = lang === 'ar', tr = T[lang];
+  return tr.socIntro + '\n\n' + SOC.resources.map((r, i) => `${i + 1}. **${ar ? r.name_ar : r.name_en}** — ${ar ? r.by_ar : r.by_en}${r.free ? ' · ' + tr.costs.free : ''}\n${ar ? r.about_ar : r.about_en}\n${r.url}`).join('\n\n') + '\n\n' + tr.socOutro;
+}
+function renderSocial() {
+  const tr = T[LANG], ar = LANG === 'ar';
+  const fields = [...new Set(SOC.resources.flatMap(r => r.fields))].filter(f => FIELDS[f]);
+  $('#socBar').innerHTML = [null, ...fields].map(f => `<button type="button" data-sf="${f || ''}" aria-pressed="${f === socField}">${esc(f ? FIELDS[f][ar ? 0 : 1] : tr.rf.all)}</button>`).join('');
+  const list = SOC.resources.filter(r => !socField || r.fields.includes(socField));
+  $('#socList').innerHTML = list.map(r => `
+    <div class="row soc" data-soc="${r.id}"><div>
+      <h4>${esc(ar ? r.name_ar : r.name_en)}</h4>
+      <div class="meta"><b>${esc(ar ? r.by_ar : r.by_en)}</b> · ${r.fields.filter(f => FIELDS[f]).map(f => esc(FIELDS[f][ar ? 0 : 1])).join(ar ? '، ' : ', ')}</div>
+      <p>${esc(ar ? r.about_ar : r.about_en)}</p>
+      <div class="trust"><span class="badge via">${esc(tr.socVia)}</span>${r.free ? `<span class="badge ongoing">${esc(tr.costs.free)}</span>` : ''}<span class="verified vd">${esc(tr.socChecked(r.checked))}</span></div></div>
+      <div class="act"><a class="mini on" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(tr.socOpen)}</a></div>
+    </div>`).join('');
+  $('#socTips').innerHTML = SOC.posts.map(p => `<div class="soc-tips"><b>${esc(tr.socTips(ar ? p.title_ar : p.title_en))}</b><ul>${p['tips_' + LANG].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+$('#socBar').addEventListener('click', e => { const b = e.target.closest('[data-sf]'); if (b) { socField = b.dataset.sf || null; renderSocial(); } });
+
 /* ------------------------------------------------ SDAIA library tab */
 let libYear = null;
 function renderLibrary() {
@@ -1954,7 +2003,7 @@ function applyLang() {
   playDemo();
   $('#chips').innerHTML = t('chips').map(c => `<button type="button" class="chip">${esc(c)}</button>`).join('');
   document.querySelectorAll('[data-i18n-al]').forEach(el => { const v = t(el.dataset.i18nAl); if (typeof v === 'string') { el.setAttribute('aria-label', v); el.title = v; } });
-  renderMode(); renderFilters(); renderPrograms(); renderUnis(); renderFields(); renderLibrary(); renderRadar(); renderPlan(); renderSources(); placeBuoys();
+  renderMode(); renderFilters(); renderPrograms(); renderUnis(); renderFields(); renderLibrary(); renderRadar(); renderSocial(); renderPlan(); renderSources(); placeBuoys();
   $('#dchips').innerHTML = t('dchips').map(c => `<button type="button" class="chip">${esc(c)}</button>`).join('');
   $('#dockClose').setAttribute('aria-label', t('dockClose'));
   if (dlog.children.length <= 1) { dlog.innerHTML = ''; addMsg(t('dockWelcome'), 'bot', dlog); }
