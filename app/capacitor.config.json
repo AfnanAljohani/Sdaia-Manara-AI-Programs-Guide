@@ -1,0 +1,14 @@
+{
+  "appId": "com.afnanaljohani.manara",
+  "appName": "منارة",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0b1222",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0b1222", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#f3c46b" }
+  }
+}

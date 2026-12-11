@@ -751,6 +751,7 @@ body.chat-full .launch{display:none}
         <li><a href="about/" data-i18n="navAbout">عن المشروع</a></li>
         <li><a href="slides/" data-i18n="navSlides">العرض التقديمي</a></li>
         <li><a href="trust/" data-i18n="trustLink">كيف نحدّث معلومات منارة؟</a></li>
+        <li><a href="privacy/" data-i18n="navPrivacy">سياسة الخصوصية</a></li>
         <li><a href="https://github.com/AfnanAljohani/Sdaia-Manara-AI-Programs-Guide" rel="noopener" data-i18n="footRepo">الكود على GitHub</a></li>
         <li><a href="https://github.com/SDAIAAcademy" rel="noopener" data-i18n="footAcademy">أكاديمية سدايا على GitHub</a></li>
         <li><a href="https://afnanaljohani.github.io/Afnan/nibras/" rel="noopener" data-i18n="footNibras">نبراس · وكيل المذاكرة</a></li>
@@ -997,11 +998,12 @@ Object.assign(T.ar, {
   wSteps: (start, p1, proj, p2) => [`الأساسيات: ${start}`, `ابدأ بـ «${p1}» وتأكد من حالة التسجيل.`, `طبّق مشروعًا صغيرًا: ${proj}.`, p2 ? `بعدها: «${p2}».` : 'بعدها: شهادة أو برنامج أعمق في نفس المجال.'],
   wFirstOpen: n => `افتح صفحة «${n}» الرسمية وابدأ التسجيل.`, wFirstCheck: n => `افتح صفحة «${n}» الرسمية وتأكد من حالة التسجيل ومواعيده.`,
   wWhyText: (f, lvl, time) => `اخترنا «${f}» حسب اهتمامك، وبمستوى ${lvl}، مع وقت أسبوعي ${time} ساعة.`, wGeneral: 'لأنك مو متأكد من المجال، نبدأ بأساسيات الذكاء الاصطناعي ثم تختار تخصصًا.',
-  tabSocial: 'مصادر السوشيال ميديا', socNote: 'مصادر تعلّم ذاتي تجمعها منارة من منشورات السوشيال ميديا. هي مو برامج رسمية: تحققنا إن روابطها تفتح، والتفاصيل مأخوذة من صفحاتها.',
+  navPrivacy: 'سياسة الخصوصية', tabSocial: 'مصادر السوشيال ميديا', socNote: 'مصادر تعلّم ذاتي تجمعها منارة من منشورات السوشيال ميديا. هي مو برامج رسمية: تحققنا إن روابطها تفتح، والتفاصيل مأخوذة من صفحاتها.',
   socVia: 'من السوشيال ميديا', socChecked: d => `الرابط يعمل · تحقق \u2066${d}\u2069`, socOpen: 'افتح المصدر', socTips: t => `نصائح من منشور «${t}»`,
   socIntro: 'هذي مصادر تعلّم ذاتي جمعتها منارة من السوشيال ميديا. هي مو برامج رسمية، بس تحققنا إن روابطها تفتح:',
   socOutro: 'تلقاها كلها في تبويب «مصادر السوشيال ميديا». والأهم: طبّق اللي تتعلمه وابنِ مشاريعك من البداية.',
   tabRadar: 'رادار الفرص', rf: { all: 'الكل', open: 'مفتوح الآن', last: 'آخر فرصة', soon: 'قريبًا', ongoing: 'متاح باستمرار', freeboot: 'معسكرات مجانية', remote: 'عن بعد', grads: 'للخريجين' },
+  rRemind: 'ذكّرني أراجعه بعد أسبوعين', rReminded: 'بنذكّرك ✓', rRemindOff: 'فعّل الإشعارات من الإعدادات', rRemindBody: n => `حان وقت مراجعة حالة التسجيل في «${n}» من صفحته الرسمية.`,
   rAnyCity: 'كل المدن', rSorts: { status: 'الأهم أولًا', closing: 'أقرب إغلاق', verified: 'آخر تحقق', name: 'الاسم' }, rShare: 'شارك', rShared: 'تم النسخ',
   rNote: 'العدّ التنازلي يظهر فقط إذا نشرت الجهة تاريخ إغلاق رسمي، وفلتر «جديد» يظهر لما نسجّل تاريخ إضافة موثّق. لا يوجد تنبيه تلقائي حاليًا؛ احفظ الفرصة في خطتك وراجع رابطها.',
   rEmpty: 'ما فيه فرص بهذا الفلتر حسب آخر تحقق.', rLastEmpty: 'لا توجد حاليًا تواريخ إغلاق رسمية مؤكدة في مصادرنا.', closesIn: n => `يغلق خلال ${n} يوم`,
@@ -1058,11 +1060,12 @@ Object.assign(T.en, {
   wSteps: (start, p1, proj, p2) => [`Foundations: ${start}`, `Start with “${p1}” and check its registration status.`, `Build a small project: ${proj}.`, p2 ? `Then: “${p2}”.` : 'Then: a certificate or a deeper program in the same field.'],
   wFirstOpen: n => `Open the official page of “${n}” and register.`, wFirstCheck: n => `Open the official page of “${n}” and check its registration status and dates.`,
   wWhyText: (f, lvl, time) => `We picked “${f}” from your interests, at ${lvl} level, with ${time} hours a week.`, wGeneral: "Since you're not sure yet, start with AI foundations and choose a specialty after.",
-  tabSocial: 'Social media sources', socNote: 'Self-study resources Manara collects from social media posts. They are not official programs: we checked that the links open, and the details come from their own pages.',
+  navPrivacy: 'Privacy policy', tabSocial: 'Social media sources', socNote: 'Self-study resources Manara collects from social media posts. They are not official programs: we checked that the links open, and the details come from their own pages.',
   socVia: 'From social media', socChecked: d => `Link works · checked \u2066${d}\u2069`, socOpen: 'Open resource', socTips: t => `Tips from the post “${t}”`,
   socIntro: 'These are self-study resources Manara collected from social media. They are not official programs, but we checked that the links open:',
   socOutro: 'You will find them all in the “Social media sources” tab. Most of all: apply what you learn and build projects from day one.',
   tabRadar: 'Opportunity radar', rf: { all: 'All', open: 'Open now', last: 'Last chance', soon: 'Opening soon', ongoing: 'Always available', freeboot: 'Free bootcamps', remote: 'Remote', grads: 'For graduates' },
+  rRemind: 'Remind me to check in 2 weeks', rReminded: 'Reminder set ✓', rRemindOff: 'Turn on notifications in Settings', rRemindBody: n => `Time to check the registration status of “${n}” on its official page.`,
   rAnyCity: 'All cities', rSorts: { status: 'Most relevant', closing: 'Closing soonest', verified: 'Last verified', name: 'Name' }, rShare: 'Share', rShared: 'Copied',
   rNote: 'A countdown appears only when the provider publishes an official closing date, and a “new” filter appears once we record a verified date added. There are no automatic reminders yet; save the opportunity to your plan and check its link.',
   rEmpty: 'No opportunities match this filter as last verified.', rLastEmpty: 'No official closing dates are confirmed in our sources right now.', closesIn: n => `Closes in ${n} days`,
@@ -1833,6 +1836,7 @@ function renderRadar() {
         ${trustRow(c)}</div>
       <div class="act"><button type="button" class="mini ${plan.includes(c.id) ? 'on' : ''}" data-add="${c.id}">${plan.includes(c.id) ? tr.inPlan : tr.addPlan}</button>
         <button type="button" class="mini" data-share="${c.id}">${esc(tr.rShare)}</button>
+        ${window.ManaraNative ? `<button type="button" class="mini" data-remind="${c.id}">${esc(tr.rRemind)}</button>` : ''}
         <a class="mini" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${tr.official}</a></div>
     </div>`).join('') : `<p class="empty">${esc(radarFilter === 'last' ? tr.rLastEmpty : tr.rEmpty)}</p>`;
   $('#radarNote').textContent = tr.rNote;
@@ -1841,6 +1845,13 @@ $('#radarBar').addEventListener('click', e => { const b = e.target.closest('[dat
 $('#radarCity').addEventListener('change', renderRadar);
 $('#radarSort').addEventListener('change', renderRadar);
 $('#radarList').addEventListener('click', e => {
+  const rm = e.target.closest('[data-remind]');
+  if (rm && window.ManaraNative) {  // the iOS app schedules a local notification to re-check the official page
+    const c = CATALOG.find(x => x.id === rm.dataset.remind);
+    window.ManaraNative.remind({ id: c.id, title: nameOf(c, LANG), body: T[LANG].rRemindBody(nameOf(c, LANG)), days: 14 })
+      .then(ok => { rm.textContent = ok ? T[LANG].rReminded : T[LANG].rRemindOff; }).catch(() => { rm.textContent = T[LANG].rRemindOff; });
+    return;
+  }
   const b = e.target.closest('[data-share]'); if (!b) return;
   const c = CATALOG.find(x => x.id === b.dataset.share);
   const txt = `${nameOf(c, LANG)} — ${regLabel(regOf(c))} (${T[LANG].verifiedOn(c.trust.verified)})\n${c.url}`;
