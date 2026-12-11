@@ -329,7 +329,7 @@ const toolCount = page => page.locator('#log .tool').count();
     check(`${w}px: home page has no accessibility violations (axe-core)`, v.length === 0, v.join(', '));
     await page.reload(); await page.waitForTimeout(200);
     check('the landing shows once per visit', await page.evaluate(() => !document.getElementById('intro')));
-    for (const pg of ['platform/', 'trust/', 'about/']) {
+    for (const pg of ['platform/', 'trust/', 'about/', 'privacy/']) {
       await page.goto(HOST + pg); await page.waitForTimeout(250);
       v = await axeRun(page);
       check(`${w}px: ${pg} has no accessibility violations (axe-core)`, v.length === 0, v.join(', '));
@@ -347,7 +347,12 @@ const toolCount = page => page.locator('#log .tool').count();
   check('"Overview" is now called "Manara library" in the menu and footer', labels.length >= 2 && labels.every(l => l === 'Manara library'), labels.join(','));
   await page.goto(HOST + 'platform/'); await page.waitForTimeout(200);
   const lib = await page.evaluate(() => [document.title, document.querySelector('.hero .tag').textContent, [...document.querySelectorAll('dd')].map(d => d.textContent).join(' ')]);
-  check('the library page carries its new name and current test counts', /مكتبة منارة|Manara library/.test(lib[0]) && /مكتبة منارة|Manara library/.test(lib[1]) && lib[2].includes('43/43') && lib[2].includes('142/142'), lib.join(' | '));
+  check('the library page carries its new name and current test counts', /مكتبة منارة|Manara library/.test(lib[0]) && /مكتبة منارة|Manara library/.test(lib[1]) && lib[2].includes('43/43') && lib[2].includes('146/146'), lib.join(' | '));
+  await page.goto(HOST + 'index.html?nointro'); await page.waitForTimeout(200);
+  check('the privacy policy is linked from the footer', (await page.locator('footer a[href="privacy/"]').count()) === 1);
+  await page.goto(HOST + 'privacy/'); await page.waitForTimeout(200);
+  const pv = await page.locator('main').innerText();
+  check('the privacy policy states what is and is not collected', /We collect no data|ما نجمع أي بيانات/.test(pv) && /AI mode|وضع الذكاء الاصطناعي/.test(pv));
   check('no page errors (landing, library)', page.errors.length === 0, page.errors.join(' | '));
   await ctx.close();
 }

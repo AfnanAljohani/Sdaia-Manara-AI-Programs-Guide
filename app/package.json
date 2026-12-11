@@ -1,0 +1,26 @@
+{
+  "name": "manara-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Manara (منارة) iOS app: the verified guide to AI programs in Saudi Arabia, bundled to work offline.",
+  "scripts": {
+    "web": "node scripts/prepare-web.mjs",
+    "sync": "npm run web && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.1.1",
+    "@capacitor/local-notifications": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2",
+    "@capacitor/status-bar": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/reem-kufi": "^5.3.1"
+  }
+}

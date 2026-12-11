@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.2.0 · branch `app/ios` · iOS app
+
+- **iOS app** (`app/`): Capacitor 9 project for iPhone (`com.afnanaljohani.manara`, iOS 16+). It bundles the site's pages, data and fonts, so it works offline, and adds what a website can't: the native share sheet, local notifications to re-check a program's registration ("Remind me in 2 weeks" in the radar, shown only inside the app), haptics, and a splash screen.
+- **TestFlight from GitHub**: `.github/workflows/ios-testflight.yml` builds, signs (App Store Connect API key in repository secrets) and uploads on a GitHub macOS machine, so no Mac is needed. Not run yet: it needs the Apple Developer account and secrets.
+- **App Store kit**: icon, 5 screenshots at 6.9 inch, Arabic and English listing text, review notes (`app/store/`), and an Arabic step-by-step guide (`app/APP_STORE.md`).
+- **Privacy policy page** `frontend/privacy/` (required by the App Store), linked from the footer.
+- Tests: 4 new browser checks (privacy page, axe-core on it); library numbers 43/43 and 146/146.
+
 ## v2.1.0 · branch `enhance/landing-library`
 
 - **Landing screen**: the first screen of each visit is the lens hero «حوّل سؤالك إلى مسار تعلّم موثّق», replacing the short lantern intro. «جرّب منارة الآن» opens the chat with the cursor in it; «شوف كيف تعمل» opens the Manara library. Shown once per visit; Escape closes it; language button on it; `?nointro` skips it.
