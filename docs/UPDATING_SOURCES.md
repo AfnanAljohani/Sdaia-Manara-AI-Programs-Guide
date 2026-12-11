@@ -52,3 +52,12 @@ Every item shows “needs re-check” 45 days after its `verified` date (`RECHEC
 ## Reports from visitors
 
 The “report an error” button opens a GitHub issue labelled `data-report` with the question, the answer and its source IDs. Treat it like a box in the weekly issue.
+
+## Adding social media resources (مصادر السوشيال ميديا)
+
+Self-study resources shared in posts live in `agent/social_data.py`, apart from the verified catalog.
+
+1. If the post is new, add it to `POSTS` (id `P02`, date added, title, and its tips if it has any).
+2. Add each resource to `RESOURCES` with the next id (`S06`…): open its page first, then fill `name`, `by` (who makes it), `about` (what the page says it teaches), `fields`, and `checked` (the day you opened it).
+3. Set `free: True` only when the page itself says it is free; otherwise `None`.
+4. Rebuild and test as above.

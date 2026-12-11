@@ -7,6 +7,7 @@ from pathlib import Path
 
 import library_data
 import trust_data
+import social_data
 
 CHECKED = "2026-12-01"
 
@@ -405,6 +406,7 @@ def build():
             "library": library, "library_kinds": library_data.KINDS, "library_topics": library_data.TOPICS,
             "library_source": {"url": library_data.SOURCE_PAGE, "checked": library_data.CHECKED},
             "library_search": {"stop": sorted(set(library_data.STOP_WORDS.split())), "synonyms": library_data.SYNONYMS},
+            "social": {"posts": social_data.POSTS, "resources": social_data.RESOURCES},
             "trust": {"recheck_days": trust_data.RECHECK_DAYS, "labels": trust_data.STATUS_LABELS, "unknown_note": trust_data.UNKNOWN_NOTE}}
     return data
 

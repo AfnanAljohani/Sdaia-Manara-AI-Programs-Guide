@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.1.0 · branch `enhance/landing-library`
+
+- **Landing screen**: the first screen of each visit is the lens hero «حوّل سؤالك إلى مسار تعلّم موثّق», replacing the short lantern intro. «جرّب منارة الآن» opens the chat with the cursor in it; «شوف كيف تعمل» opens the Manara library. Shown once per visit; Escape closes it; language button on it; `?nointro` skips it.
+- **مكتبة منارة / Manara library**: the Overview page (`/platform/`, same URL, so old links keep working) is renamed everywhere: menu, footer, page title and tag.
+- **مصادر السوشيال ميديا / Social media sources**: a new tab for self-study resources shared in posts (first post: 5 resources for AI engineering from scratch), kept apart from the verified catalog, labelled as not official, with the date each link was checked, “free” only where the page says so, field filters and the post's tips. Asking “وش مصادر السوشيال ميديا؟” in the chat lists them. Data: `agent/social_data.py`.
+- Library numbers updated: 43/43 Python tests, 142/142 browser checks.
+- Accessibility: axe-core (WCAG 2.2 AA rules) now runs in the tests on the landing, home, library, trust and about pages at 390 and 1440 px; fixed decorative demo links that were focusable inside `aria-hidden`.
+- Tests: 32 new browser checks (v2 suite now 113) and 1 new Python test.
+
 ## v2.0.0 · development branch `enhance/trust-compass-radar` (not merged, not published)
 
 Everything below adds to the existing project; no page, source, feature, link or text was removed.
